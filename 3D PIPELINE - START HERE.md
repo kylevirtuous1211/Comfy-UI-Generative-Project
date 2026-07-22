@@ -100,7 +100,7 @@ Matching `/prompt` payloads are under `api_payloads/3D_Studio`:
 
 The payloads use fixed seeds so feedback comparisons are meaningful. Update input filenames, subject description, feedback text, and output prefixes before automation. Output-loader paths must retain their `[output]` suffix.
 
-The original one-pass and multi-subject prototypes remain available as workflows 01 and 02 and matching API payloads. Workflow 02 creates one centered GLB per selected subject; it does not semantically split one character into rig-ready components.
+The earlier one-pass and multi-subject prototypes remain only as API payloads 01 and 02 for automation compatibility. Their UI workflows were removed so **3D Studio Local** contains only the current review-gated pipeline. The multi-subject payload creates one centered GLB per selected subject; it does not semantically split one character into rig-ready components.
 
 ## Color and texture boundary
 
