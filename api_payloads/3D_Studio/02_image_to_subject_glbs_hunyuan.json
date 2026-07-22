@@ -1,0 +1,449 @@
+{
+  "client_id": "comfyui-3d-studio-subjects",
+  "prompt": {
+    "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "zero123_test_input.png"
+      },
+      "_meta": {
+        "title": "Source image"
+      }
+    },
+    "5": {
+      "class_type": "ThreeDStudioCropSubjects",
+      "inputs": {
+        "image": [
+          "1",
+          0
+        ],
+        "bboxes": "[{\"x\": 32, \"y\": 32, \"width\": 448, \"height\": 448}]",
+        "output_size": 512,
+        "padding": 32,
+        "background": "white"
+      },
+      "_meta": {
+        "title": "Crop subjects into a batch"
+      }
+    },
+    "6": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "3d_studio/subjects/crops",
+        "images": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Check the subject crops"
+      }
+    },
+    "7": {
+      "class_type": "GetImageSize",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Count subjects"
+      }
+    },
+    "8": {
+      "class_type": "RebatchImages",
+      "inputs": {
+        "images": [
+          "5",
+          0
+        ],
+        "batch_size": 1
+      },
+      "_meta": {
+        "title": "Process each subject independently"
+      }
+    },
+    "9": {
+      "class_type": "ImageOnlyCheckpointLoader",
+      "inputs": {
+        "ckpt_name": "stable_zero123.ckpt"
+      },
+      "_meta": {
+        "title": "Stable Zero123"
+      }
+    },
+    "10": {
+      "class_type": "StableZero123_Conditioning_Batched",
+      "inputs": {
+        "width": 256,
+        "height": 256,
+        "batch_size": 3,
+        "elevation": 0.0,
+        "azimuth": 90.0,
+        "elevation_batch_increment": 0.0,
+        "azimuth_batch_increment": 90.0,
+        "clip_vision": [
+          "9",
+          1
+        ],
+        "init_image": [
+          "8",
+          0
+        ],
+        "vae": [
+          "9",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Generate left, back, and right per subject"
+      }
+    },
+    "11": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 237514639057560,
+        "steps": 20,
+        "cfg": 5.0,
+        "sampler_name": "euler",
+        "scheduler": "sgm_uniform",
+        "denoise": 1.0,
+        "model": [
+          "9",
+          0
+        ],
+        "positive": [
+          "10",
+          0
+        ],
+        "negative": [
+          "10",
+          1
+        ],
+        "latent_image": [
+          "10",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Sample subject views"
+      }
+    },
+    "12": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "11",
+          0
+        ],
+        "vae": [
+          "9",
+          2
+        ]
+      }
+    },
+    "13": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "3d_studio/subjects/multiview",
+        "images": [
+          "12",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Check every subject turnaround"
+      }
+    },
+    "14": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "12",
+          0
+        ],
+        "batch_index": 0,
+        "length": 1
+      },
+      "_meta": {
+        "title": "Left view per subject"
+      }
+    },
+    "15": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "12",
+          0
+        ],
+        "batch_index": 1,
+        "length": 1
+      },
+      "_meta": {
+        "title": "Back view per subject"
+      }
+    },
+    "16": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "12",
+          0
+        ],
+        "batch_index": 2,
+        "length": 1
+      },
+      "_meta": {
+        "title": "Right view per subject"
+      }
+    },
+    "17": {
+      "class_type": "RebatchImages",
+      "inputs": {
+        "images": [
+          "14",
+          0
+        ],
+        "batch_size": [
+          "7",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Gather left views"
+      }
+    },
+    "18": {
+      "class_type": "RebatchImages",
+      "inputs": {
+        "images": [
+          "15",
+          0
+        ],
+        "batch_size": [
+          "7",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Gather back views"
+      }
+    },
+    "19": {
+      "class_type": "RebatchImages",
+      "inputs": {
+        "images": [
+          "16",
+          0
+        ],
+        "batch_size": [
+          "7",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Gather right views"
+      }
+    },
+    "20": {
+      "class_type": "ImageOnlyCheckpointLoader",
+      "inputs": {
+        "ckpt_name": "hunyuan3d-dit-v2-mv_fp16.safetensors"
+      },
+      "_meta": {
+        "title": "Hunyuan3D 2.0 multiview"
+      }
+    },
+    "21": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "20",
+          1
+        ],
+        "image": [
+          "5",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode front subject batch"
+      }
+    },
+    "22": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "20",
+          1
+        ],
+        "image": [
+          "17",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode left subject batch"
+      }
+    },
+    "23": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "20",
+          1
+        ],
+        "image": [
+          "18",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode back subject batch"
+      }
+    },
+    "24": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "20",
+          1
+        ],
+        "image": [
+          "19",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode right subject batch"
+      }
+    },
+    "25": {
+      "class_type": "Hunyuan3Dv2ConditioningMultiView",
+      "inputs": {
+        "front": [
+          "21",
+          0
+        ],
+        "left": [
+          "22",
+          0
+        ],
+        "back": [
+          "23",
+          0
+        ],
+        "right": [
+          "24",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Four-view conditioning per subject"
+      }
+    },
+    "26": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "20",
+          0
+        ],
+        "shift": 1.0
+      }
+    },
+    "27": {
+      "class_type": "EmptyLatentHunyuan3Dv2",
+      "inputs": {
+        "resolution": 3072,
+        "batch_size": [
+          "7",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "One 3D latent per subject"
+      }
+    },
+    "28": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 502126049100058,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1.0,
+        "model": [
+          "26",
+          0
+        ],
+        "positive": [
+          "25",
+          0
+        ],
+        "negative": [
+          "25",
+          1
+        ],
+        "latent_image": [
+          "27",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Generate 3D subjects"
+      }
+    },
+    "29": {
+      "class_type": "VAEDecodeHunyuan3D",
+      "inputs": {
+        "samples": [
+          "28",
+          0
+        ],
+        "vae": [
+          "20",
+          2
+        ],
+        "num_chunks": 8000,
+        "octree_resolution": 256
+      },
+      "_meta": {
+        "title": "Decode subject shapes"
+      }
+    },
+    "30": {
+      "class_type": "VoxelToMesh",
+      "inputs": {
+        "voxel": [
+          "29",
+          0
+        ],
+        "algorithm": "surface net",
+        "threshold": 0.6
+      },
+      "_meta": {
+        "title": "Extract subject meshes"
+      }
+    },
+    "31": {
+      "class_type": "SaveGLB",
+      "inputs": {
+        "mesh": [
+          "30",
+          0
+        ],
+        "filename_prefix": "3d_studio/subjects/subject"
+      },
+      "_meta": {
+        "title": "Save one GLB per subject"
+      }
+    }
+  }
+}
