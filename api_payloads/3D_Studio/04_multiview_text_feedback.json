@@ -1,0 +1,106 @@
+{
+  "client_id": "comfyui-3d-studio-feedback",
+  "prompt": {
+    "1": {
+      "class_type": "LoadImageOutput",
+      "inputs": {"image": "3d_studio/review/03_reference_00001_.png [output]"},
+      "_meta": {"title": "Masked front reference from stage 03"}
+    },
+    "2": {
+      "class_type": "LoadImageOutput",
+      "inputs": {"image": "3d_studio/review/03_multiview_00001_.png [output]"},
+      "_meta": {"title": "Multiview result being reviewed"}
+    },
+    "3": {
+      "class_type": "FluxKontextImageScale",
+      "inputs": {"image": ["1", 0]}
+    },
+    "4": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+        "weight_dtype": "default"
+      },
+      "_meta": {"title": "Qwen Image Edit 2511"}
+    },
+    "5": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {"model": ["4", 0], "shift": 3.1}
+    },
+    "6": {
+      "class_type": "CFGNorm",
+      "inputs": {"model": ["5", 0], "strength": 1.0}
+    },
+    "7": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    "8": {
+      "class_type": "VAELoader",
+      "inputs": {"vae_name": "qwen_image_vae.safetensors"}
+    },
+    "9": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": ["7", 0],
+        "vae": ["8", 0],
+        "image1": ["3", 0],
+        "image2": ["2", 0],
+        "prompt": "Revise the clean front reference using this feedback from the four-view review: make every generated view keep the same identity, proportions, number of parts, colors, and markings. Keep one full subject centered on pure white with a clean silhouette and no shadow. Apply this specific feedback: shorten raised ribbon-like appendages and keep exactly two ears, four legs, and one tail. Return one corrected straight-on front reference only."
+      },
+      "_meta": {"title": "TYPE FEEDBACK HERE"}
+    },
+    "10": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {"conditioning": ["9", 0], "reference_latents_method": "index_timestep_zero"}
+    },
+    "11": {
+      "class_type": "TextEncodeQwenImageEditPlus",
+      "inputs": {
+        "clip": ["7", 0],
+        "vae": ["8", 0],
+        "image1": ["3", 0],
+        "image2": ["2", 0],
+        "prompt": ""
+      },
+      "_meta": {"title": "Blank negative conditioning"}
+    },
+    "12": {
+      "class_type": "FluxKontextMultiReferenceLatentMethod",
+      "inputs": {"conditioning": ["11", 0], "reference_latents_method": "index_timestep_zero"}
+    },
+    "13": {
+      "class_type": "VAEEncode",
+      "inputs": {"pixels": ["3", 0], "vae": ["8", 0]}
+    },
+    "14": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": ["6", 0],
+        "positive": ["10", 0],
+        "negative": ["12", 0],
+        "latent_image": ["13", 0],
+        "seed": 442867193015883,
+        "steps": 20,
+        "cfg": 4.0,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "denoise": 1.0
+      },
+      "_meta": {"title": "Keep seed fixed while comparing feedback"}
+    },
+    "15": {
+      "class_type": "VAEDecode",
+      "inputs": {"samples": ["14", 0], "vae": ["8", 0]}
+    },
+    "16": {
+      "class_type": "SaveImage",
+      "inputs": {"images": ["15", 0], "filename_prefix": "3d_studio/feedback/04_corrected_front"},
+      "_meta": {"title": "Corrected front: load this back into stage 03"}
+    }
+  }
+}

@@ -2,10 +2,11 @@ import json
 import math
 
 import torch
+import torch.nn.functional as F
 from typing_extensions import override
 
 import comfy.utils
-from comfy_api.latest import ComfyExtension, io
+from comfy_api.latest import ComfyExtension, Types, io
 
 _MASK_THRESHOLD = 0.5
 
@@ -66,6 +67,55 @@ def _square_bounds(bbox, padding, image_width, image_height, index):
     left = math.floor(center_x - side / 2)
     top = math.floor(center_y - side / 2)
     return left, top, side, x, y, right, bottom
+
+
+def _resize_review_image(image, width, height):
+    image = image[..., :3]
+    if image.shape[1:3] == (height, width):
+        return image
+    method = "area" if image.shape[1] > height or image.shape[2] > width else "bilinear"
+    return comfy.utils.common_upscale(image.movedim(-1, 1), width, height, method, "disabled").movedim(1, -1)
+
+
+def _repeat_single_image_batch(image, batch_size):
+    if image.shape[0] not in (1, batch_size):
+        raise ValueError(f"Four-view images must have batch size 1 or {batch_size}.")
+    return comfy.utils.repeat_to_batch_size(image, batch_size)
+
+
+def _vertex_normals(vertices, faces):
+    normals = torch.zeros_like(vertices)
+    if faces.shape[0] == 0:
+        return normals
+    triangles = vertices[faces.long()]
+    face_normals = torch.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0], dim=1)
+    for corner in range(3):
+        normals.index_add_(0, faces[:, corner].long(), face_normals)
+    normals = F.normalize(normals, dim=1, eps=1e-6)
+    centered = vertices - (vertices.amin(dim=0) + vertices.amax(dim=0)) * 0.5
+    orientation = torch.where((normals * centered).sum() < 0, normals.new_tensor(-1.0), normals.new_tensor(1.0))
+    return normals * orientation
+
+
+def _sample_view(image, horizontal, vertical, margin):
+    height, width = image.shape[:2]
+    horizontal = margin + horizontal.clamp(0.0, 1.0) * (1.0 - margin * 2.0)
+    vertical = margin + vertical.clamp(0.0, 1.0) * (1.0 - margin * 2.0)
+    x = horizontal * (width - 1)
+    y = vertical * (height - 1)
+    x0 = x.floor().long()
+    y0 = y.floor().long()
+    x1 = (x0 + 1).clamp(max=width - 1)
+    y1 = (y0 + 1).clamp(max=height - 1)
+    x_weight = (x - x0).unsqueeze(1)
+    y_weight = (y - y0).unsqueeze(1)
+    top = image[y0, x0] * (1.0 - x_weight) + image[y0, x1] * x_weight
+    bottom = image[y1, x0] * (1.0 - x_weight) + image[y1, x1] * x_weight
+    return top * (1.0 - y_weight) + bottom * y_weight
+
+
+def _srgb_to_linear(color):
+    return torch.where(color <= 0.04045, color / 12.92, ((color + 0.055) / 1.055).pow(2.4))
 
 
 class CropSubjects(io.ComfyNode):
@@ -152,10 +202,172 @@ class CropSubjects(io.ComfyNode):
         return io.NodeOutput(torch.cat(subjects, dim=0))
 
 
+class CentralSubjectBox(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="ThreeDStudioCentralSubjectBox",
+            display_name="Central Subject Box",
+            category="3D Studio/preprocessing",
+            description="Create a broad centered box for segmenting the main subject.",
+            inputs=[
+                io.Image.Input("image"),
+                io.Float.Input("margin", default=0.08, min=0.0, max=0.45, step=0.01, tooltip="Fraction inset from each image edge."),
+            ],
+            outputs=[io.BoundingBox.Output("bboxes")],
+        )
+
+    @classmethod
+    def execute(cls, image, margin):
+        height, width = image.shape[1:3]
+        inset_x = math.floor(width * margin)
+        inset_y = math.floor(height * margin)
+        return io.NodeOutput({
+            "x": inset_x,
+            "y": inset_y,
+            "width": width - inset_x * 2,
+            "height": height - inset_y * 2,
+        })
+
+
+class ComposeReviewSheet(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="ThreeDStudioComposeReviewSheet",
+            display_name="Compose Four-View Review Sheet",
+            category="3D Studio/review",
+            description="Arrange front/left on top and back/right on the bottom of a 2x2 review sheet.",
+            inputs=[
+                io.Image.Input("front"),
+                io.Image.Input("left"),
+                io.Image.Input("back"),
+                io.Image.Input("right"),
+            ],
+            outputs=[io.Image.Output("review_sheet")],
+        )
+
+    @classmethod
+    def execute(cls, front, left, back, right):
+        images = [front, left, back, right]
+        batch_size = max(image.shape[0] for image in images)
+        height = max(image.shape[1] for image in images)
+        width = max(image.shape[2] for image in images)
+        images = [_repeat_single_image_batch(_resize_review_image(image, width, height), batch_size) for image in images]
+        top = torch.cat((images[0], images[1]), dim=2)
+        bottom = torch.cat((images[2], images[3]), dim=2)
+        return io.NodeOutput(torch.cat((top, bottom), dim=1))
+
+
+class SplitReviewSheet(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="ThreeDStudioSplitReviewSheet",
+            display_name="Split Four-View Review Sheet",
+            category="3D Studio/review",
+            description="Split a 2x2 review sheet ordered front/left on top and back/right on the bottom.",
+            inputs=[io.Image.Input("review_sheet")],
+            outputs=[
+                io.Image.Output("front"),
+                io.Image.Output("left"),
+                io.Image.Output("back"),
+                io.Image.Output("right"),
+            ],
+        )
+
+    @classmethod
+    def execute(cls, review_sheet):
+        height, width = review_sheet.shape[1:3]
+        if height % 2 != 0 or width % 2 != 0:
+            raise ValueError("Four-view review sheets must have even width and height.")
+        half_height = height // 2
+        half_width = width // 2
+        image = review_sheet[..., :3]
+        return io.NodeOutput(
+            image[:, :half_height, :half_width].clone(),
+            image[:, :half_height, half_width:].clone(),
+            image[:, half_height:, :half_width].clone(),
+            image[:, half_height:, half_width:].clone(),
+        )
+
+
+class BakeVertexColors(io.ComfyNode):
+    @classmethod
+    def define_schema(cls):
+        return io.Schema(
+            node_id="ThreeDStudioBakeVertexColors",
+            display_name="Bake Four-View Vertex Colors",
+            category="3D Studio/mesh",
+            description="Project approved orthographic views onto a Y-up mesh as vertex colors (+Z front, -X left, -Z back, +X right).",
+            inputs=[
+                io.Mesh.Input("mesh"),
+                io.Image.Input("front"),
+                io.Image.Input("left"),
+                io.Image.Input("back"),
+                io.Image.Input("right"),
+                io.Float.Input("view_margin", default=0.08, min=0.0, max=0.45, step=0.01, advanced=True, tooltip="Fraction of each view reserved outside the projected mesh bounds."),
+            ],
+            outputs=[io.Mesh.Output("mesh")],
+        )
+
+    @classmethod
+    def execute(cls, mesh, front, left, back, right, view_margin):
+        batch_size = mesh.vertices.shape[0]
+        views = [
+            _repeat_single_image_batch(image[..., :3], batch_size).to(device=mesh.vertices.device, dtype=torch.float32)
+            for image in (front, left, back, right)
+        ]
+        vertex_colors = torch.zeros((*mesh.vertices.shape[:2], 3), device=mesh.vertices.device, dtype=torch.float32)
+
+        for batch_index in range(batch_size):
+            vertex_count = int(mesh.vertex_counts[batch_index].item()) if mesh.vertex_counts is not None else mesh.vertices.shape[1]
+            face_count = int(mesh.face_counts[batch_index].item()) if mesh.face_counts is not None else mesh.faces.shape[1]
+            if vertex_count == 0:
+                continue
+
+            vertices = mesh.vertices[batch_index, :vertex_count]
+            faces = mesh.faces[batch_index, :face_count]
+            normals = _vertex_normals(vertices, faces)
+            minimum = vertices.amin(dim=0)
+            maximum = vertices.amax(dim=0)
+            side = (maximum - minimum).amax().clamp_min(1e-6)
+            coordinates = (vertices - (minimum + maximum) * 0.5) / side + 0.5
+            vertical = 1.0 - coordinates[:, 1]
+            samples = torch.stack((
+                _sample_view(views[0][batch_index], coordinates[:, 0], vertical, view_margin),
+                _sample_view(views[1][batch_index], coordinates[:, 2], vertical, view_margin),
+                _sample_view(views[2][batch_index], 1.0 - coordinates[:, 0], vertical, view_margin),
+                _sample_view(views[3][batch_index], 1.0 - coordinates[:, 2], vertical, view_margin),
+            ), dim=1)
+            weights = torch.stack((
+                normals[:, 2].clamp_min(0.0),
+                (-normals[:, 0]).clamp_min(0.0),
+                (-normals[:, 2]).clamp_min(0.0),
+                normals[:, 0].clamp_min(0.0),
+            ), dim=1).square()
+            no_horizontal_normal = weights.sum(dim=1, keepdim=True) <= 1e-6
+            weights = torch.where(no_horizontal_normal, torch.ones_like(weights), weights)
+            color = (samples * weights.unsqueeze(2)).sum(dim=1) / weights.sum(dim=1, keepdim=True)
+            vertex_colors[batch_index, :vertex_count] = _srgb_to_linear(color.clamp(0.0, 1.0))
+
+        colored_mesh = Types.MESH(
+            vertices=mesh.vertices,
+            faces=mesh.faces,
+            uvs=mesh.uvs,
+            vertex_colors=vertex_colors.detach(),
+            texture=mesh.texture,
+            vertex_counts=mesh.vertex_counts,
+            face_counts=mesh.face_counts,
+            unlit=mesh.unlit,
+        )
+        return io.NodeOutput(colored_mesh)
+
+
 class ThreeDStudioExtension(ComfyExtension):
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:
-        return [CropSubjects]
+        return [CropSubjects, CentralSubjectBox, ComposeReviewSheet, SplitReviewSheet, BakeVertexColors]
 
 
 async def comfy_entrypoint() -> ThreeDStudioExtension:

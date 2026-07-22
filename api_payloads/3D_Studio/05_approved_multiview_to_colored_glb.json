@@ -1,0 +1,106 @@
+{
+  "client_id": "comfyui-3d-studio-approved-glb",
+  "prompt": {
+    "1": {
+      "class_type": "LoadImageOutput",
+      "inputs": {"image": "3d_studio/review/03_multiview_00001_.png [output]"},
+      "_meta": {"title": "Approved front / left / back / right sheet"}
+    },
+    "2": {
+      "class_type": "ThreeDStudioSplitReviewSheet",
+      "inputs": {"review_sheet": ["1", 0]},
+      "_meta": {"title": "Split approved views"}
+    },
+    "3": {
+      "class_type": "ImageOnlyCheckpointLoader",
+      "inputs": {"ckpt_name": "hunyuan3d-dit-v2-mv_fp16.safetensors"},
+      "_meta": {"title": "Hunyuan3D 2.0 multiview"}
+    },
+    "4": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {"clip_vision": ["3", 1], "image": ["2", 0], "crop": "none"},
+      "_meta": {"title": "Front"}
+    },
+    "5": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {"clip_vision": ["3", 1], "image": ["2", 1], "crop": "none"},
+      "_meta": {"title": "Left"}
+    },
+    "6": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {"clip_vision": ["3", 1], "image": ["2", 2], "crop": "none"},
+      "_meta": {"title": "Back"}
+    },
+    "7": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {"clip_vision": ["3", 1], "image": ["2", 3], "crop": "none"},
+      "_meta": {"title": "Right"}
+    },
+    "8": {
+      "class_type": "Hunyuan3Dv2ConditioningMultiView",
+      "inputs": {
+        "front": ["4", 0],
+        "left": ["5", 0],
+        "back": ["6", 0],
+        "right": ["7", 0]
+      },
+      "_meta": {"title": "Four-view conditioning"}
+    },
+    "9": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {"model": ["3", 0], "shift": 1.0}
+    },
+    "10": {
+      "class_type": "EmptyLatentHunyuan3Dv2",
+      "inputs": {"resolution": 3072, "batch_size": 1}
+    },
+    "11": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": ["9", 0],
+        "positive": ["8", 0],
+        "negative": ["8", 1],
+        "latent_image": ["10", 0],
+        "seed": 502126049100058,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1.0
+      },
+      "_meta": {"title": "Sample 3D shape"}
+    },
+    "12": {
+      "class_type": "VAEDecodeHunyuan3D",
+      "inputs": {
+        "samples": ["11", 0],
+        "vae": ["3", 2],
+        "num_chunks": 8000,
+        "octree_resolution": 256
+      },
+      "_meta": {"title": "Decode shape"}
+    },
+    "13": {
+      "class_type": "VoxelToMesh",
+      "inputs": {"voxel": ["12", 0], "algorithm": "surface net", "threshold": 0.6},
+      "_meta": {"title": "Extract mesh"}
+    },
+    "14": {
+      "class_type": "ThreeDStudioBakeVertexColors",
+      "inputs": {
+        "mesh": ["13", 0],
+        "front": ["2", 0],
+        "left": ["2", 1],
+        "back": ["2", 2],
+        "right": ["2", 3],
+        "view_margin": 0.08
+      },
+      "_meta": {"title": "Local multiview color bake"}
+    },
+    "15": {
+      "class_type": "SaveGLB",
+      "inputs": {"mesh": ["14", 0], "filename_prefix": "3d_studio/approved/subject_colored"},
+      "_meta": {"title": "Save Blender-ready colored GLB"}
+    }
+  }
+}

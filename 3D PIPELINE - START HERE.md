@@ -1,102 +1,121 @@
 # Local 3D Studio pipeline
 
-This branch contains two local-first ComfyUI prototypes inspired by the image-first workflow in 3D AI Studio. The first turns one front reference into a Hunyuan3D mesh. The second selects multiple subjects from one image and exports a separate GLB for each one.
-
-```text
-front image
-  -> Stable Zero123 turnaround (left / back / right)
-  -> Hunyuan3D 2.0 multiview shape generation
-  -> voxel decode
-  -> surface mesh
-  -> GLB preview and export
-```
-
-Everything runs locally, with no added dependency, telemetry, upload, or background network request. The multi-subject workflow adds one small crop node; every model and generation stage remains on existing ComfyUI nodes.
-
-## Run the workflow
-
-1. Start ComfyUI:
-
-   ```powershell
-   .\.venv\Scripts\python.exe main.py --preview-method auto
-   ```
-
-2. Open <http://127.0.0.1:8188>.
-3. In **Workflows**, open **3D Studio Local / 01 Image to 3D - Stable Zero123 + Hunyuan3D**.
-4. The bundled sample is Sylveon. Replace the image in **Front reference - replace this image** when generating another subject.
-5. Click **Run**.
-
-Generated views are saved under `output/3d_studio`. The bundled sample writes `sylveon_multiview_*.png` and `sylveon_*.glb`; change the two filename prefixes when generating another subject. The final mesh also appears in the Save GLB node's interactive preview.
-
-The bundled `input/sylveon_reference.png` is the Pokédex 700 HOME sprite from the [PokeAPI sprite repository](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/home/700.png), used here as a local reconstruction sample.
-
-To iterate on the turnaround before spending time on geometry, temporarily mute the **Preview and save Blender-ready GLB** node. ComfyUI will then execute only the Save Image branch. Unmute Save GLB when the three generated views look coherent.
-
-On the installed RTX 6000 Ada, the validated Sylveon sample completed the full uncached graph in about 43 seconds.
-
-## Choose a good input
-
-- Use one centered object with a clean silhouette.
-- Prefer a square image and a plain or transparent background.
-- Use a straight-on front view when possible.
-- Avoid cropped parts, busy scenery, and heavy perspective distortion.
-
-Stable Zero123 invents surfaces it cannot see. Inspect the saved turnaround before trusting the mesh. If the object's sides are reversed, swap the left and right `ImageFromBatch` connections before rerunning Hunyuan3D.
-
-## Installed models
-
-The validated workflow uses:
-
-- [`stable_zero123.ckpt`](https://huggingface.co/stabilityai/stable-zero123/blob/main/stable_zero123.ckpt) at `models/checkpoints/stable_zero123.ckpt`
-- [`hunyuan3d-dit-v2-mv_fp16.safetensors`](https://huggingface.co/Comfy-Org/hunyuan3D_2.0_repackaged/blob/main/split_files/hunyuan3d-dit-v2-mv_fp16.safetensors) at `models/checkpoints/hunyuan3d-dit-v2-mv_fp16.safetensors`
-
-Both checkpoints are already installed in this workspace and are intentionally not committed to Git. On a clean setup, review their model licenses and download them manually to the paths above.
-
-## API automation
-
-[`api_payloads/3D_Studio/01_image_to_3d_hunyuan.json`](api_payloads/3D_Studio/01_image_to_3d_hunyuan.json) is the same graph in ComfyUI's `/prompt` format. It uses `input/sylveon_reference.png` by default. Put another reference in `input`, update node `1` and the output prefixes if needed, then POST the JSON body to `http://127.0.0.1:8188/prompt`.
-
-The API payload uses fixed seeds for reproducible validation. Change the `seed` values on nodes `4` and `18` when you want new views or geometry.
-
-## Multiple subjects to separate GLBs
-
-Open **3D Studio Local / 02 Image to Subject GLBs - Multi-Subject Multiview Hunyuan3D** for the batch pipeline:
+This branch contains a local-first, review-gated image-to-3D workflow for ComfyUI:
 
 ```text
 source image
-  -> draw one box around each subject
-  -> square subject crop batch
-  -> Stable Zero123 left / back / right views for every subject
-  -> regroup the generated images by view direction
-  -> batched Hunyuan3D geometry generation
-  -> one GLB per subject
+  -> SAM 3.1 central-subject mask
+  -> Stable Zero123 front / left / back / right review sheet
+  -> optional Qwen Image Edit text feedback on the front reference
+  -> regenerate and approve the multiview sheet
+  -> Hunyuan3D 2.0 multiview shape
+  -> local four-view color bake
+  -> colored GLB
 ```
 
-Replace the source image, then use **Draw one box per subject** to remove the sample box and mark every object you want to generate. To inspect the inexpensive crop and turnaround previews first, temporarily mute **Save one GLB per subject**, run the workflow, then unmute it when the views look coherent. The workflow saves subject crops and generated views under `output/3d_studio/subjects`, then exports `subject_*.glb` in the same directory.
+The pipeline adds no telemetry, upload, API call, or background network request. All inference and color projection run on this machine.
 
-The workflow uses the small local **Crop Subjects** extension in `custom_nodes/ComfyUI-3DStudio`. It only crops local tensors and adds no dependency or network request. It also accepts foreground mask batches, so a local detector or segmentation workflow can replace the manual boxes later. SAM3 and RT-DETR weights are not installed in this workspace and are not downloaded automatically.
+## Open ComfyUI
 
-[`api_payloads/3D_Studio/02_image_to_subject_glbs_hunyuan.json`](api_payloads/3D_Studio/02_image_to_subject_glbs_hunyuan.json) is the matching automation graph. Put the source image in `input`, update node `1`, and set node `5`'s `bboxes` to one `{x, y, width, height}` object per subject. The subject count flows through the graph automatically.
+Start the local server:
 
-Start with no more than two subjects per run; the distinct two-subject path was validated on the installed 48 GB GPU and produced two crops, six different novel views, and two valid GLB 2.0 files in one queue execution. This is a safe starting point, not a hard model limit. For larger scenes or smaller GPUs, run subsets of boxes or lower the Hunyuan decode settings.
+```powershell
+.\.venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188 --preview-method auto
+```
 
-GLB counters follow box order when every generated voxel grid produces a non-empty mesh. Core `SaveGLB` skips empty meshes, so verify the crop, view, and GLB counts before assigning filenames to subject identities.
+Open <http://127.0.0.1:8188>, select **Workflows**, and open the **3D Studio Local** folder.
 
-Here, a "part" means one selected subject exported as its own centered GLB. This does not semantically split a single subject into named mesh components, retain the subjects' original scene placement, or assemble every subject into one multi-node GLB.
+## Review and feedback loop
 
-## Current boundary
+Run these workflows in order:
 
-This milestone produces raw geometry, not a production-ready asset. The Hunyuan3D path does not currently create UVs, textures, PBR maps, clean quad topology, rigging, or animation. Expect to clean the mesh in Blender before final use.
+1. **03 SAM Subject to Multiview Review**
+   - Replace the source image.
+   - Change **SAM subject description** to a short noun such as `character`, `animal`, `shoe`, or the subject name.
+   - Run the graph and inspect the saved SAM mask, clean front reference, and 2x2 multiview sheet.
+   - The sheet order is front / left / back / right: top-left / top-right / bottom-left / bottom-right.
+2. **04 Text Feedback - Correct Front and Rerun Multiview**
+   - Refresh the two **Load Image (from Outputs)** nodes and select the stage 03 reference and review sheet.
+   - Type concrete feedback in **TYPE FEEDBACK HERE**. Describe visible geometry errors: extra limbs, wrong markings, inconsistent proportions, raised appendages, or a bad silhouette.
+   - Run the graph. It saves one corrected front reference using local Qwen Image Edit 2511.
+   - Load that corrected front back into stage 03 and regenerate the review sheet. Repeat until the four views are acceptable.
+3. **05 Approved Multiview to Colored GLB**
+   - Select the approved stage 03 sheet in **Load Image (from Outputs)**.
+   - Run only after reviewing all four quadrants.
+   - Hunyuan creates the mesh, and **Bake Four-View Vertex Colors** projects the approved colors onto it before **Save GLB**.
 
-The next useful milestones are deliberately separate:
+Stage 05 intentionally remains a separate workflow. A generated sheet can look attractive while containing incompatible geometry; the pause prevents spending time on a predictably bad mesh.
 
-1. Add optional local background removal and text-to-reference-image preparation.
-2. Add mesh cleanup, target face count, UV unwrap, and texture baking.
-3. Add local texture projection and optional base-color, roughness, metalness, and normal maps.
-4. Add GLB/OBJ/STL export presets and before/after mesh comparison.
+Outputs are written below:
 
-This ordering follows 3D AI Studio's own image-first guidance while keeping each ComfyUI stage replaceable. Their public references are the [recommended workflow](https://docs.3daistudio.com/3d-generation/recommended-workflow), [Flow overview](https://docs.3daistudio.com/flow/overview), [remesh stage](https://docs.3daistudio.com/processing/remesh), and [texture stage](https://docs.3daistudio.com/textures/texture-generator).
+```text
+output/3d_studio/review
+output/3d_studio/feedback
+output/3d_studio/approved
+```
+
+Durable copies of the current workflows, API payloads, guide, generator, and approved Sylveon sample are archived at:
+
+```text
+N:\2603056\ComfyUI\3D\2026-07-22
+```
+
+## Sylveon sample
+
+The original reference is `input/sylveon_reference.png`. It is the Pokédex 700 HOME sprite from the [PokeAPI sprite repository](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/home/700.png), used here as a local reconstruction sample.
+
+Hunyuan can interpret Sylveon's raised feelers as duplicate ears. Failed duplicate-appendage experiments are kept outside the approved folder under `output/3d_studio/rejected`; the clean hand-authored fallback is:
+
+```text
+output/3d_studio/approved/sylveon_stylized.glb
+output/3d_studio/approved/sylveon_stylized_preview.png
+```
+
+Regenerate it with Blender 5.1:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 5.1\blender.exe' --background --python scripts\3d_studio\generate_sylveon.py
+```
+
+The stylized GLB is a colored quadruped with named parts: exactly two ears, four legs, one tail, two chest-level ribbon feelers, 36 mesh objects, and nine materials. It is provided so the branch has a clean Blender-ready Sylveon even when the local image-to-3D model produces duplicate appendages.
+
+## Installed local models
+
+- `models/checkpoints/sam3.1_multiplex_fp16.safetensors`
+- `models/checkpoints/stable_zero123.ckpt`
+- `models/checkpoints/hunyuan3d-dit-v2-mv_fp16.safetensors`
+- `models/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors`
+- `models/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors`
+- `models/vae/qwen_image_vae.safetensors`
+
+Model files are intentionally ignored by Git. Review each model license before copying this setup elsewhere.
+
+## API automation
+
+Matching `/prompt` payloads are under `api_payloads/3D_Studio`:
+
+- `03_sam_to_multiview_review.json`
+- `04_multiview_text_feedback.json`
+- `05_approved_multiview_to_colored_glb.json`
+
+The payloads use fixed seeds so feedback comparisons are meaningful. Update input filenames, subject description, feedback text, and output prefixes before automation. Output-loader paths must retain their `[output]` suffix.
+
+The original one-pass and multi-subject prototypes remain available as workflows 01 and 02 and matching API payloads. Workflow 02 creates one centered GLB per selected subject; it does not semantically split one character into rig-ready components.
+
+## Color and texture boundary
+
+The local Hunyuan checkpoint produces geometry. Stage 05 adds Blender-visible, linear RGB `COLOR_0` vertex colors by projecting the approved four views onto the mesh. Qwen Image Edit is the local appearance and color-feedback model.
+
+This is a color bake, not UV/PBR texture synthesis. The generated Hunyuan GLB does not include UV unwrapping, base-color texture images, roughness, metalness, normal maps, clean quad topology, rigging, or animation. Use the stylized Sylveon fallback when named material parts matter more than AI reconstruction.
+
+## TripoAI v3.1
+
+The installed ComfyUI build exposes Tripo v3.1 as `v3.1-20260211`, but it is hosted inference rather than a local checkpoint. It uploads references, requires Comfy/Tripo authentication and credits, and returns a downloaded GLB. It is not wired into this local pipeline because this repository's policy prohibits adding upload paths to the core workflow.
+
+If a separate cloud comparison is desired later, review the [official Tripo v3.1 model page](https://developers.tripo3d.ai/en/models/v3-1), [image-to-model API](https://developers.tripo3d.ai/en/docs/generation-image-to-model/standard), costs, and data handling before explicitly authorizing an upload.
 
 ## Blender import
 
-In Blender, choose **File > Import > glTF 2.0 (.glb/.gltf)** and select the generated GLB. Scale it as needed, then apply scale with **Ctrl+A > Scale** before remeshing or sculpt cleanup.
+You can drag a `.glb` into Blender's 3D viewport. Blender may show an import confirmation depending on version. The menu path is **File > Import > glTF 2.0 (.glb/.gltf)**.
+
+After import, apply scale with **Ctrl+A > Scale** before remeshing, sculpting, or rigging. Vertex-colored Hunyuan outputs display through the imported glTF color attribute; the stylized Sylveon uses ordinary named materials.
