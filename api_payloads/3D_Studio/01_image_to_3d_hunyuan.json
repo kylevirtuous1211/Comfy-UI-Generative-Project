@@ -4,7 +4,7 @@
     "1": {
       "class_type": "LoadImage",
       "inputs": {
-        "image": "zero123_test_input.png"
+        "image": "sylveon_reference.png"
       },
       "_meta": {
         "title": "Front reference"
@@ -92,7 +92,7 @@
     "6": {
       "class_type": "SaveImage",
       "inputs": {
-        "filename_prefix": "3d_studio/multiview",
+        "filename_prefix": "3d_studio/sylveon_multiview",
         "images": [
           "5",
           0
@@ -331,7 +331,7 @@
           "20",
           0
         ],
-        "filename_prefix": "3d_studio/asset"
+        "filename_prefix": "3d_studio/sylveon"
       },
       "_meta": {
         "title": "Preview and save GLB"

@@ -23,14 +23,16 @@ Everything runs locally, with no added dependency, telemetry, upload, or backgro
 
 2. Open <http://127.0.0.1:8188>.
 3. In **Workflows**, open **3D Studio Local / 01 Image to 3D - Stable Zero123 + Hunyuan3D**.
-4. Replace the image in **Front reference - replace this image**.
+4. The bundled sample is Sylveon. Replace the image in **Front reference - replace this image** when generating another subject.
 5. Click **Run**.
 
-Generated views are saved under `output/3d_studio`. The final mesh is saved there as `asset_*.glb` and appears in the Save GLB node's interactive preview.
+Generated views are saved under `output/3d_studio`. The bundled sample writes `sylveon_multiview_*.png` and `sylveon_*.glb`; change the two filename prefixes when generating another subject. The final mesh also appears in the Save GLB node's interactive preview.
+
+The bundled `input/sylveon_reference.png` is the Pokédex 700 HOME sprite from the [PokeAPI sprite repository](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/home/700.png), used here as a local reconstruction sample.
 
 To iterate on the turnaround before spending time on geometry, temporarily mute the **Preview and save Blender-ready GLB** node. ComfyUI will then execute only the Save Image branch. Unmute Save GLB when the three generated views look coherent.
 
-On the installed RTX 6000 Ada, the validated sample completed the uncached multiview stage in about 23 seconds and the complete geometry/export graph in roughly two minutes.
+On the installed RTX 6000 Ada, the validated Sylveon sample completed the full uncached graph in about 43 seconds.
 
 ## Choose a good input
 
@@ -52,7 +54,7 @@ Both checkpoints are already installed in this workspace and are intentionally n
 
 ## API automation
 
-[`api_payloads/3D_Studio/01_image_to_3d_hunyuan.json`](api_payloads/3D_Studio/01_image_to_3d_hunyuan.json) is the same graph in ComfyUI's `/prompt` format. Put the referenced image in `input`, update node `1` if its filename differs, and POST the JSON body to `http://127.0.0.1:8188/prompt`.
+[`api_payloads/3D_Studio/01_image_to_3d_hunyuan.json`](api_payloads/3D_Studio/01_image_to_3d_hunyuan.json) is the same graph in ComfyUI's `/prompt` format. It uses `input/sylveon_reference.png` by default. Put another reference in `input`, update node `1` and the output prefixes if needed, then POST the JSON body to `http://127.0.0.1:8188/prompt`.
 
 The API payload uses fixed seeds for reproducible validation. Change the `seed` values on nodes `4` and `18` when you want new views or geometry.
 

@@ -16,7 +16,7 @@
       ],
       "title": "Front reference — replace this image",
       "properties": {"Node name for S&R": "LoadImage", "cnr_id": "comfy-core", "ver": "0.3.43"},
-      "widgets_values": ["zero123_test_input.png", "image"]
+      "widgets_values": ["sylveon_reference.png", "image"]
     },
     {
       "id": 2,
@@ -119,7 +119,7 @@
       ],
       "title": "Preview and save generated views",
       "properties": {"Node name for S&R": "SaveImage", "cnr_id": "comfy-core", "ver": "0.3.43"},
-      "widgets_values": ["3d_studio/multiview"]
+      "widgets_values": ["3d_studio/sylveon_multiview"]
     },
     {
       "id": 7,
@@ -414,7 +414,7 @@
           "cameraType": "perspective"
         }
       },
-      "widgets_values": ["3d_studio/asset", ""]
+      "widgets_values": ["3d_studio/sylveon", ""]
     }
   ],
   "links": [
