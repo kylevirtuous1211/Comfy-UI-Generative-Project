@@ -1,0 +1,341 @@
+{
+  "client_id": "comfyui-3d-studio",
+  "prompt": {
+    "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "zero123_test_input.png"
+      },
+      "_meta": {
+        "title": "Front reference"
+      }
+    },
+    "2": {
+      "class_type": "ImageOnlyCheckpointLoader",
+      "inputs": {
+        "ckpt_name": "stable_zero123.ckpt"
+      },
+      "_meta": {
+        "title": "Stable Zero123"
+      }
+    },
+    "3": {
+      "class_type": "StableZero123_Conditioning_Batched",
+      "inputs": {
+        "width": 256,
+        "height": 256,
+        "batch_size": 3,
+        "elevation": 0.0,
+        "azimuth": 90.0,
+        "elevation_batch_increment": 0.0,
+        "azimuth_batch_increment": 90.0,
+        "clip_vision": [
+          "2",
+          1
+        ],
+        "init_image": [
+          "1",
+          0
+        ],
+        "vae": [
+          "2",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Generate left, back, and right views"
+      }
+    },
+    "4": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 237514639057560,
+        "steps": 20,
+        "cfg": 5.0,
+        "sampler_name": "euler",
+        "scheduler": "sgm_uniform",
+        "denoise": 1.0,
+        "model": [
+          "2",
+          0
+        ],
+        "positive": [
+          "3",
+          0
+        ],
+        "negative": [
+          "3",
+          1
+        ],
+        "latent_image": [
+          "3",
+          2
+        ]
+      },
+      "_meta": {
+        "title": "Sample novel views"
+      }
+    },
+    "5": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "4",
+          0
+        ],
+        "vae": [
+          "2",
+          2
+        ]
+      }
+    },
+    "6": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "filename_prefix": "3d_studio/multiview",
+        "images": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Save generated views"
+      }
+    },
+    "7": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ],
+        "batch_index": 0,
+        "length": 1
+      },
+      "_meta": {
+        "title": "Left view"
+      }
+    },
+    "8": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ],
+        "batch_index": 1,
+        "length": 1
+      },
+      "_meta": {
+        "title": "Back view"
+      }
+    },
+    "9": {
+      "class_type": "ImageFromBatch",
+      "inputs": {
+        "image": [
+          "5",
+          0
+        ],
+        "batch_index": 2,
+        "length": 1
+      },
+      "_meta": {
+        "title": "Right view"
+      }
+    },
+    "10": {
+      "class_type": "ImageOnlyCheckpointLoader",
+      "inputs": {
+        "ckpt_name": "hunyuan3d-dit-v2-mv_fp16.safetensors"
+      },
+      "_meta": {
+        "title": "Hunyuan3D 2.0 multiview"
+      }
+    },
+    "11": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "10",
+          1
+        ],
+        "image": [
+          "1",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode front"
+      }
+    },
+    "12": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "10",
+          1
+        ],
+        "image": [
+          "7",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode left"
+      }
+    },
+    "13": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "10",
+          1
+        ],
+        "image": [
+          "8",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode back"
+      }
+    },
+    "14": {
+      "class_type": "CLIPVisionEncode",
+      "inputs": {
+        "clip_vision": [
+          "10",
+          1
+        ],
+        "image": [
+          "9",
+          0
+        ],
+        "crop": "none"
+      },
+      "_meta": {
+        "title": "Encode right"
+      }
+    },
+    "15": {
+      "class_type": "Hunyuan3Dv2ConditioningMultiView",
+      "inputs": {
+        "front": [
+          "11",
+          0
+        ],
+        "left": [
+          "12",
+          0
+        ],
+        "back": [
+          "13",
+          0
+        ],
+        "right": [
+          "14",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Four-view conditioning"
+      }
+    },
+    "16": {
+      "class_type": "ModelSamplingAuraFlow",
+      "inputs": {
+        "model": [
+          "10",
+          0
+        ],
+        "shift": 1.0
+      }
+    },
+    "17": {
+      "class_type": "EmptyLatentHunyuan3Dv2",
+      "inputs": {
+        "resolution": 3072,
+        "batch_size": 1
+      }
+    },
+    "18": {
+      "class_type": "KSampler",
+      "inputs": {
+        "seed": 502126049100058,
+        "steps": 20,
+        "cfg": 7.5,
+        "sampler_name": "euler",
+        "scheduler": "normal",
+        "denoise": 1.0,
+        "model": [
+          "16",
+          0
+        ],
+        "positive": [
+          "15",
+          0
+        ],
+        "negative": [
+          "15",
+          1
+        ],
+        "latent_image": [
+          "17",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Sample 3D shape"
+      }
+    },
+    "19": {
+      "class_type": "VAEDecodeHunyuan3D",
+      "inputs": {
+        "samples": [
+          "18",
+          0
+        ],
+        "vae": [
+          "10",
+          2
+        ],
+        "num_chunks": 8000,
+        "octree_resolution": 256
+      },
+      "_meta": {
+        "title": "Decode shape"
+      }
+    },
+    "20": {
+      "class_type": "VoxelToMesh",
+      "inputs": {
+        "voxel": [
+          "19",
+          0
+        ],
+        "algorithm": "surface net",
+        "threshold": 0.6
+      },
+      "_meta": {
+        "title": "Extract mesh"
+      }
+    },
+    "21": {
+      "class_type": "SaveGLB",
+      "inputs": {
+        "mesh": [
+          "20",
+          0
+        ],
+        "filename_prefix": "3d_studio/asset"
+      },
+      "_meta": {
+        "title": "Preview and save GLB"
+      }
+    }
+  }
+}
