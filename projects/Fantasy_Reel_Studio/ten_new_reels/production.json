@@ -1,0 +1,336 @@
+{
+  "project": "Ten New Fantasy Reels",
+  "delivery": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "seconds_per_card": 4.0,
+    "cards_per_reel": 3,
+    "duration_seconds": 12.0,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "creative_rule": "Use original mystical non-human creatures or clearly stylized cute anime characters. Never use photorealistic, realistic, or live-action humans.",
+  "reels": [
+    {
+      "id": "01",
+      "slug": "dew_that_remembers",
+      "title": "THE DEW THAT REMEMBERS",
+      "subject": "Luma, a lavender moon-moth apothecary",
+      "style": "luminous storybook gouache",
+      "setting": "rain-soaked mushroom canal market",
+      "palette": "indigo, plum, cyan, and gold",
+      "beats": [
+        "Luma collects star-dew from giant mushroom caps",
+        "a crystal vial releases a miniature aurora",
+        "one glowing drop revives a sleeping moonflower"
+      ],
+      "captions": [
+        "THE DEW THAT REMEMBERS",
+        "STARLIGHT KEEPS A MEMORY",
+        "WHAT WOULD YOU REVIVE?"
+      ],
+      "motion_preset": "zoom_in",
+      "motion_amount": 0.07,
+      "font": "CinzelDecorative-Bold.ttf",
+      "font_size": 56,
+      "fill_color": "#F7E8B8",
+      "stroke_color": "#17152E",
+      "sheet_file": "reel_01_dew_remembers.png",
+      "music": {
+        "prompt": "Original instrumental magical rain miniature: celesta droplets, glass chimes, warm bowed strings, soft frame drum, and watery ambience. Tender nocturnal wonder with a three-beat twelve-second arc, a luminous lift near eight seconds, and a clean gentle resolve. No vocals, no recognizable melody, no trailer boom.",
+        "bpm": 72,
+        "key": "E minor",
+        "seed": 91001
+      }
+    },
+    {
+      "id": "02",
+      "slug": "sunbread_at_midnight",
+      "title": "SUNBREAD AT MIDNIGHT",
+      "subject": "a tiny ember salamander baker",
+      "style": "tactile clay stop-motion",
+      "setting": "intricate basalt bakery inside a friendly volcano",
+      "palette": "charcoal, cream, coral, and furnace orange",
+      "beats": [
+        "the salamander kneads softly glowing dough",
+        "the oven hiccups a shower of harmless sparks",
+        "the rising loaf becomes a sunrise over the cavern village"
+      ],
+      "captions": [
+        "SUNBREAD AT MIDNIGHT",
+        "ONE SPARK. ONE LOAF.",
+        "SHARE THE WARMTH"
+      ],
+      "motion_preset": "pan_right",
+      "motion_amount": 0.09,
+      "font": "ArchivoBlack-Regular.ttf",
+      "font_size": 60,
+      "fill_color": "#FFF0C2",
+      "stroke_color": "#3B160F",
+      "sheet_file": "reel_02_sunbread_midnight.png",
+      "music": {
+        "prompt": "Original playful volcanic kitchen instrumental: hand percussion, bassoon-like woodwind, pizzicato low strings, ceramic taps, fire pops, and a bright bell flourish. Comic warmth, bouncy twelve-second arc, tiny spark accent around four seconds, radiant payoff near eight seconds, clean ending. Instrumental only, no recognizable melody.",
+        "bpm": 104,
+        "key": "C major",
+        "seed": 91002
+      }
+    },
+    {
+      "id": "03",
+      "slug": "library_below_the_tide",
+      "title": "LIBRARY BELOW THE TIDE",
+      "subject": "a mystical glass-koi archivist",
+      "style": "animated stained-glass mosaic",
+      "setting": "flooded cathedral library with coral shelves",
+      "palette": "teal, ruby, cobalt, and antique gold",
+      "beats": [
+        "the koi discovers a blank floating book",
+        "its ribbon-like tail paints a constellation across the pages",
+        "the light spreads and awakens the archive as a living reef"
+      ],
+      "captions": [
+        "LIBRARY BELOW THE TIDE",
+        "THE SEALED STORY WOKE",
+        "WHAT STORY FOUND YOU?"
+      ],
+      "motion_preset": "pan_left",
+      "motion_amount": 0.08,
+      "font": "PirataOne-Regular.ttf",
+      "font_size": 64,
+      "fill_color": "#F6D58A",
+      "stroke_color": "#062B37",
+      "sheet_file": "reel_03_library_below_tide.png",
+      "music": {
+        "prompt": "Original underwater sacred instrumental: crystal bowls, harp harmonics, deep water resonance, bowed glass, and slow luminous pulses. Mysterious but welcoming, three clear twelve-second movements, a constellation shimmer around five seconds, reef awakening near nine seconds, soft resolved ending. No vocals or choir, no recognizable melody.",
+        "bpm": 58,
+        "key": "D minor",
+        "seed": 91003
+      }
+    },
+    {
+      "id": "04",
+      "slug": "express_to_cloud_nine",
+      "title": "EXPRESS TO CLOUD NINE",
+      "subject": "a tiny cloud-fox courier",
+      "style": "crisp high-detail cel anime",
+      "setting": "floating windmill archipelago above a ribbon storm",
+      "palette": "azure, white, vermilion, and lime",
+      "beats": [
+        "the fox launches with a sealed letter",
+        "it surfs a wind ribbon ahead of a playful thunderstorm",
+        "the letter reaches a lonely thunderbird chick as rain becomes confetti"
+      ],
+      "captions": [
+        "EXPRESS TO CLOUD NINE",
+        "OUTRUN THE STORM",
+        "DELIVER HOPE"
+      ],
+      "motion_preset": "pan_right",
+      "motion_amount": 0.12,
+      "font": "ArchivoBlack-Regular.ttf",
+      "font_size": 58,
+      "fill_color": "#FFF9E8",
+      "stroke_color": "#17375E",
+      "sheet_file": "reel_04_express_cloud_nine.png",
+      "music": {
+        "prompt": "Original exhilarating sky-courier instrumental: rapid plucked strings, airy hand drums, piccolo-like wind melody, soft rushing air, and a hopeful bell flourish. Light fast motion, twelve-second chase arc, storm tension in the middle, warm landing at the end. Instrumental only, no recognizable melody.",
+        "bpm": 132,
+        "key": "G major",
+        "seed": 91004
+      }
+    },
+    {
+      "id": "05",
+      "slug": "garden_that_kept_time",
+      "title": "THE GARDEN THAT KEPT TIME",
+      "subject": "a gentle moss-and-stone golem groundskeeper",
+      "style": "handcrafted miniature diorama",
+      "setting": "abandoned brass clock garden at dawn",
+      "palette": "fern green, verdigris, copper, and dawn pink",
+      "beats": [
+        "the golem winds a seed-shaped clock",
+        "gears sprout roots, vines, and tiny flowers",
+        "mechanical butterflies carry dawn across the restored garden"
+      ],
+      "captions": [
+        "THE GARDEN THAT KEPT TIME",
+        "THE GEARS GREW ROOTS",
+        "NOTHING BLOOMS TOO LATE"
+      ],
+      "motion_preset": "zoom_in",
+      "motion_amount": 0.06,
+      "font": "MedievalSharp-Regular.ttf",
+      "font_size": 58,
+      "fill_color": "#FFF0CF",
+      "stroke_color": "#173A32",
+      "sheet_file": "reel_05_garden_kept_time.png",
+      "music": {
+        "prompt": "Original intimate clock-garden instrumental: delicate clock ticks, music box, warm cello, thumb piano, tiny brass clicks, and awakening birds. Wistful beginning, organic growth through the middle, sunrise release near ten seconds, clean hopeful cadence. Instrumental only and entirely original.",
+        "bpm": 66,
+        "key": "A minor",
+        "seed": 91005
+      }
+    },
+    {
+      "id": "06",
+      "slug": "fold_the_horizon",
+      "title": "FOLD THE HORIZON",
+      "subject": "a small origami dragon",
+      "style": "layered paper-cut animation",
+      "setting": "vast folded-paper desert becoming a river valley",
+      "palette": "parchment, coral, turquoise, and ink blue",
+      "beats": [
+        "the dragon discovers one blue paper scrap",
+        "it folds the scrap into a winding river",
+        "water unfolds the desert into color and paper birds"
+      ],
+      "captions": [
+        "FOLD THE HORIZON",
+        "ONE SCRAP BECAME A RIVER",
+        "WHAT WOULD YOU UNFOLD?"
+      ],
+      "motion_preset": "alternate",
+      "motion_amount": 0.10,
+      "font": "NotoSerifTC-wght.ttf",
+      "font_size": 54,
+      "fill_color": "#FFF7E2",
+      "stroke_color": "#243A55",
+      "sheet_file": "reel_06_fold_horizon.png",
+      "music": {
+        "prompt": "Original paper-desert instrumental: wooden marimba, breathy flute, paper-fold percussion, soft plucked strings, and a fresh water motif. Inventive gentle momentum across twelve seconds, crease-like rhythmic accents, wide colorful release near nine seconds, neat final fold. No vocals, no recognizable melody.",
+        "bpm": 92,
+        "key": "D major",
+        "seed": 91006
+      }
+    },
+    {
+      "id": "07",
+      "slug": "ink_between_stars",
+      "title": "THE INK BETWEEN STARS",
+      "subject": "a celestial ink-eel",
+      "style": "expressive monochrome ink wash with one red accent",
+      "setting": "an endless paper ocean beneath an unfinished sky",
+      "palette": "black, ivory, cobalt, and one vermilion seal-red accent",
+      "beats": [
+        "the eel paints a moon with its tail",
+        "spilled cobalt ink becomes constellations",
+        "the stars join into a doorway above the paper sea"
+      ],
+      "captions": [
+        "THE INK BETWEEN STARS",
+        "DRAW A DOOR",
+        "STEP BEYOND THE SKY"
+      ],
+      "motion_preset": "pan_left",
+      "motion_amount": 0.07,
+      "font": "GrenzeGotisch-wght.ttf",
+      "font_size": 62,
+      "fill_color": "#F5F0DF",
+      "stroke_color": "#101728",
+      "sheet_file": "reel_07_ink_between_stars.png",
+      "music": {
+        "prompt": "Original meditative ink-wash instrumental: audible brush texture, low silk-string drone, breath flute, sparse wood knocks, and one deep temple bell. Spacious twelve-second flow, cobalt shimmer in the middle, weightless ascent and one clean bell ending. Instrumental only, no recognizable melody.",
+        "bpm": 48,
+        "key": "C minor",
+        "seed": 91007
+      }
+    },
+    {
+      "id": "08",
+      "slug": "smallest_observatory",
+      "title": "THE SMALLEST OBSERVATORY",
+      "subject": "a prismatic crystal beetle astronomer",
+      "style": "faceted low-poly fantasy CG",
+      "setting": "geometric observatory on an ice moon",
+      "palette": "ultraviolet, cyan, silver, and black",
+      "beats": [
+        "the beetle aligns a colossal crystal lens",
+        "a meteor splits into a spectral fan of light",
+        "hidden ringed worlds appear reflected across the ice"
+      ],
+      "captions": [
+        "THE SMALLEST OBSERVATORY",
+        "ONE LENS FOUND WORLDS",
+        "LOOK FARTHER THAN FEAR"
+      ],
+      "motion_preset": "zoom_out",
+      "motion_amount": 0.11,
+      "font": "ArchivoBlack-Regular.ttf",
+      "font_size": 56,
+      "fill_color": "#EAFBFF",
+      "stroke_color": "#20163D",
+      "sheet_file": "reel_08_smallest_observatory.png",
+      "music": {
+        "prompt": "Original icy cosmic instrumental: granular synth, brittle crystal chimes, quiet electronic pulse, glassy arpeggio, and a distant sub-bass bloom. Precise lonely opening, spectral expansion at six seconds, immense triumphant reveal by ten seconds, clean short ending. No vocals, no recognizable theme.",
+        "bpm": 84,
+        "key": "F minor",
+        "seed": 91008
+      }
+    },
+    {
+      "id": "09",
+      "slug": "tea_for_house_ghost",
+      "title": "TEA FOR THE HOUSE GHOST",
+      "subject": "a shy mushroom spirit hosting a quilt-like ghost",
+      "style": "hand-stitched felt puppet theatre",
+      "setting": "richly cluttered enchanted attic tea room",
+      "palette": "dusty mauve, mustard, forest green, and ivory",
+      "beats": [
+        "the mushroom spirit sets tea for an empty chair",
+        "soft knocks and floating crumbs reveal an unseen guest",
+        "a patchwork ghost appears as steam paints stars on the rafters"
+      ],
+      "captions": [
+        "TEA FOR THE HOUSE GHOST",
+        "THE EMPTY CHAIR KNOCKED",
+        "KINDNESS SAVED A SEAT"
+      ],
+      "motion_preset": "pan_right",
+      "motion_amount": 0.06,
+      "font": "MedievalSharp-Regular.ttf",
+      "font_size": 58,
+      "fill_color": "#FFF1CF",
+      "stroke_color": "#3D2943",
+      "sheet_file": "reel_09_tea_house_ghost.png",
+      "music": {
+        "prompt": "Original cozy-spooky attic instrumental: kettle whistle, soft wooden knocks, pizzicato strings, muted toy piano, felted drum taps, and warm humming-like reed tones without voices. Gentle comic twelve-second reveal, pause for the knock, cozy final cadence. No vocals, no recognizable melody.",
+        "bpm": 78,
+        "key": "Bb major",
+        "seed": 91009
+      }
+    },
+    {
+      "id": "10",
+      "slug": "last_train_through_reef",
+      "title": "LAST TRAIN THROUGH THE REEF",
+      "subject": "a neon axolotl conductor",
+      "style": "sleek holographic vector animation",
+      "setting": "underwater metro through a colossal bioluminescent reef",
+      "palette": "magenta, cyan, ultramarine, and electric violet",
+      "beats": [
+        "the axolotl sparks a route across a blank glowing ticket",
+        "the train races through shifting coral gates",
+        "the tunnel opens into a migration of luminous sky-rays"
+      ],
+      "captions": [
+        "LAST TRAIN THROUGH THE REEF",
+        "THE ROUTE LIT UP",
+        "ONE STOP PAST WONDER"
+      ],
+      "motion_preset": "zoom_in",
+      "motion_amount": 0.13,
+      "font": "PressStart2P-Regular.ttf",
+      "font_size": 38,
+      "fill_color": "#F6FCFF",
+      "stroke_color": "#170833",
+      "sheet_file": "reel_10_last_train_reef.png",
+      "music": {
+        "prompt": "Original neon underwater transit instrumental: bright synth arpeggio, light breakbeat, sonar pings, bubbling bass, glass percussion, and an ecstatic harmonic lift. Fast clean twelve-second journey, rhythmic tunnel section, vast luminous reveal near nine seconds, crisp ending. Instrumental only, no recognizable melody.",
+        "bpm": 124,
+        "key": "Eb minor",
+        "seed": 91010
+      }
+    }
+  ]
+}

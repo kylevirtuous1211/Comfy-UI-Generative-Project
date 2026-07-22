@@ -1,0 +1,536 @@
+{
+  "id": "a3b7ba33-76af-48e2-906b-211db01b1bb9",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CLIPLoader",
+      "pos": [
+        -820.0000811524385,
+        3579.99989518941
+      ],
+      "size": [
+        430,
+        150
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen3.5_9b_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_bf16.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3.5_9b_bf16.safetensors",
+        "stable_diffusion",
+        "default"
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [
+        -810.0000738820444,
+        3819.999892124373
+      ],
+      "size": [
+        420,
+        370
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 2,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "FantasyReel_Creature_Anchor.png",
+        "image"
+      ]
+    },
+    {
+      "id": 3,
+      "type": "TextGenerate",
+      "pos": [
+        -310,
+        3580
+      ],
+      "size": [
+        430,
+        482.65625
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "links": [
+            3,
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "TextGenerate"
+      },
+      "widgets_values": [
+        "You are the senior storyboard director for an original vertical fantasy choice reel. Build a cohesive 30-second reel inspired only by this format grammar: immediate question hook, a sequence of striking destinations or roles, two complementary views per choice, restrained cinematic motion, deterministic typography added later, and a final comment-your-choice call to action. Do not copy names, characters, compositions, captions, or music from any reference.\n\nCONCEPT TO DEVELOP: Five mythical night-shift destinations hidden along one enchanted rail line. Each destination must feel distinct, desirable, and slightly dangerous, while sharing one visual world and one recurring traveler. The recurring traveler must be a mystical non-human creature or a clearly stylized cute anime-style character; never use a photorealistic, realistic, or live-action human. You may replace the concept sentence before queuing, but keep this character rule.\n\nReturn exactly one valid JSON object and nothing else. No Markdown, code fences, commentary, or trailing commas. Use double quotes for every key and string.\n\nUse exactly 12 cards, each 2.5 seconds: card 1 is the hook; cards 2-11 are five choices with exactly two consecutive views per choice (establishing then detail); card 12 is the CTA. Total duration must be 30 seconds.\n\nRequired top-level keys in this exact order: \"project_title\", \"hook\", \"format\", \"visual_bible\", \"cards\", \"music_prompt\", \"caption\", \"hashtags\".\n\n\"format\" must equal {\"aspect_ratio\":\"9:16\",\"width\":928,\"height\":1664,\"delivery_width\":720,\"delivery_height\":1280,\"duration_seconds\":30,\"fps\":24}.\n\n\"visual_bible\" must contain \"render_style\", \"palette\", \"recurring_traveler\", \"world_rules\", \"continuity_lock\", and \"caption_style\". Choose one coherent render style: painterly mystical-creature fantasy, polished cozy 16-bit pixel art, or polished cute anime fantasy illustration. Do not mix render styles within a reel.\n\nEach card object must contain these keys in this exact order: \"card\", \"start_seconds\", \"duration_seconds\", \"role\", \"choice_number\", \"choice_name\", \"overlay_text\", \"image_prompt\", \"motion_prompt\", \"transition\". Role must be \"hook\", \"choice_establishing\", \"choice_detail\", or \"cta\". choice_number and choice_name must be null for hook and CTA. Each choice name must be original, memorable, 1-3 words, and identical across its two cards. overlay_text must be under 32 characters and contain only the later typography, never instructions to draw text.\n\nEvery image_prompt must be production-ready for Qwen Image 2512, repeat the exact recurring traveler and continuity lock, specify 9:16 portrait composition, reserve uncluttered negative space in the upper or lower third for later captions, describe camera, lens, lighting, depth, foreground, midground, background, and palette, and end exactly with: no letters, no words, no numbers, no signage, no logo, no watermark, no border. Do not request typography inside the image.\n\nEvery motion_prompt must preserve the keyframe and request one restrained move only: slow push-in, gentle lateral parallax, or forward ride motion; add subtle environmental motion; require stable anatomy and architecture; and say no cuts, no morphing, no new objects, no camera shake.\n\nThe hook overlay must be a direct question. The CTA overlay must ask viewers to comment their choice. The music_prompt must request a 32-second original instrumental fantasy cue, no vocals, no recognizable melody, with a clean two-beat intro, subtle accents every 2.5 seconds, and a resolved ending. hashtags must be an array of 5-8 strings without spaces.\n\nBefore answering, silently validate parseable JSON, exact key order, exactly 12 cards, exact 2.5-second increments from 0 through 27.5, five paired choices, and a 30-second total.",
+        4096,
+        "on",
+        0.25,
+        40,
+        0.9,
+        0.02,
+        1.05,
+        0,
+        0,
+        false
+      ]
+    },
+    {
+      "id": 4,
+      "type": "PreviewAny",
+      "pos": [
+        1600,
+        3580
+      ],
+      "size": [
+        460,
+        520
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "title": "RAW QWEN RESPONSE — debug",
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": 7,
+      "type": "FantasyReelPlanParser",
+      "pos": [
+        180,
+        3580
+      ],
+      "size": [
+        360,
+        260
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "raw_response",
+          "type": "STRING",
+          "widget": {
+            "name": "raw_response"
+          },
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "prompts_json",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "titles_json",
+          "type": "STRING",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "music_prompt",
+          "type": "STRING",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "video_prompts_json",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "NORMALIZE STORYBOARD OUTPUTS",
+      "properties": {
+        "Node name for S&R": "FantasyReelPlanParser",
+        "cnr_id": "ComfyUI-FantasyReelStudio",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        ""
+      ]
+    },
+    {
+      "id": 8,
+      "type": "PreviewAny",
+      "pos": [
+        580,
+        3580
+      ],
+      "size": [
+        480,
+        520
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 5
+        }
+      ],
+      "outputs": [],
+      "title": "COPY → 11 QUALITY KEYFRAME — prompts_json",
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": 9,
+      "type": "PreviewAny",
+      "pos": [
+        1090,
+        3580
+      ],
+      "size": [
+        440,
+        360
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 6
+        }
+      ],
+      "outputs": [],
+      "title": "COPY → 04 EDITOR — titles_json",
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": 10,
+      "type": "PreviewAny",
+      "pos": [
+        1090,
+        3970
+      ],
+      "size": [
+        440,
+        300
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 7
+        }
+      ],
+      "outputs": [],
+      "title": "COPY → 13 QUALITY MUSIC — music_prompt",
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": 11,
+      "type": "PreviewAny",
+      "pos": [
+        580,
+        4130
+      ],
+      "size": [
+        480,
+        520
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 8
+        }
+      ],
+      "outputs": [],
+      "title": "COPY → 14 QUALITY MOTION — video_prompts_json",
+      "properties": {
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "cnr_id": "comfy-core",
+        "ver": "0.18.1",
+        "Node name for S&R": "PreviewAny"
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": 6,
+      "type": "MarkdownNote",
+      "pos": [
+        -1420,
+        3580
+      ],
+      "size": [
+        560,
+        680
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# QUALITY STORYBOARD — Qwen3.5 9B\n\nEdit the **CONCEPT TO DEVELOP** line, then queue. The LLM returns a rich 12-card plan; **Fantasy Reel Plan Parser** normalizes it into four copy-ready outputs:\n\n- `prompts_json` → copy individual image prompts into **11 Quality Keyframe**.\n- `titles_json` → paste into **04 Edit Reel** for deterministic typography.\n- `video_prompts_json` → copy motion prompts into **14 Quality Motion**.\n- `music_prompt` → paste into **13 Quality Music**.\n\nThe raw response preview remains available for debugging. The image loader is disabled; enable and connect it only for intentional visual-reference analysis. All image prompts reserve caption space and forbid diffusion-rendered lettering.\n\n## Required model\n\n- [qwen3.5_9b_bf16.safetensors](https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_bf16.safetensors)\n\nStore at `ComfyUI/models/text_encoders/qwen3.5_9b_bf16.safetensors`. This BF16 9B checkpoint is the quality storyboard tier selected for the 48 GB GPU."
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      3,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      3,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      4,
+      3,
+      0,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      5,
+      7,
+      0,
+      8,
+      0,
+      "STRING"
+    ],
+    [
+      6,
+      7,
+      1,
+      9,
+      0,
+      "STRING"
+    ],
+    [
+      7,
+      7,
+      2,
+      10,
+      0,
+      "STRING"
+    ],
+    [
+      8,
+      7,
+      3,
+      11,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.637255983510033,
+      "offset": [
+        1670.5994309815867,
+        -3061.81244596459
+      ]
+    },
+    "frontendVersion": "1.42.8",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

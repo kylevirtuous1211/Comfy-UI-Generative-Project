@@ -335,3 +335,9 @@
 - In reviews, prioritize real user impact: crashes, wrong dtype/device behavior,
   memory regressions, broken model loading, workflow incompatibility, and noisy
   or misleading user-facing output.
+
+## Fantasy Reel Studio Creative Direction
+
+- Fantasy Reel Studio must not use photorealistic, realistic, or live-action
+  human characters. Use original mystical non-human creatures or clearly
+  stylized cute anime-style characters.

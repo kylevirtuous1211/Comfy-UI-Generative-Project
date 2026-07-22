@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "project_id": "reel_02_pixel",
+  "working_title": "Choose Your Night Shift",
+  "originality_note": "Original concept and assets. Uses only the short-form choose-one card grammar of the supplied references; it does not reproduce their characters, locations, wording, music, or artwork.",
+  "hook": "CHOOSE YOUR NIGHT SHIFT",
+  "format": {
+    "aspect_ratio": "9:16",
+    "delivery_width": 720,
+    "delivery_height": 1280,
+    "fps": 24,
+    "duration_seconds": 15.0,
+    "card_count": 6,
+    "seconds_per_card": 2.5,
+    "total_frames": 360
+  },
+  "generation": {
+    "preferred_model": "Qwen Image 2512 FP8",
+    "preferred_source_width": 928,
+    "preferred_source_height": 1664,
+    "preferred_steps": 50,
+    "preferred_cfg": 4.0,
+    "preview_model": "FLUX.2 Klein 4B distilled",
+    "preview_source_width": 720,
+    "preview_source_height": 1280,
+    "preview_steps": 4,
+    "preview_cfg": 1.0,
+    "batch_size": 1,
+    "same_style_reference_for_cards_2_to_6": true
+  },
+  "creative_direction": {
+    "medium": "cozy native 16-bit pixel art with crisp square pixels, deliberate hard-edged pixel clusters, restrained ordered dithering, no antialiasing, no smooth painterly gradients, and no 3D rendering",
+    "camera": "portrait 9:16, orthographic three-quarter view, readable layered depth, tiny traveler in the lower-middle third, uncluttered upper 24 percent reserved for an editor-added caption",
+    "palette": {
+      "ink_navy": "#10162F",
+      "deep_indigo": "#252856",
+      "rain_teal": "#2F6F78",
+      "moon_cream": "#F6E7B0",
+      "lantern_amber": "#F2A65A",
+      "traveler_plum": "#7E4A76",
+      "moss_green": "#78A96B"
+    },
+    "recurring_traveler": "A tiny original traveler with a round silhouette, deep-plum hooded coat, mustard-yellow square satchel, one short teal scarf tail, dark boots, and no visible facial detail. Keep the colors, proportions, clothing, and left-side satchel identical in every card.",
+    "lighting": "midnight blue ambient light with small pools of warm amber task light and sparse moon-cream highlights",
+    "caption_zone": "Keep the upper 24 percent calm, dark, high-contrast, and free of faces, lamps, roof peaks, stars, signs, or other focal detail.",
+    "global_negative": "No generated words, letters, numbers, captions, signs, menus, labels, logos, signatures, watermarks, interface elements, frames, or borders. No known characters or franchises. No photorealism, smooth digital painting, anime line art, 3D render, vector art, soft-focus blur, anti-aliased edges, malformed pixel grid, extra people, duplicated traveler, visible facial features, or inconsistent clothing."
+  },
+  "editor": {
+    "motion_system": "FantasyReelFrames deterministic post-only Ken Burns",
+    "motion_preset": "alternate",
+    "motion_amount": 0.055,
+    "resolved_sequence": [
+      "zoom_in",
+      "pan_right",
+      "zoom_out",
+      "pan_left",
+      "zoom_in",
+      "pan_right"
+    ],
+    "transition": "cut",
+    "transition_seconds": 0.0,
+    "font_file": "PressStart2P-Regular.ttf",
+    "font_size_px": 44,
+    "caption_anchor": "top",
+    "caption_y_percent": 10.0,
+    "fill_color": "#F6E7B0",
+    "stroke_color": "#10162F",
+    "stroke_width": 4,
+    "shadow_color": "#000000C0",
+    "shadow_x": 4,
+    "shadow_y": 6,
+    "shadow_blur": 0,
+    "intro_text": "",
+    "intro_seconds": 0.0,
+    "outro_text": "",
+    "outro_seconds": 0.0,
+    "caption_rule": "Add every title only in the editor. Never ask either image model to draw typography."
+  },
+  "cards": [
+    {
+      "index": 1,
+      "role": "hook",
+      "timecode": "00:00.000-00:02.500",
+      "duration_seconds": 2.5,
+      "choice_name": "",
+      "overlay_text": "CHOOSE YOUR NIGHT SHIFT",
+      "seed": 820241,
+      "image_prompt": "Original cozy 16-bit pixel-art scene, portrait 9:16. At midnight, a tiny traveler with a round silhouette, deep-plum hooded coat, mustard-yellow square satchel on the left side, one short teal scarf tail, dark boots, and no visible facial detail pauses at the lower center of a quiet circular cobblestone junction. Four narrow paths lead toward four distant pools of light: a harbor lantern, a bakery oven glow, a rooftop telescope dome, and a moss-lit archive doorway, all abstract and without signs. The upper 24 percent is a calm uninterrupted field of ink navy and deep indigo reserved for a caption; keep stars and rooflines below that zone. Orthographic three-quarter view, clear foreground silhouette, readable layered depth, midnight blue ambience, lantern-amber pools, moon-cream rim light, tiny rain-teal accents, limited palette of #10162F #252856 #2F6F78 #F6E7B0 #F2A65A #7E4A76 #78A96B. Native 16-bit pixel art, crisp square pixels, hard-edged clusters, subtle ordered dithering, no antialiasing and no smooth gradients. No generated words, letters, numbers, captions, signs, logos, signatures, watermarks, UI, borders, known characters, photorealism, painting, anime, 3D render, extra people, duplicated traveler, or visible face.",
+      "motion_prompt": "Preserve the exact pixel grid and composition. Post-only slow 5.5 percent center-weighted zoom in across 2.5 seconds; no subject animation, morphing, interpolation, parallax, or scene change. Hard cut at 00:02.500.",
+      "edit_motion": {
+        "preset": "zoom_in",
+        "amount": 0.055,
+        "transition_out": "cut"
+      }
+    },
+    {
+      "index": 2,
+      "role": "choice",
+      "timecode": "00:02.500-00:05.000",
+      "duration_seconds": 2.5,
+      "choice_name": "Lantern Keeper",
+      "overlay_text": "LANTERN KEEPER",
+      "seed": 820257,
+      "image_prompt": "Original cozy 16-bit pixel-art scene, portrait 9:16. The same tiny traveler with a round silhouette, identical deep-plum hooded coat, mustard-yellow square satchel on the left side, one short teal scarf tail, dark boots, and no visible facial detail tends a brass harbor lantern from a small wooden dock at lower center-right. A rain-teal canal curves past miniature boats, round amber lanterns, wet indigo pilings, and a compact lighthouse workshop with blank undecorated walls; no signage anywhere. The traveler gently reaches toward one glowing lamp while moonlit ripples create a leading line from lower left. The upper 24 percent is calm ink-navy night fog with no stars, lamps, roofs, faces, or focal detail, reserved for a caption. Orthographic three-quarter view, layered quay depth, intimate amber task light against midnight blue, limited palette of #10162F #252856 #2F6F78 #F6E7B0 #F2A65A #7E4A76 #78A96B. Native 16-bit pixel art, crisp square pixels, hard-edged clusters, subtle ordered dithering, no antialiasing and no smooth gradients. No generated words, letters, numbers, captions, signs, menus, labels, logos, signatures, watermarks, UI, borders, known characters, photorealism, painting, anime, 3D render, extra people, duplicated traveler, or visible face.",
+      "motion_prompt": "Preserve the exact pixel grid and composition. Post-only slow horizontal pan right across 5.5 percent overscan for 2.5 seconds, revealing slightly more canal while the traveler stays stable; no subject animation, morphing, interpolation, parallax, or scene change. Hard cut at 00:05.000.",
+      "edit_motion": {
+        "preset": "pan_right",
+        "amount": 0.055,
+        "transition_out": "cut"
+      }
+    },
+    {
+      "index": 3,
+      "role": "choice",
+      "timecode": "00:05.000-00:07.500",
+      "duration_seconds": 2.5,
+      "choice_name": "Dream Baker",
+      "overlay_text": "DREAM BAKER",
+      "seed": 820273,
+      "image_prompt": "Original cozy 16-bit pixel-art scene, portrait 9:16. The same tiny traveler with a round silhouette, identical deep-plum hooded coat, mustard-yellow square satchel on the left side, one short teal scarf tail, dark boots, and no visible facial detail works the night shift in a narrow starlight bakery at lower center. A round brick oven glows lantern amber, blank unlabeled shelves hold crescent buns and tiny star-shaped pastries, a rain-teal kettle steams softly, and a cream flour trail arcs across an indigo tiled floor. The traveler presents one small glowing bun on a plain tray with no markings. The upper 24 percent is an uncluttered deep-indigo plaster wall in shadow, completely free of shelves, lamps, windows, faces, and detail, reserved for a caption. Orthographic three-quarter view, snug vertical interior, warm oven pool against midnight blue, limited palette of #10162F #252856 #2F6F78 #F6E7B0 #F2A65A #7E4A76 #78A96B. Native 16-bit pixel art, crisp square pixels, hard-edged clusters, subtle ordered dithering, no antialiasing and no smooth gradients. No generated words, letters, numbers, captions, signs, menus, labels, logos, signatures, watermarks, UI, borders, known characters, photorealism, painting, anime, 3D render, extra people, duplicated traveler, or visible face.",
+      "motion_prompt": "Preserve the exact pixel grid and composition. Post-only slow 5.5 percent zoom out across 2.5 seconds, beginning on the oven and traveler and ending on the full bakery; no subject animation, morphing, interpolation, parallax, or scene change. Hard cut at 00:07.500.",
+      "edit_motion": {
+        "preset": "zoom_out",
+        "amount": 0.055,
+        "transition_out": "cut"
+      }
+    },
+    {
+      "index": 4,
+      "role": "choice",
+      "timecode": "00:07.500-00:10.000",
+      "duration_seconds": 2.5,
+      "choice_name": "Star Cartographer",
+      "overlay_text": "STAR CARTOGRAPHER",
+      "seed": 820289,
+      "image_prompt": "Original cozy 16-bit pixel-art scene, portrait 9:16. The same tiny traveler with a round silhouette, identical deep-plum hooded coat, mustard-yellow square satchel on the left side, one short teal scarf tail, dark boots, and no visible facial detail maps the night sky in a compact rooftop observatory at lower center-left. A small brass telescope points through an open circular hatch, blank dark-blue map sheets contain only abstract dot constellations with no letters or numbers, cream pin-lights float over a plain worktable, and rain-teal glass instruments catch amber reflections. The upper 24 percent is a calm solid ink-navy interior shadow without stars, roof edges, instruments, faces, or focal detail, reserved for a caption. Orthographic three-quarter view, strong diagonal from desk to telescope, quiet midnight concentration, limited palette of #10162F #252856 #2F6F78 #F6E7B0 #F2A65A #7E4A76 #78A96B. Native 16-bit pixel art, crisp square pixels, hard-edged clusters, subtle ordered dithering, no antialiasing and no smooth gradients. No generated words, letters, numbers, captions, signs, menus, labels, logos, signatures, watermarks, UI, borders, known characters, photorealism, painting, anime, 3D render, extra people, duplicated traveler, or visible face.",
+      "motion_prompt": "Preserve the exact pixel grid and composition. Post-only slow horizontal pan left across 5.5 percent overscan for 2.5 seconds, moving from telescope toward the traveler and blank star maps; no subject animation, morphing, interpolation, parallax, or scene change. Hard cut at 00:10.000.",
+      "edit_motion": {
+        "preset": "pan_left",
+        "amount": 0.055,
+        "transition_out": "cut"
+      }
+    },
+    {
+      "index": 5,
+      "role": "choice",
+      "timecode": "00:10.000-00:12.500",
+      "duration_seconds": 2.5,
+      "choice_name": "Moss Librarian",
+      "overlay_text": "MOSS LIBRARIAN",
+      "seed": 820307,
+      "image_prompt": "Original cozy 16-bit pixel-art scene, portrait 9:16. The same tiny traveler with a round silhouette, identical deep-plum hooded coat, mustard-yellow square satchel on the left side, one short teal scarf tail, dark boots, and no visible facial detail catalogs a hidden root-cellar library at lower center. Curving tree roots form shelves of blank-spined books with absolutely no markings, soft moss-green cushions nestle between roots, tiny amber reading lamps illuminate a plain sorting desk, and rain-teal mushrooms create a low path through the foreground. The traveler carries one closed blank book toward an empty shelf. The upper 24 percent is a broad quiet arch of dark indigo earth and root shadow with no books, lamps, mushrooms, faces, or focal detail, reserved for a caption. Orthographic three-quarter view, gentle tunnel depth, sheltered and hushed mood, limited palette of #10162F #252856 #2F6F78 #F6E7B0 #F2A65A #7E4A76 #78A96B. Native 16-bit pixel art, crisp square pixels, hard-edged clusters, subtle ordered dithering, no antialiasing and no smooth gradients. No generated words, letters, numbers, captions, signs, menus, labels, logos, signatures, watermarks, UI, borders, known characters, photorealism, painting, anime, 3D render, extra people, duplicated traveler, or visible face.",
+      "motion_prompt": "Preserve the exact pixel grid and composition. Post-only slow 5.5 percent center-weighted zoom in across 2.5 seconds toward the traveler and amber desk pool; no subject animation, morphing, interpolation, parallax, or scene change. Hard cut at 00:12.500.",
+      "edit_motion": {
+        "preset": "zoom_in",
+        "amount": 0.055,
+        "transition_out": "cut"
+      }
+    },
+    {
+      "index": 6,
+      "role": "cta",
+      "timecode": "00:12.500-00:15.000",
+      "duration_seconds": 2.5,
+      "choice_name": "",
+      "overlay_text": "COMMENT YOUR SHIFT",
+      "seed": 820321,
+      "image_prompt": "Original cozy 16-bit pixel-art scene, portrait 9:16. The same tiny traveler with a round silhouette, identical deep-plum hooded coat, mustard-yellow square satchel on the left side, one short teal scarf tail, dark boots, and no visible facial detail stands at lower center beneath a moon-cream porch light, choosing among four small unmarked work tokens laid on a plain round table: a lantern silhouette, a crescent bun, a telescope silhouette, and a moss leaf. Behind the traveler, four narrow dark-indigo doorways glow faintly in matching amber, cream, teal, and moss tones, with no symbols, words, or signs on the doors. The upper 24 percent is calm ink-navy wall shadow with no lamp, doorway, objects, faces, or focal detail, reserved for a caption. Orthographic three-quarter view, centered satisfying return to the crossroads motif, warm invitation and clear visual closure, limited palette of #10162F #252856 #2F6F78 #F6E7B0 #F2A65A #7E4A76 #78A96B. Native 16-bit pixel art, crisp square pixels, hard-edged clusters, subtle ordered dithering, no antialiasing and no smooth gradients. No generated words, letters, numbers, captions, signs, menus, labels, logos, signatures, watermarks, UI, borders, known characters, photorealism, painting, anime, 3D render, extra people, duplicated traveler, or visible face.",
+      "motion_prompt": "Preserve the exact pixel grid and composition. Post-only slow horizontal pan right across 5.5 percent overscan for 2.5 seconds, ending with the traveler and four tokens balanced near center; no subject animation, morphing, interpolation, parallax, or scene change. End on a clean hard cut to black at 00:15.000.",
+      "edit_motion": {
+        "preset": "pan_right",
+        "amount": 0.055,
+        "transition_out": "hard_cut_to_black"
+      }
+    }
+  ],
+  "music_prompt": "Create an original instrumental 18-second cozy pixel-fantasy night-shift cue at 96 BPM in 4/4, centered in C minor and warming briefly toward E-flat major. Use a delicate music-box lead, soft square-wave arpeggio, muted pizzicato bass, tiny rain-stick texture, restrained brushed kick and snare, and sparse glass-bell accents. Structure: 0.0-2.5 seconds, one curious two-note hook; 2.5-12.5 seconds, four evenly shaped 2.5-second variations that add one small layer per choice card without changing tempo; 12.5-15.0 seconds, lift into a welcoming cadence with a clean resolved bell exactly at 15.0 seconds; 15.0-18.0 seconds, optional quiet reverb tail only. Warm, whimsical, nocturnal, loop-aware, uncluttered under captions, with crisp transients suitable for hard visual cuts. Instrumental only: no voice, chant, speech, lyrics, copyrighted melody, recognizable song, artist imitation, audio logo, or abrupt unresolved ending.",
+  "music_settings": {
+    "model": "ACE-Step 1.5 XL Turbo",
+    "duration_seconds": 18.0,
+    "bpm": 96,
+    "meter": "4/4",
+    "key": "C minor to E-flat major",
+    "lyrics": "[Instrumental]",
+    "final_reel_audio_in_seconds": 0.0,
+    "final_reel_audio_out_seconds": 15.0,
+    "editor_fade_in_seconds": 0.08,
+    "editor_fade_out_seconds": 0.12,
+    "target_integrated_lufs": -14.0,
+    "true_peak_ceiling_dbtp": -1.0
+  }
+}

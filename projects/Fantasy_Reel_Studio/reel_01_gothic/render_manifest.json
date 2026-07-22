@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "project_id": "reel_01_gothic",
+  "project_title": "The Five Realms of Vesper Gate",
+  "edit_strategy": "Load ten 2.5-second choice-card sources in order, duplicating one finished image for the two cards of each realm. FantasyReelFrames reuses the first loaded source for a separate 2.5-second static intro and the last loaded source for a separate 2.5-second static outro. Use hard cuts with no frame overlap.",
+  "realm_assets": {
+    "Briarwake": {
+      "source_image": "Fantasy_Reel_Studio/Reel01_Briarwake_QwenEdit.png",
+      "provenance": "new Qwen Image Edit 2511 render"
+    },
+    "Cinderhold": {
+      "source_image": "Fantasy_Reel_Studio/Reel01_Cinderhold_QwenEdit.png",
+      "provenance": "new Qwen Image Edit 2511 render"
+    },
+    "Tideglass": {
+      "source_image": "Fantasy_Reel_Studio/Reel01_Tideglass_QwenEdit.png",
+      "provenance": "new Qwen Image Edit 2511 render"
+    },
+    "Moonfen": {
+      "source_image": "Fantasy_Reel_Studio/Reel01_Moonfen_QwenEdit.png",
+      "provenance": "new Qwen Image Edit 2511 render"
+    },
+    "Stormcrown": {
+      "source_image": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical_Edit.png",
+      "provenance": "input alias of the validated Qwen Image Edit 2511 consistency output"
+    }
+  },
+  "ordered_source_images": [
+    "Fantasy_Reel_Studio/Reel01_Briarwake_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Briarwake_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Cinderhold_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Cinderhold_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Tideglass_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Tideglass_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Moonfen_QwenEdit.png",
+    "Fantasy_Reel_Studio/Reel01_Moonfen_QwenEdit.png",
+    "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical_Edit.png",
+    "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical_Edit.png"
+  ],
+  "titles_json": [
+    "BRIARWAKE",
+    "THE ROOTS REMEMBER",
+    "CINDERHOLD",
+    "THE FIRE LISTENS",
+    "TIDEGLASS",
+    "BEFORE THE TIDE RETURNS",
+    "MOONFEN",
+    "THE MOON KEEPS SECRETS",
+    "STORMCROWN",
+    "ABOVE THE THUNDER"
+  ],
+  "editor_settings": {
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "seconds_per_image": 2.5,
+    "motion_preset": "alternate",
+    "motion_amount": 0.08,
+    "font": "CinzelDecorative-Bold.ttf",
+    "font_size_px": 68,
+    "fill_color": "#F6E7C1",
+    "stroke_color": "#160C08",
+    "shadow_color": "#000000C0",
+    "stroke_width": 4,
+    "shadow_x": 4,
+    "shadow_y": 7,
+    "shadow_blur": 8,
+    "anchor": "bottom",
+    "y_percent": 78.0,
+    "intro_text": "WHICH REALM CLAIMS YOU?",
+    "intro_seconds": 2.5,
+    "outro_text": "COMMENT YOUR REALM",
+    "outro_seconds": 2.5,
+    "transition": "cut",
+    "transition_seconds": 0.0
+  },
+  "timeline": [
+    {
+      "card": 1,
+      "start_seconds": 0.0,
+      "end_seconds": 2.5,
+      "role": "intro",
+      "source_slot": 1,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Briarwake_QwenEdit.png",
+      "overlay_text": "WHICH REALM CLAIMS YOU?",
+      "motion": "static"
+    },
+    {
+      "card": 2,
+      "start_seconds": 2.5,
+      "end_seconds": 5.0,
+      "role": "choice_establishing",
+      "source_slot": 1,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Briarwake_QwenEdit.png",
+      "overlay_text": "BRIARWAKE",
+      "motion": "zoom_in"
+    },
+    {
+      "card": 3,
+      "start_seconds": 5.0,
+      "end_seconds": 7.5,
+      "role": "choice_detail",
+      "source_slot": 2,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Briarwake_QwenEdit.png",
+      "overlay_text": "THE ROOTS REMEMBER",
+      "motion": "pan_right"
+    },
+    {
+      "card": 4,
+      "start_seconds": 7.5,
+      "end_seconds": 10.0,
+      "role": "choice_establishing",
+      "source_slot": 3,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Cinderhold_QwenEdit.png",
+      "overlay_text": "CINDERHOLD",
+      "motion": "zoom_out"
+    },
+    {
+      "card": 5,
+      "start_seconds": 10.0,
+      "end_seconds": 12.5,
+      "role": "choice_detail",
+      "source_slot": 4,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Cinderhold_QwenEdit.png",
+      "overlay_text": "THE FIRE LISTENS",
+      "motion": "pan_left"
+    },
+    {
+      "card": 6,
+      "start_seconds": 12.5,
+      "end_seconds": 15.0,
+      "role": "choice_establishing",
+      "source_slot": 5,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Tideglass_QwenEdit.png",
+      "overlay_text": "TIDEGLASS",
+      "motion": "zoom_in"
+    },
+    {
+      "card": 7,
+      "start_seconds": 15.0,
+      "end_seconds": 17.5,
+      "role": "choice_detail",
+      "source_slot": 6,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Tideglass_QwenEdit.png",
+      "overlay_text": "BEFORE THE TIDE RETURNS",
+      "motion": "pan_right"
+    },
+    {
+      "card": 8,
+      "start_seconds": 17.5,
+      "end_seconds": 20.0,
+      "role": "choice_establishing",
+      "source_slot": 7,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Moonfen_QwenEdit.png",
+      "overlay_text": "MOONFEN",
+      "motion": "zoom_out"
+    },
+    {
+      "card": 9,
+      "start_seconds": 20.0,
+      "end_seconds": 22.5,
+      "role": "choice_detail",
+      "source_slot": 8,
+      "source_image": "Fantasy_Reel_Studio/Reel01_Moonfen_QwenEdit.png",
+      "overlay_text": "THE MOON KEEPS SECRETS",
+      "motion": "pan_left"
+    },
+    {
+      "card": 10,
+      "start_seconds": 22.5,
+      "end_seconds": 25.0,
+      "role": "choice_establishing",
+      "source_slot": 9,
+      "source_image": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical_Edit.png",
+      "overlay_text": "STORMCROWN",
+      "motion": "zoom_in"
+    },
+    {
+      "card": 11,
+      "start_seconds": 25.0,
+      "end_seconds": 27.5,
+      "role": "choice_detail",
+      "source_slot": 10,
+      "source_image": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical_Edit.png",
+      "overlay_text": "ABOVE THE THUNDER",
+      "motion": "pan_right"
+    },
+    {
+      "card": 12,
+      "start_seconds": 27.5,
+      "end_seconds": 30.0,
+      "role": "outro",
+      "source_slot": 10,
+      "source_image": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical_Edit.png",
+      "overlay_text": "COMMENT YOUR REALM",
+      "motion": "static"
+    }
+  ],
+  "audio": {
+    "source": "Fantasy_Reel_Studio/Reel01_Gothic_Original_32s.mp3",
+    "trim_start_seconds": 0.0,
+    "trim_duration_seconds": 30.0,
+    "gain_db": 5.0
+  },
+  "export": {
+    "output_name": "video/Fantasy_Reel_Studio_Reel_01_Gothic_Final",
+    "container": "mp4",
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "bit_depth": 8,
+    "expected_duration_seconds": 30.0,
+    "expected_frame_count": 720
+  }
+}

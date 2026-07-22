@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.0",
+  "project_id": "reel_03_rail",
+  "working_title": "The Moonglass Line",
+  "creative_origin": {
+    "statement": "An original enchanted-rail story using only the continuous first-person journey, forward-motion, reveal, and loop-friendly pacing grammar of the reference format.",
+    "do_not_copy": [
+      "reference characters",
+      "reference locations",
+      "reference vehicles",
+      "reference dialogue or captions",
+      "reference music or melody"
+    ]
+  },
+  "format": {
+    "aspect_ratio": "9:16",
+    "delivery_width": 720,
+    "delivery_height": 1280,
+    "fps": 24,
+    "duration_seconds": 12,
+    "shot_count": 6,
+    "shot_duration_seconds": 2,
+    "master_frames": 288,
+    "color_space": "Rec.709",
+    "delivery_codec": "H.264 high profile, yuv420p",
+    "audio_delivery": "AAC stereo, 48 kHz"
+  },
+  "reference_asset": {
+    "path": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical.png",
+    "role": "identity, train-design, palette, and opening-frame anchor",
+    "preprocess": "Center-crop very slightly to 9:16, then Lanczos scale to 720x1280. Do not redraw or add typography."
+  },
+  "visual_bible": {
+    "traveler": "The same adult Black woman in every applicable frame: short silver close curls, long deep-teal coat, olive canvas satchel with brown leather straps, dark cuffed trousers, black ankle boots, calm and curious demeanor.",
+    "train": "The same midnight-blue and muted-violet enchanted steam train: aged brass fittings, warm amber lamps, violet wheel glow, and one restrained blue rune on the round smokebox door.",
+    "world": "Rain-dark Gothic stone station transitioning into a narrow brass-and-mahogany carriage, then a moonlit elevated rail over a mist valley. Cool blue exterior light and warm amber practical light remain balanced throughout.",
+    "camera_language": "A calm companion viewpoint at human eye height, slow deliberate movement, 35 mm equivalent lens, subtle natural rail vibration, no drone moves, no whip pans, no speed ramps.",
+    "palette": [
+      "deep teal",
+      "midnight blue",
+      "aged brass",
+      "warm amber",
+      "restrained violet",
+      "mist blue"
+    ]
+  },
+  "continuity_rules": {
+    "screen_direction": "The train always travels toward screen-right. Outside scenery seen through the carriage windows therefore moves screen-right to screen-left.",
+    "camera_axis": "Keep the camera on the platform/window side of the train and do not cross the 180-degree axis.",
+    "identity_lock": "Never alter the traveler's face, age, silver curls, teal coat, satchel, or body proportions.",
+    "vehicle_lock": "Never alter the locomotive's midnight-blue body, aged brass trim, warm lamps, violet wheel glow, or blue circular rune.",
+    "motion_limit": "One primary camera move and one primary subject action per four-second Wan span.",
+    "generated_text": "None. All title and CTA text is added after image generation by the deterministic reel editor."
+  },
+  "shots": [
+    {
+      "shot_id": "R03_S01",
+      "timeline": "00:00.000-00:02.000",
+      "master_frames": "0-47",
+      "wan_span": "A",
+      "span_frames": "0-47",
+      "editorial_name": "Last Call",
+      "picture": "Begin on the canonical station composition. The traveler takes one quiet breath and turns her attention from the locomotive toward the passenger-car entrance; steam rises and rain glints on the platform.",
+      "camera": "Very slow six-percent push-in, eye height, stable horizon.",
+      "continuity_out": "End with the traveler's shoulders beginning to turn into depth; keep the train nose and forward direction screen-right.",
+      "overlay": {
+        "enabled": true,
+        "text": "THE MOONGLASS LINE",
+        "in_seconds": 0.18,
+        "out_seconds": 1.48,
+        "placement": "upper safe third, centered",
+        "style_id": "title"
+      }
+    },
+    {
+      "shot_id": "R03_S02",
+      "timeline": "00:02.000-00:04.000",
+      "master_frames": "48-95",
+      "wan_span": "A",
+      "span_frames": "48-95",
+      "editorial_name": "Boarding",
+      "picture": "The same traveler takes two measured steps into the open vestibule behind the engine. Her teal coat hem and olive satchel move naturally while the companion camera follows one pace behind.",
+      "camera": "Continue the push as a gentle follow; movement is into depth rather than a lateral screen-direction reversal.",
+      "continuity_out": "Frame 96 must hold a readable threshold, teal coat, olive satchel, and warm carriage light for the next-span seed.",
+      "overlay": {
+        "enabled": false
+      }
+    },
+    {
+      "shot_id": "R03_S03",
+      "timeline": "00:04.000-00:06.000",
+      "master_frames": "96-143",
+      "wan_span": "B",
+      "span_frames": "0-47",
+      "editorial_name": "The Carriage Wakes",
+      "picture": "Without a perceived cut, the camera crosses the same threshold behind the traveler into a narrow brass-and-mahogany carriage. Amber lamps wake one after another as she walks away down the center aisle.",
+      "camera": "Slow forward follow, stable height and lens; only slight rail vibration begins near the end.",
+      "continuity_out": "Keep the traveler centered-to-left and the right-side windows visible; do not introduce other passengers.",
+      "overlay": {
+        "enabled": false
+      }
+    },
+    {
+      "shot_id": "R03_S04",
+      "timeline": "00:06.000-00:08.000",
+      "master_frames": "144-191",
+      "wan_span": "B",
+      "span_frames": "48-95",
+      "editorial_name": "Departure",
+      "picture": "The train begins its smooth departure. The traveler pauses beside the right-side window; rain-streaked Gothic arches slide screen-right to screen-left outside and amber lamps sway almost imperceptibly.",
+      "camera": "Ease slightly toward the right window while remaining behind the traveler; no orbit and no axis crossing.",
+      "continuity_out": "Frame 96 must clearly preserve her three-quarter back view, right window, teal coat, and the city moving right-to-left.",
+      "overlay": {
+        "enabled": false
+      }
+    },
+    {
+      "shot_id": "R03_S05",
+      "timeline": "00:08.000-00:10.000",
+      "master_frames": "192-239",
+      "wan_span": "C",
+      "span_frames": "0-47",
+      "editorial_name": "Beyond the City",
+      "picture": "The camera settles beside the same traveler at the same right-side window. She rests two fingers on the misted glass as the last cathedral towers give way to a moonlit rail bridge above a quiet blue valley.",
+      "camera": "A restrained ten-centimeter lateral ease toward the glass, then hold; her soft reflection remains visible.",
+      "continuity_out": "Maintain right-to-left scenery motion and the same reflection; distant destination lamps may begin to appear.",
+      "overlay": {
+        "enabled": false
+      }
+    },
+    {
+      "shot_id": "R03_S06",
+      "timeline": "00:10.000-00:12.000",
+      "master_frames": "240-287",
+      "wan_span": "C",
+      "span_frames": "48-95",
+      "editorial_name": "The Next Stop",
+      "picture": "The bridge curves gently toward a tiny lantern station suspended in the mist. Blue guide-runes illuminate along the rails in sequence while the traveler watches, still and quietly awed.",
+      "camera": "Locked companion close profile with subtle train vibration; no push at the CTA.",
+      "continuity_out": "Finish on a calm readable composition with the station ahead, allowing a clean loop back to the opening station arch by matching the central amber lantern.",
+      "overlay": {
+        "enabled": true,
+        "text": "WHERE WOULD YOU GET OFF?",
+        "in_seconds": 10.42,
+        "out_seconds": 11.78,
+        "placement": "lower safe third, centered",
+        "style_id": "cta"
+      }
+    }
+  ],
+  "wan_generation_plan": {
+    "model": "Wan 2.2 I2V A14B dual FP8",
+    "final_settings": {
+      "width": 720,
+      "height": 1280,
+      "fps": 24,
+      "frames_per_span": 97,
+      "steps": 20,
+      "cfg": 3.5,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "high_low_split_step": 10,
+      "batch_size": 1
+    },
+    "shared_negative_prompt": "camera reversal, backward travel, outside scenery moving left-to-right, identity change, hairstyle change, coat color change, missing satchel, duplicate traveler, extra people, extra limbs, deformed hands, face distortion, locomotive redesign, flickering geometry, sudden cut, teleportation, scene melt, fast action, whip pan, zoom burst, heavy camera shake, generated letters, caption, logo, watermark",
+    "spans": [
+      {
+        "span_id": "A",
+        "covers_shots": [
+          "R03_S01",
+          "R03_S02"
+        ],
+        "input_image": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical.png",
+        "seed_policy": "fixed and recorded",
+        "prompt": "Slow companion-camera push toward the same traveler as she turns from the same enchanted locomotive and takes two measured steps into the open passenger-car vestibule. Steam drifts upward, rain glints, coat and satchel move naturally, and warm lamps remain steady. Preserve the exact person, train, station, palette, and screen geography in one continuous calm shot.",
+        "chain_frame": 96
+      },
+      {
+        "span_id": "B",
+        "covers_shots": [
+          "R03_S03",
+          "R03_S04"
+        ],
+        "input_image": "last frame 96 from accepted span A, optionally continuity-edited as specified below",
+        "seed_policy": "fixed and recorded, different from span A",
+        "prompt": "The companion camera follows directly behind the same traveler through the vestibule and along the narrow brass-and-mahogany carriage aisle. She walks away, warm lamps gently wake, then the train starts moving and the wet Gothic city slides right-to-left through the right windows. Preserve her exact identity and clothing in one continuous restrained shot.",
+        "chain_frame": 96
+      },
+      {
+        "span_id": "C",
+        "covers_shots": [
+          "R03_S05",
+          "R03_S06"
+        ],
+        "input_image": "last frame 96 from accepted span B, optionally continuity-edited as specified below",
+        "seed_policy": "fixed and recorded, different from spans A and B",
+        "prompt": "Camera eases beside the same traveler at the same right-side window as she touches the misted glass. The city moves right-to-left and opens into a moonlit rail bridge above a blue valley; distant lanterns and restrained blue rail-runes appear ahead while her reflection remains stable. One continuous quiet shot, no transformation or cut.",
+        "chain_frame": 96
+      }
+    ],
+    "last_frame_chaining": {
+      "method": "Render each four-second span as 97 frames. Use frames 0-47 as its first editorial shot and 48-95 as its second. Do not place frame 96 on the timeline; export it losslessly and use it as the exact I2V start image for the next span.",
+      "accept_direct_chain_when": "The handoff frame already contains the required threshold or window composition, the traveler identity is stable, and the camera axis is unchanged.",
+      "conditional_qwen_edit_A_to_B": "Edit only the viewpoint progression: preserve the same silver-haired traveler, teal coat, olive satchel, train, and lighting; place her halfway through the open passenger-car vestibule with the camera one step behind and the wet platform still visible. No new people and no text.",
+      "conditional_qwen_edit_B_to_C": "Edit only the camera placement: preserve the same traveler, clothing, carriage, and lighting; place her in three-quarter back view beside the same right-side window with the moving Gothic city outside. No new people and no text.",
+      "bridge_rule": "Use Qwen Image Edit 2511 only if a direct chain fails composition QC. The edit must begin from frame 96, not from a separately generated keyframe, so identity and lighting remain inherited.",
+      "transition_rule": "Prefer a hard continuity cut because the seed frame is shared. If a conditional bridge edit is used, hide only the join with a two-frame optical dissolve centered on the boundary and trim the master back to exactly 288 frames."
+    }
+  },
+  "render_strategy": {
+    "objective": "Deliver six distinct two-second editorial shots with only three full Wan A14B generations.",
+    "stages": [
+      "Build a 288-frame timing animatic from the canonical still, simple crops, title, CTA, and a temporary music render; approve pacing before any A14B run.",
+      "Preview the three 97-frame spans with Wan 2.2 5B at reduced resolution using the exact final prompts. Reject camera reversal, identity drift, or an unusable frame-96 handoff before spending A14B time.",
+      "Render only spans A, B, and C with A14B at 720x1280, batch size 1, sequentially. Record seed and prompt with each output.",
+      "After A and B, inspect frame 96. Feed it directly into the next span when possible; otherwise make one restrained Qwen Image Edit 2511 bridge and then continue.",
+      "Split each accepted 97-frame span into frames 0-47 and 48-95. Concatenate the six resulting two-second shots in order; frame 96 is chain-only.",
+      "Add typography, audio, fades, and the optional two-frame bridge dissolve only in the deterministic editor. Export and verify exactly 12.000 seconds."
+    ],
+    "expensive_generation_count": {
+      "wan_A14B_runs": 3,
+      "full_motion_seconds_generated": 12.125,
+      "editorial_shots_delivered": 6,
+      "saved_A14B_runs_vs_one_run_per_shot": 3
+    },
+    "fallback": "If a 97-frame span exceeds the practical runtime or stability envelope, render its two 49-frame halves without changing prompts or camera direction, seed the second half from frame 48 of the first, and use the same editorial timing. This fallback increases only the failed span's generation count."
+  },
+  "typography": {
+    "rendering": "Post-process only with FantasyReelFrames or the deterministic editor; never ask Wan or Qwen to draw letters.",
+    "safe_area": {
+      "horizontal_percent": 8,
+      "top_percent": 8,
+      "bottom_percent": 14
+    },
+    "styles": {
+      "title": {
+        "font_file": "CinzelDecorative-Bold.ttf",
+        "case": "uppercase",
+        "fill": "#F4E8C1",
+        "stroke": "#111827",
+        "stroke_px_at_720w": 3,
+        "shadow": "soft black, 35 percent opacity, 8 px blur",
+        "max_width_percent": 82,
+        "animation": "8-frame opacity fade in, 8-frame fade out; no tracking animation"
+      },
+      "cta": {
+        "font_file": "ArchivoBlack-Regular.ttf",
+        "case": "uppercase",
+        "fill": "#FFF7DE",
+        "stroke": "#15121F",
+        "stroke_px_at_720w": 4,
+        "shadow": "soft black, 45 percent opacity, 10 px blur",
+        "max_width_percent": 84,
+        "animation": "6-frame opacity fade in, 6-frame fade out; no bounce"
+      }
+    },
+    "text_free_shots": [
+      "R03_S02",
+      "R03_S03",
+      "R03_S04",
+      "R03_S05"
+    ]
+  },
+  "music": {
+    "model": "ACE-Step 1.5 XL Turbo",
+    "duration_seconds": 14,
+    "purpose": "Generate original music with one-second handles around the 12-second master.",
+    "prompt": "Original instrumental nocturnal rail miniature, 14 seconds, 82 BPM, D minor, 4/4. A soft brushed frame-drum pulse suggests train wheels beneath warm cello pizzicato; celesta and glass harmonica play a new three-note motif, with quiet bass clarinet and airy steam-like percussion. Begin with one clear chime, add gentle forward motion at 2 seconds, open into a luminous harmonic lift at 8 seconds, and reach a small hopeful resolve at 11.5 seconds with a clean button ending by 13.5 seconds. Intimate, magical, elegant, restrained dynamics, seamless short-form arc, entirely original composition.",
+    "negative_prompt": "vocals, spoken words, choir, lyrics, recognizable melody, copyrighted theme, sample, epic trailer boom, EDM drop, harsh snare, distorted bass, jump scare, abrupt tempo change, excessive reverb, clipping",
+    "arrangement_cues": [
+      {
+        "time_seconds": 0,
+        "cue": "single celesta chime under title"
+      },
+      {
+        "time_seconds": 2,
+        "cue": "wheel pulse becomes audible as boarding begins"
+      },
+      {
+        "time_seconds": 4,
+        "cue": "warm cello pizzicato enters with the carriage"
+      },
+      {
+        "time_seconds": 8,
+        "cue": "glass-harmonica lift reveals the valley"
+      },
+      {
+        "time_seconds": 10.4,
+        "cue": "motif simplifies beneath CTA"
+      },
+      {
+        "time_seconds": 11.5,
+        "cue": "hopeful resolve"
+      }
+    ],
+    "edit": "Use the cleanest continuous 12-second window, normally 0.5-12.5 seconds. Apply equal-power 80 ms fades, target -14 LUFS integrated and -1 dBTP, and duck music by 1.5 dB beneath any future sound-design accents.",
+    "sound_design_optional": "Very low steam breath at opening, soft carriage latch at 3.6 seconds, and subdued rail rhythm from 4 seconds onward; all newly created or recorded, never lifted from the reference."
+  },
+  "final_edit": {
+    "shot_order": [
+      "R03_S01",
+      "R03_S02",
+      "R03_S03",
+      "R03_S04",
+      "R03_S05",
+      "R03_S06"
+    ],
+    "cuts": "Straight cuts at 2, 4, 6, 8, and 10 seconds. The 2, 6, and 10 second cuts are invisible editorial beat divisions inside continuous four-second sources; the 4 and 8 second joins use exact last-frame chaining.",
+    "grade": "Preserve cool blue shadows and warm amber lamps; subtle filmic contrast, no crushed blacks, no teal-orange overgrade, light grain added once after assembly.",
+    "loop_option": "Match the final station's central amber lantern to the opening platform lantern and use a four-frame luma dissolve only for the social-platform loop copy. Keep the primary master as a clean non-looping 12-second story."
+  },
+  "quality_control": [
+    "Master is exactly 720x1280, 24 fps, 288 frames, and 12.000 seconds.",
+    "Traveler identity, silver curls, teal coat, olive satchel, and proportions remain stable.",
+    "Train body, brass fittings, violet wheel glow, blue rune, and lamp design remain stable.",
+    "Train direction stays screen-right and exterior scenery stays screen-right to screen-left.",
+    "No generated text, logos, watermarks, duplicate people, or malformed hands are visible.",
+    "No camera-axis crossing, sudden focal-length change, morph, or speed burst occurs.",
+    "Title appears only in shot 1; CTA appears only in shot 6; both remain inside safe areas and are readable on a phone.",
+    "Music is an original ACE-Step generation, peaks below -1 dBTP, and ends cleanly.",
+    "Handoff frames at 4 and 8 seconds pass visual identity and luminance checks without a visible flash.",
+    "The finished reel communicates departure, passage, reveal, and invitation without relying on the reference's characters or content."
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "id": "c721d483-8d58-46dc-bd45-f7df57645a87",
+  "revision": 0,
+  "last_node_id": 17,
+  "last_link_id": 12,
+  "nodes": [
+    {
+      "id": 15,
+      "type": "MarkdownNote",
+      "pos": [-1490, -860],
+      "size": [1600, 300],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "START HERE — Final vertical reel editor",
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.7"
+        }
+      },
+      "widgets_values": [
+        "## Assemble, caption, score and export\n\n1. Replace the six **Load Image** placeholders with your keyframes in story order. Use the `+` control on **Batch Images** to add scenes, or remove inputs you do not need.\n2. Keep `titles_json` in exactly the same order and with exactly one title per connected image. Use `[]` to hide scene titles.\n3. Select an ACE-Step track in **Load Audio** (or upload one). The included 32-second cue was generated locally with ACE-Step from an original instrumental prompt.\n4. Keep **24 fps** identical in **Fantasy Reel Frames** and **Create Video**. They are separate widgets because the editor emits integer fps while Create Video accepts float fps.\n5. Queue the workflow. **Save Video** writes an H.264 MP4 below `output/video/`.\n\nCurrent timing: 6 × 2.5 s + 2.5 s intro + 2.5 s outro − 7 × 0.25 s fade = **18.25 seconds**. Match the Audio Trim duration whenever you change scene count or timing."
+      ],
+      "color": "#1d2633",
+      "bgcolor": "#0d1117"
+    },
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [-1480, -380],
+      "size": [300, 320],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Scene 01 — opening choice",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/01_moonlit_academy.png", "image"]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [-1130, -380],
+      "size": [300, 320],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [2]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Scene 02",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/02_ember_archive.png", "image"]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [-1480, 10],
+      "size": [300, 320],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [3]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Scene 03",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/03_moss_gate.png", "image"]
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [-1130, 10],
+      "size": [300, 320],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [4]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Scene 04",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/04_sunken_observatory.png", "image"]
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [-1480, 400],
+      "size": [300, 320],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Scene 05",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/05_starlit_causeway.png", "image"]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [-1130, 400],
+      "size": [300, 320],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6]},
+        {"name": "MASK", "type": "MASK", "links": null}
+      ],
+      "title": "Scene 06 — final choice",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadImage",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/06_verdant_sanctum.png", "image"]
+    },
+    {
+      "id": 7,
+      "type": "BatchImagesNode",
+      "pos": [-750, 70],
+      "size": [260, 250],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {"label": "Scene 01", "localized_name": "images.image0", "name": "images.image0", "type": "IMAGE", "link": 1},
+        {"label": "Scene 02", "localized_name": "images.image1", "name": "images.image1", "shape": 7, "type": "IMAGE", "link": 2},
+        {"label": "Scene 03", "localized_name": "images.image2", "name": "images.image2", "shape": 7, "type": "IMAGE", "link": 3},
+        {"label": "Scene 04", "localized_name": "images.image3", "name": "images.image3", "shape": 7, "type": "IMAGE", "link": 4},
+        {"label": "Scene 05", "localized_name": "images.image4", "name": "images.image4", "shape": 7, "type": "IMAGE", "link": 5},
+        {"label": "Scene 06", "localized_name": "images.image5", "name": "images.image5", "shape": 7, "type": "IMAGE", "link": 6},
+        {"label": "Add scene", "localized_name": "images.image6", "name": "images.image6", "shape": 7, "type": "IMAGE", "link": null}
+      ],
+      "outputs": [
+        {"localized_name": "IMAGE", "name": "IMAGE", "type": "IMAGE", "links": [7]}
+      ],
+      "title": "Batch scenes in story order",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "BatchImagesNode",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      }
+    },
+    {
+      "id": 8,
+      "type": "FantasyReelFrames",
+      "pos": [-340, -380],
+      "size": [540, 1090],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 7},
+        {"name": "titles_json", "type": "STRING", "widget": {"name": "titles_json"}, "link": null},
+        {"name": "width", "type": "INT", "widget": {"name": "width"}, "link": null},
+        {"name": "height", "type": "INT", "widget": {"name": "height"}, "link": null},
+        {"name": "fps", "type": "INT", "widget": {"name": "fps"}, "link": null},
+        {"name": "seconds_per_image", "type": "FLOAT", "widget": {"name": "seconds_per_image"}, "link": null},
+        {"name": "motion_preset", "type": "COMBO", "widget": {"name": "motion_preset"}, "link": null},
+        {"name": "motion_amount", "type": "FLOAT", "widget": {"name": "motion_amount"}, "link": null},
+        {"name": "font", "type": "COMBO", "widget": {"name": "font"}, "link": null},
+        {"name": "font_size_px", "type": "INT", "widget": {"name": "font_size_px"}, "link": null},
+        {"name": "fill_color", "type": "STRING", "widget": {"name": "fill_color"}, "link": null},
+        {"name": "stroke_color", "type": "STRING", "widget": {"name": "stroke_color"}, "link": null},
+        {"name": "shadow_color", "type": "STRING", "widget": {"name": "shadow_color"}, "link": null},
+        {"name": "stroke_width", "type": "INT", "widget": {"name": "stroke_width"}, "link": null},
+        {"name": "shadow_x", "type": "INT", "widget": {"name": "shadow_x"}, "link": null},
+        {"name": "shadow_y", "type": "INT", "widget": {"name": "shadow_y"}, "link": null},
+        {"name": "shadow_blur", "type": "INT", "widget": {"name": "shadow_blur"}, "link": null},
+        {"name": "anchor", "type": "COMBO", "widget": {"name": "anchor"}, "link": null},
+        {"name": "y_percent", "type": "FLOAT", "widget": {"name": "y_percent"}, "link": null},
+        {"name": "intro_text", "type": "STRING", "widget": {"name": "intro_text"}, "link": null},
+        {"name": "intro_seconds", "type": "FLOAT", "widget": {"name": "intro_seconds"}, "link": null},
+        {"name": "outro_text", "type": "STRING", "widget": {"name": "outro_text"}, "link": null},
+        {"name": "outro_seconds", "type": "FLOAT", "widget": {"name": "outro_seconds"}, "link": null},
+        {"name": "transition", "type": "COMBO", "widget": {"name": "transition"}, "link": null},
+        {"name": "transition_seconds", "type": "FLOAT", "widget": {"name": "transition_seconds"}, "link": null}
+      ],
+      "outputs": [
+        {"name": "frames", "type": "IMAGE", "links": [8]},
+        {"name": "fps", "type": "INT", "links": null}
+      ],
+      "title": "EDIT — timing, motion and typography",
+      "properties": {
+        "Node name for S&R": "FantasyReelFrames",
+        "cnr_id": "ComfyUI-FantasyReelStudio",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": [
+        "[\n  \"Frostglass Academy\",\n  \"Ember Archive\",\n  \"Mossbound Gate\",\n  \"Sunken Observatory\",\n  \"Starlit Causeway\",\n  \"Verdant Sanctum\"\n]",
+        720,
+        1280,
+        24,
+        2.5,
+        "alternate",
+        0.08,
+        "CinzelDecorative-Bold.ttf",
+        68,
+        "#F6E7C1",
+        "#160C08",
+        "#000000C0",
+        4,
+        4,
+        7,
+        8,
+        "bottom",
+        78.0,
+        "WHICH REALM WILL YOU ENTER?",
+        2.5,
+        "COMMENT YOUR CHOICE",
+        2.5,
+        "fade",
+        0.25
+      ]
+    },
+    {
+      "id": 9,
+      "type": "LoadAudio",
+      "pos": [360, -360],
+      "size": [370, 120],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {"localized_name": "audio", "name": "audio", "type": "COMBO", "widget": {"name": "audio"}, "link": null}
+      ],
+      "outputs": [
+        {"localized_name": "AUDIO", "name": "AUDIO", "type": "AUDIO", "links": [9]}
+      ],
+      "title": "Load ACE-Step music",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "LoadAudio",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["Fantasy_Reel_Studio/ACE_Step_XL_Original_Mystical_32s.mp3"]
+    },
+    {
+      "id": 10,
+      "type": "TrimAudioDuration",
+      "pos": [360, -170],
+      "size": [330, 130],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {"localized_name": "audio", "name": "audio", "type": "AUDIO", "link": 9},
+        {"localized_name": "start_index", "name": "start_index", "type": "FLOAT", "widget": {"name": "start_index"}, "link": null},
+        {"localized_name": "duration", "name": "duration", "type": "FLOAT", "widget": {"name": "duration"}, "link": null}
+      ],
+      "outputs": [
+        {"localized_name": "AUDIO", "name": "AUDIO", "type": "AUDIO", "links": [10]}
+      ],
+      "title": "Trim music to reel length",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "TrimAudioDuration",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": [0.0, 18.25]
+    },
+    {
+      "id": 11,
+      "type": "AudioAdjustVolume",
+      "pos": [360, 20],
+      "size": [330, 100],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {"localized_name": "audio", "name": "audio", "type": "AUDIO", "link": 10},
+        {"localized_name": "volume", "name": "volume", "type": "INT", "widget": {"name": "volume"}, "link": null}
+      ],
+      "outputs": [
+        {"localized_name": "AUDIO", "name": "AUDIO", "type": "AUDIO", "links": [11]}
+      ],
+      "title": "Music level (dB)",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "AudioAdjustVolume",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": [5]
+    },
+    {
+      "id": 12,
+      "type": "CreateVideo",
+      "pos": [790, -360],
+      "size": [300, 140],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {"localized_name": "images", "name": "images", "type": "IMAGE", "link": 8},
+        {"localized_name": "audio", "name": "audio", "shape": 7, "type": "AUDIO", "link": 11},
+        {"localized_name": "fps", "name": "fps", "type": "FLOAT", "widget": {"name": "fps"}, "link": null},
+        {"localized_name": "bit_depth", "name": "bit_depth", "shape": 7, "type": "INT", "widget": {"name": "bit_depth"}, "link": null}
+      ],
+      "outputs": [
+        {"localized_name": "VIDEO", "name": "VIDEO", "type": "VIDEO", "links": [12]}
+      ],
+      "title": "Create 9:16 video — keep fps matched",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "CreateVideo",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": [24.0, 8]
+    },
+    {
+      "id": 13,
+      "type": "SaveVideo",
+      "pos": [1150, -360],
+      "size": [520, 450],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {"localized_name": "video", "name": "video", "type": "VIDEO", "link": 12},
+        {"localized_name": "filename_prefix", "name": "filename_prefix", "type": "STRING", "widget": {"name": "filename_prefix"}, "link": null},
+        {"localized_name": "format", "name": "format", "type": "COMBO", "widget": {"name": "format"}, "link": null},
+        {"localized_name": "codec", "name": "codec", "type": "COMBO", "widget": {"name": "codec"}, "link": null}
+      ],
+      "outputs": [
+        {"localized_name": "video", "name": "video", "type": "VIDEO", "links": null}
+      ],
+      "title": "EXPORT — H.264 MP4 with audio",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.28.0",
+        "Node name for S&R": "SaveVideo",
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": ["video/Fantasy_Reel_Studio_04_Final_%date:yyyy-MM-dd%", "mp4", "h264"]
+    },
+    {
+      "id": 16,
+      "type": "MarkdownNote",
+      "pos": [760, -150],
+      "size": [330, 300],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Export checklist",
+      "properties": {
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": [
+        "- Canvas: **720 × 1280**\n- Frame rate: **24 fps** in both nodes\n- Bit depth: **8-bit** for broad social compatibility\n- Container: **MP4**\n- Codec: **H.264**\n- Music: trim to picture and lower a few dB if captions need visual focus\n\nFor hard cuts, set transition to `cut` and use: `scene count × seconds + intro + outro` as the trim duration."
+      ],
+      "color": "#25352b",
+      "bgcolor": "#0d1117"
+    },
+    {
+      "id": 17,
+      "type": "MarkdownNote",
+      "pos": [350, 180],
+      "size": [720, 420],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Typography recipes — all included fonts are OFL licensed",
+      "properties": {
+        "ue_properties": {"widget_ue_connectable": {}, "input_ue_unconnectable": {}, "version": "7.7"}
+      },
+      "widgets_values": [
+        "### Fantasy editorial (current)\n`CinzelDecorative-Bold.ttf` · 64–76 px · cream fill · 3–5 px near-black stroke\n\n### Gothic / blackletter\n`GrenzeGotisch-wght.ttf`, `PirataOne-Regular.ttf`, or `UnifrakturCook-Bold.ttf` · 70–90 px · larger stroke for busy scenes\n\n### Cozy pixel / bold choice cards\n`PressStart2P-Regular.ttf` at 34–48 px, or `ArchivoBlack-Regular.ttf` at 64–82 px · white fill · 5–8 px black stroke · shadow blur 0–3\n\n### Traditional Chinese / multilingual serif\n`NotoSerifTC-wght.ttf` · 56–76 px\n\nScreen-locked captions stay crisp while the source image receives Ken Burns motion. Use 2–7 words, strong contrast, and keep titles away from app UI at the very top and bottom."
+      ],
+      "color": "#3a2f22",
+      "bgcolor": "#0d1117"
+    }
+  ],
+  "links": [
+    [1, 1, 0, 7, 0, "IMAGE"],
+    [2, 2, 0, 7, 1, "IMAGE"],
+    [3, 3, 0, 7, 2, "IMAGE"],
+    [4, 4, 0, 7, 3, "IMAGE"],
+    [5, 5, 0, 7, 4, "IMAGE"],
+    [6, 6, 0, 7, 5, "IMAGE"],
+    [7, 7, 0, 8, 0, "IMAGE"],
+    [8, 8, 0, 12, 0, "IMAGE"],
+    [9, 9, 0, 10, 0, "AUDIO"],
+    [10, 10, 0, 11, 0, "AUDIO"],
+    [11, 11, 0, 12, 1, "AUDIO"],
+    [12, 12, 0, 13, 0, "VIDEO"]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "1 · Load scene images and batch in story order",
+      "bounding": [-1520, -470, 1070, 1280],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "2 · Edit timing, motion, captions and intro/outro",
+      "bounding": [-380, -470, 620, 1280],
+      "color": "#8b5d33",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "3 · Add music and export H.264 MP4",
+      "bounding": [310, -470, 1400, 1110],
+      "color": "#507a55",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {"scale": 0.62, "offset": [980, 610]},
+    "frontendVersion": "1.37.11",
+    "workflowRendererVersion": "LG",
+    "ue_links": []
+  },
+  "version": 0.4
+}

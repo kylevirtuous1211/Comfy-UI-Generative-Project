@@ -1,0 +1,240 @@
+{
+  "id": "3cf642ed-668c-4f97-accd-5de4086e3118",
+  "revision": 0,
+  "last_node_id": 11,
+  "last_link_id": 8,
+  "nodes": [
+    {
+      "id": 7,
+      "type": "TextGenerate",
+      "pos": [
+        680,
+        3370
+      ],
+      "size": [
+        400,
+        300
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "generated_text",
+          "type": "STRING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.14.1",
+        "Node name for S&R": "TextGenerate",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65
+      },
+      "widgets_values": [
+        "You are the storyboard engine for a vertical fantasy choice reel.\n\nPREMISE: A tiny moon-moth familiar enters a moonlit ruined cathedral and must choose between a blue rune-lit stair descending beneath the altar and an amber lantern path climbing into the bell tower.\n\nReturn exactly one valid JSON object and nothing else. Do not use Markdown, code fences, comments, trailing commas, or text before or after the JSON. Use double quotes for every key and string. Use null where a choice label is not applicable.\n\nThe reel must be exactly 30 seconds, vertical 9:16, designed for silent-first mobile viewing, with one clear two-option choice. Use exactly six scenes with this fixed timing:\n1: start 0, duration 3\n2: start 3, duration 5\n3: start 8, duration 5\n4: start 13, duration 5\n5: start 18, duration 7\n6: start 25, duration 5\n\nRequired top-level keys, in this exact order:\n\"title\", \"logline\", \"format\", \"visual_bible\", \"scenes\", \"music_prompt\", \"caption\", \"hashtags\"\n\n\"format\" must equal:\n{\"aspect_ratio\":\"9:16\",\"width\":720,\"height\":1280,\"duration_seconds\":30,\"fps\":24}\n\n\"visual_bible\" must contain:\n\"style\", \"palette\", \"hero_description\", \"continuity_rules\"\n\nEach object in \"scenes\" must contain these keys in this exact order:\n\"scene\", \"start_seconds\", \"duration_seconds\", \"purpose\", \"narration\", \"image_prompt\", \"motion_prompt\", \"on_screen_text\", \"sound_cue\"\n\n\"purpose\" must be one of \"hook\", \"setup\", \"danger\", \"choice\", \"consequence\", or \"cta\", used once each in that order.\n\"on_screen_text\" must be an object containing \"headline\", \"choice_a\", \"choice_b\", and \"position\".\nOnly scene 4 may have non-null \"choice_a\" and \"choice_b\"; both labels must be 2 to 4 words, distinct, and immediately understandable.\nEvery \"image_prompt\" must repeat the hero description, preserve location and palette continuity, specify a vertical composition with clean negative space for later typography, and explicitly say \"no letters, no words, no logo, no watermark\". Every character must be a mystical non-human creature or a clearly stylized cute anime-style character; never use a photorealistic, realistic, or live-action human.\nEvery \"motion_prompt\" must request restrained motion only: slow push-in or subtle parallax, drifting mist, dust or flame movement, stable character anatomy, no cuts, no morphing, no new objects.\nKeep each headline under 34 characters and narration under 18 words.\n\"music_prompt\" must describe a 32-second instrumental mystical cathedral ambient-fantasy cue with no vocals.\n\"hashtags\" must be a JSON array of 5 to 8 strings without spaces.\n\nBefore answering, silently verify that the JSON parses, contains exactly six scenes, uses the exact timing above, and totals 30 seconds.",
+        3072,
+        "on",
+        0.25,
+        40,
+        0.9,
+        0.02,
+        1.05,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "type": "PreviewAny",
+      "pos": [
+        1130,
+        3370
+      ],
+      "size": [
+        520,
+        440
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 8
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.14.1",
+        "Node name for S&R": "PreviewAny",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65
+      },
+      "widgets_values": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": 9,
+      "type": "MarkdownNote",
+      "pos": [
+        -150,
+        3370
+      ],
+      "size": [
+        460,
+        390
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Related PR: [#12392](https://github.com/Comfy-Org/ComfyUI/pull/12392), [#12537](https://github.com/Comfy-Org/ComfyUI/pull/12537)\n## Model Links (for Local Users)\n\n**text_encoders**\n\n- [qwen_3_4b.safetensors](https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors)\n\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   └── 📂 text_encoders/\n│       └── qwen_3_4b.safetensors\n```\n\n## Report Issue\n\nNote: Please update ComfyUI first ([guide](https://docs.comfy.org/installation/update_comfyui)) and prepare required models. Desktop/Cloud will be updated after the stable release; nightly-supported models may not be included yet, please wait for the next stable release.\n\n- Cannot run / runtime errors: [ComfyUI/issues](https://github.com/Comfy-Org/ComfyUI/issues)\n- UI / frontend issues: [ComfyUI_frontend/issues](https://github.com/Comfy-Org/ComfyUI_frontend/issues)\n- Workflow issues: [workflow_templates/issues](https://github.com/Comfy-Org/workflow_templates/issues)\n"
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 8,
+      "type": "CLIPLoader",
+      "pos": [
+        340,
+        3370
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.14.1",
+        "Node name for S&R": "CLIPLoader",
+        "models": [
+          {
+            "name": "qwen_3_4b.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/flux2-klein/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors",
+            "directory": "text_encoders"
+          }
+        ],
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65
+      },
+      "widgets_values": [
+        "qwen_3_4b.safetensors",
+        "ltxv",
+        "default"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "pos": [
+        340,
+        3540
+      ],
+      "size": [
+        260,
+        150
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Supported Model",
+      "properties": {},
+      "widgets_values": [
+        "For Qwen 3.0, ComfyUI only supports the 4B model at the moment (2026/3)."
+      ],
+      "color": "#222",
+      "bgcolor": "#000"
+    }
+  ],
+  "links": [
+    [
+      7,
+      8,
+      0,
+      7,
+      0,
+      "CLIP"
+    ],
+    [
+      8,
+      7,
+      0,
+      5,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6391667353021712,
+      "offset": [
+        501.0838555524859,
+        -2673.6533922932113
+      ]
+    },
+    "frontendVersion": "1.39.19",
+    "workflowRendererVersion": "LG",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4
+}

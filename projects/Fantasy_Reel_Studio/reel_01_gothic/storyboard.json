@@ -1,0 +1,178 @@
+{
+  "project_title": "The Five Realms of Vesper Gate",
+  "hook": "Which realm would claim you?",
+  "format": {
+    "aspect_ratio": "9:16",
+    "width": 928,
+    "height": 1664,
+    "delivery_width": 720,
+    "delivery_height": 1280,
+    "duration_seconds": 30,
+    "fps": 24
+  },
+  "visual_bible": {
+    "render_style": "Grounded magical realism with a painterly cinematic finish, tactile natural materials, believable weather, restrained supernatural phenomena, elegant gothic silhouettes, realistic human anatomy, subtle film grain, and high dynamic range.",
+    "palette": "Shared indigo-black night, moon-silver highlights, and ember-gold practical light; each realm adds one controlled accent: moss green, furnace vermilion, sea-glass cyan, violet pearl, or storm blue.",
+    "recurring_traveler": "Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots.",
+    "world_rules": "All five realms meet at one ancient threshold on the same moonless night. Magic behaves like a quiet physical property of weather, stone, water, roots, fire, or electricity. Scale stays human and materials remain worn, wet, soot-stained, or wind-polished. No modern objects, interfaces, readable glyphs, explicit monsters, copied iconography, or embedded typography.",
+    "continuity_lock": "Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights.",
+    "caption_style": "Add typography only in the editor: Cinzel Decorative Bold in warm ivory, centered, generous tracking, subtle charcoal shadow, thin antique-gold keyline, and a restrained fade; never ask the image model to render lettering."
+  },
+  "cards": [
+    {
+      "card": 1,
+      "start_seconds": 0,
+      "duration_seconds": 2.5,
+      "role": "hook",
+      "choice_number": null,
+      "choice_name": null,
+      "overlay_text": "WHICH REALM CLAIMS YOU?",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. At Vesper Gate, the traveler stands with back three-quarter to camera before five distinct towering gothic archways grown from one circular ruin: thorn-bound green depths, a dim vermilion forge glow, sea-glass tidal light, violet marsh moonlight, and storm-blue sky beyond. One unified physical location, not a collage and not split panels. Low eye-level camera behind the traveler, 28mm lens, symmetrical leading lines, full figure centered in the lower middle. Foreground wet black flagstones and a shallow reflective puddle; midground traveler and ring of unmarked stone arches; background deep realm atmospheres receding through each threshold. Cold moon-silver rim light separates the coat while low amber lanterns provide believable practical illumination, with soft volumetric mist and layered deep focus. Palette is indigo-black, moon silver, ember gold, plus five restrained portal accents. Keep the upper third dark, quiet, and uncluttered for a later hook caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. Thin ground mist drifts across the wet stones, lantern flames breathe softly, and the five distant atmospheres shimmer almost imperceptibly while the traveler remains steady. Preserve the exact keyframe composition, traveler identity, anatomy, wardrobe, portal count, stone geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 2,
+      "start_seconds": 2.5,
+      "duration_seconds": 2.5,
+      "role": "choice_establishing",
+      "choice_number": 1,
+      "choice_name": "Briarwake",
+      "overlay_text": "BRIARWAKE",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Establish Briarwake, a vast living forest cathedral where ancient yew trunks form pointed arches and pale medicinal flowers glow faintly beneath dangerous sleeping thorn vines. The traveler enters along a narrow rain-dark path, small against the enormous organic nave, visibly drawn toward a warm gardener's lantern far within. Eye-level rear three-quarter camera, 32mm lens, vertical composition with the path as a leading line and the traveler on the lower-right third. Foreground wet ferns, a broken root, and sharply detailed raindrops; midground traveler beneath interlaced branches; background repeating arboreal arches fading into green-black mist. Moonlight filters through leaves in silver shafts, the lantern adds one ember-gold focal point, and humid haze creates layered depth. Palette is indigo-black, moss green, moon silver, and restrained ember gold. Leave the upper-left third as soft dark foliage and mist, uncluttered for the later realm title. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: gentle lateral parallax only, drifting slightly left past the foreground ferns. Raindrops slip from leaves, faint flower light pulses gently, and distant mist moves between the trunks while the traveler holds a natural walking pause. Preserve the exact keyframe, traveler identity, anatomy, wardrobe, path, tree-arch geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 3,
+      "start_seconds": 5,
+      "duration_seconds": 2.5,
+      "role": "choice_detail",
+      "choice_number": 1,
+      "choice_name": "Briarwake",
+      "overlay_text": "THE ROOTS REMEMBER",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Inside Briarwake, show an intimate root sanctuary where the traveler kneels beside a clear spring held in the hollow of an immense yew. Their face appears in calm three-quarter profile as one gloved hand hovers near the water; hair, silver streak, crescent clasp, and oxblood satchel are clearly identifiable. Fine thorn tendrils curl close to the sleeve without touching, suggesting quiet danger, while tiny pale flowers open along the roots. Medium close shot at seated eye level, 50mm lens, traveler framed on the right with shallow depth of field. Foreground glossy leaves and one sharp thorn softly occlude the lower edge; midground traveler, spring, and tactile bark; background root vault and distant amber lantern bokeh. Soft green bioluminescence rises from below, moon-silver edge light shapes the profile, and warm lantern spill preserves natural skin tone. Palette is moss green, indigo-black, moon silver, muted oxblood, and ember gold. Reserve a smooth dark pocket of negative space across the upper-left third for the later caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. The spring surface makes one soft expanding ripple, tiny flower heads open a fraction, and loose curls and nearby leaves stir in a faint breath of air. Preserve the exact keyframe, traveler face and hand anatomy, wardrobe, satchel, root geometry, thorn positions, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 4,
+      "start_seconds": 7.5,
+      "duration_seconds": 2.5,
+      "role": "choice_establishing",
+      "choice_number": 2,
+      "choice_name": "Cinderhold",
+      "overlay_text": "CINDERHOLD",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Establish Cinderhold, a habitable black-stone citadel nested inside a dormant volcanic caldera, its narrow cloisters warmed by channels of slow red heat beneath iron grates. The traveler crosses a ribbed basalt bridge toward a tall welcoming doorway while a deep fissure glows far below, beautiful yet precarious. High three-quarter camera from behind, 28mm lens, vertical plunge emphasizing scale, traveler on the lower center third. Foreground rough basalt parapet with soot and metallic flecks; midground traveler and bridge; background stacked pointed towers, furnace windows, and the crater descending into smoke. Ember-gold windows and vermilion fissure light rise through cool indigo air, with moon-silver edges along the architecture and atmospheric depth through thin ash haze. Palette is indigo-black, charcoal, furnace vermilion, ember gold, and moon silver. Keep the upper-right sky and smoke gradient simple and uncluttered for the later realm title. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: gentle lateral parallax only, sliding slightly right along the basalt parapet. A few harmless sparks lift from the distant fissure, ash haze drifts slowly, and the traveler's coat hem moves once in the warm updraft. Preserve the exact keyframe, traveler identity, anatomy, wardrobe, bridge and tower geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 5,
+      "start_seconds": 10,
+      "duration_seconds": 2.5,
+      "role": "choice_detail",
+      "choice_number": 2,
+      "choice_name": "Cinderhold",
+      "overlay_text": "THE FIRE LISTENS",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Inside Cinderhold, frame the traveler at a circular forge-well cut into a quiet stone scriptorium, watching a small controlled flame bend toward their open palm without touching it. Their warm brown face is seen in focused side profile, with the black curls, single silver streak, charcoal coat, brass crescent clasp, and oxblood satchel plainly consistent. Heat-darkened arches and shelves of blank bound volumes surround the scene; hairline red cracks in the floor imply contained danger. Medium portrait at chest height, 50mm lens, traveler on the left third and forge-well on the lower-right, shallow depth with crisp facial and hand anatomy. Foreground an out-of-focus iron tool rests low; midground traveler, hand, and round stone rim; background repeated soot-black arches and amber lamps. Vermilion underlight plays naturally against ember-gold practical light and moon-silver doorway spill. Palette is charcoal, indigo-black, furnace vermilion, warm skin, oxblood, and aged brass. Leave the upper-center stone arch as broad, low-detail negative space for the later caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. The small flame leans gently toward the still palm, heat shimmer wavers above the forge-well, and one loose curl shifts in the rising air. Preserve the exact keyframe, traveler face and hand anatomy, wardrobe, satchel, forge geometry, book positions, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 6,
+      "start_seconds": 12.5,
+      "duration_seconds": 2.5,
+      "role": "choice_establishing",
+      "choice_number": 3,
+      "choice_name": "Tideglass",
+      "overlay_text": "TIDEGLASS",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Establish Tideglass, a moonlit coastal palace revealed only at the lowest tide, with translucent sea-glass buttresses rising between black tidal pools and a narrow causeway that will soon disappear. The traveler walks toward the open palace court while distant water already begins to lace across the stones, making the sanctuary alluring and time-limited. Low camera just above the wet causeway, 30mm lens, strong central vanishing point, full traveler figure on the middle third. Foreground mirror-like water, shells, and rippled reflections; midground traveler and worn causeway; background sea-glass arches, dark ocean, and one huge cloud-veiled moon. Cyan light refracts through the architecture, ember-gold lamps trace the route, and moon-silver highlights define spray and coat edges, with layered mist for depth. Palette is indigo-black, sea-glass cyan, moon silver, weathered stone gray, and restrained ember gold. Reserve the upper-left cloud bank as quiet low-detail negative space for the later realm title. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: forward ride motion only, advancing very slowly along the causeway behind the traveler. A thin sheet of water glides across the foreground stones, distant wave foam breathes, and the coat hem moves lightly in the sea breeze. Preserve the exact keyframe, traveler identity, anatomy, wardrobe, causeway and palace geometry, moon position, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 7,
+      "start_seconds": 15,
+      "duration_seconds": 2.5,
+      "role": "choice_detail",
+      "choice_number": 3,
+      "choice_name": "Tideglass",
+      "overlay_text": "BEFORE THE TIDE RETURNS",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Inside Tideglass, show the traveler leaning over a waist-high crystalline tide basin where luminous plankton gathers into delicate current patterns around a smooth pearl, never forming symbols. Their face is visible in wonder-filled three-quarter profile, with damp black curls, the single silver streak, charcoal coat, brass crescent clasp, and oxblood satchel consistent. A shallow wave has reached their weathered boots, hinting that the palace will soon flood. Intimate medium shot at eye height, 55mm lens, traveler on the right third with the basin curving through the lower middle and shallow depth of field. Foreground cyan-lit water droplets on the basin rim; midground traveler, natural hand, pearl, and water; background blurred sea-glass colonnade and black ocean beyond. Cool refracted cyan lights the face from below, moon silver rims the wet hair, and one amber lamp balances skin tone. Palette is sea-glass cyan, indigo-black, moon silver, muted oxblood, and ember gold. Keep the upper-left colonnade shadow broad and uncluttered for the later caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. Luminous plankton follows one gentle circular current, droplets crawl down the basin rim, and the shallow water around the boots rises almost imperceptibly. Preserve the exact keyframe, traveler face and hand anatomy, wardrobe, satchel, basin and colonnade geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 8,
+      "start_seconds": 17.5,
+      "duration_seconds": 2.5,
+      "role": "choice_establishing",
+      "choice_number": 4,
+      "choice_name": "Moonfen",
+      "overlay_text": "MOONFEN",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Establish Moonfen, a quiet abbey raised on stone islands above a mirror-black marsh, where pale violet water lilies glow under a low moon and narrow stepping stones vanish into fog. The traveler pauses at the first crossing toward candlelit cloisters while distant will-o'-wisps hover safely off the path, beautiful but misleading. Slightly elevated rear three-quarter camera, 35mm lens, tall vertical composition with the stepping stones curving from lower-left to center and the traveler on the lower third. Foreground reeds, wet stones, and glassy reflections; midground traveler and violet lilies; background slender abbey spires dissolving into silver mist. Moon-silver top light, subdued violet pearl glow from the water, and sparse ember-gold windows create deep atmospheric layers. Palette is indigo-black, violet pearl, moon silver, reed green-gray, and restrained ember gold. Leave the upper-right fog and sky as smooth uncluttered negative space for the later realm title. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: gentle lateral parallax only, gliding slightly left behind the foreground reeds. Marsh mist drifts sideways, lily reflections quiver softly, and the traveler's coat edge stirs while the distant lights remain in place. Preserve the exact keyframe, traveler identity, anatomy, wardrobe, stepping-stone and abbey geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 9,
+      "start_seconds": 20,
+      "duration_seconds": 2.5,
+      "role": "choice_detail",
+      "choice_number": 4,
+      "choice_name": "Moonfen",
+      "overlay_text": "THE MOON KEEPS SECRETS",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Within Moonfen's open cloister, show the traveler seated beside a still reflecting pool, holding a single closed violet lily near their chest while its reflection appears delicately open in the water. Their contemplative face, black curls with one silver streak, charcoal coat, brass crescent clasp, and oxblood satchel remain unmistakably consistent. Old stone columns sink into marsh water just beyond, and one misleading pale light waits between them. Medium portrait from pool level, 50mm lens, traveler on the left third and reflection in the lower-right, shallow depth focused on face, hand, flower, and mirrored bloom. Foreground dark water and soft reed silhouettes; midground traveler and pool edge; background rain-worn cloister columns and silver fog. Violet pearl underglow, moon-silver rim light, and one low amber candle keep the scene believable and intimate. Palette is violet pearl, indigo-black, moon silver, muted oxblood, and ember gold. Reserve the upper-right fog between columns as quiet low-detail negative space for the later caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. The pool reflection ripples once without losing the mirrored bloom, a thin veil of fog passes behind the columns, and one loose curl shifts beside the traveler's cheek. Preserve the exact keyframe, traveler face and hand anatomy, wardrobe, flower, reflection, column geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 10,
+      "start_seconds": 22.5,
+      "duration_seconds": 2.5,
+      "role": "choice_establishing",
+      "choice_number": 5,
+      "choice_name": "Stormcrown",
+      "overlay_text": "STORMCROWN",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Establish Stormcrown, a narrow mountaintop citadel spanning basalt needles above a luminous sea of cloud, with copper roofs and grounded lightning rods drawing blue fire safely around the tallest spire. The traveler stands at the entrance to a wind-bent suspension bridge leading upward, invited by warm windows yet exposed to the storm. Low rear camera, 24mm lens, dramatic vertical perspective, full traveler figure at lower center and the bridge climbing toward the upper-middle tower. Foreground rain-slick chain and basalt ledge; midground traveler and taut bridge; background clustered gothic spires, cloud ocean, and layered thunderheads. Storm-blue flashes silhouette the architecture, moon-silver rain traces the air, and ember-gold windows give a human destination, with clouds creating immense depth. Palette is indigo-black, storm blue, oxidized copper, moon silver, and ember gold. Keep the upper-left thundercloud broad, dark, and uncluttered for the later realm title. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: gentle lateral parallax only, sliding slightly right past the rain-slick foreground chain. Cloud layers roll slowly, rain streaks diagonally, and the traveler's coat hem and bridge ropes move with one restrained gust. Preserve the exact keyframe, traveler identity, anatomy, wardrobe, bridge and citadel geometry, lightning-rod positions, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 11,
+      "start_seconds": 25,
+      "duration_seconds": 2.5,
+      "role": "choice_detail",
+      "choice_number": 5,
+      "choice_name": "Stormcrown",
+      "overlay_text": "ABOVE THE THUNDER",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Inside Stormcrown's roofless observatory, show the traveler beside a waist-high brass weather instrument as a hair-thin arc of blue static travels safely between two fixed copper prongs. Their face is seen in exhilarated three-quarter profile, black curls and silver streak lifted slightly, charcoal coat fastened by the brass crescent, oxblood satchel secure. Open arches reveal clouds far below while worn stone and oxidized copper keep the magic physically grounded. Medium close shot at chest height, 45mm lens, traveler on the right third and instrument on the left, shallow depth with crisp face and hands. Foreground rain beads on a dark stone sill; midground traveler and compact instrument; background gothic arch, cloud sea, and distant lightning glow. Cool storm-blue light and moon-silver rim illumination are balanced by a small ember-gold brazier off frame. Palette is storm blue, indigo-black, oxidized copper, moon silver, muted oxblood, and ember gold. Leave the lower-center stone wall smooth and low-detail for the later caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. The fixed blue arc flickers gently between the same two prongs, rain beads creep down the sill, and the traveler's loose curls lift in a steady light draft. Preserve the exact keyframe, traveler face and hand anatomy, wardrobe, instrument and arch geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    },
+    {
+      "card": 12,
+      "start_seconds": 27.5,
+      "duration_seconds": 2.5,
+      "role": "cta",
+      "choice_number": null,
+      "choice_name": null,
+      "overlay_text": "COMMENT YOUR REALM",
+      "image_prompt": "Create a 928x1664, 9:16 portrait single cinematic frame. Recurring traveler: an androgynous young adult with warm brown skin, shoulder-length black curls carrying one silver streak, a charcoal wool hooded traveling coat, oxblood leather cross-body satchel, tarnished brass crescent clasp, dark trousers, and weathered black boots. Continuity lock: preserve the same traveler identity, facial structure, hair, wardrobe, satchel, and crescent clasp; grounded human anatomy; damp tactile materials; weathered gothic architecture; painterly grounded magical realism; indigo night, moon-silver highlights, and ember-gold practical lights. Return to Vesper Gate at the last moment before dawn. The traveler stands in calm three-quarter profile before a waist-high unmarked stone table holding exactly five handcrafted relics in a shallow arc: a moss-covered thorn key, a black iron ember token, a translucent sea-glass ring, a closed violet pearl flower, and a tiny oxidized-copper lightning vane. One natural hand hovers above the center without touching, leaving the decision unresolved; the five dark archways sit softly out of focus behind. Eye-level medium-wide camera, 40mm lens, traveler on the right third and five relics clearly separated across the upper-middle table. Foreground damp stone edge; midground relics, natural hand, traveler, satchel, and crescent clasp; background gate arches dissolving into blue predawn mist. Moon-silver and ember-gold continuity lighting remains, with five subtle accent colors reflected in the wet stone and gentle deep layering. Palette is indigo-black, moon silver, ember gold, moss green, vermilion, sea-glass cyan, violet pearl, and storm blue. Reserve the entire lower third as a clean dark flagstone gradient for the later call-to-action caption. no letters, no words, no numbers, no signage, no logo, no watermark, no border",
+      "motion_prompt": "Camera move: slow push-in only. Predawn mist drifts behind the table, the five relic accents breathe subtly without changing form or position, and the traveler's hovering hand and silhouette remain steady. Preserve the exact keyframe, traveler identity, face and hand anatomy, wardrobe, exactly five relics, table and arch geometry, lighting, and palette; stable anatomy and architecture; no cuts, no morphing, no new objects, no camera shake.",
+      "transition": "cut"
+    }
+  ],
+  "music_prompt": "Create a 32-second original instrumental gothic-fantasy cue for a polished vertical choice reel at 74 BPM in D minor, with no vocals, no choir syllables, no spoken words, no artist imitation, and no recognizable melody. Begin with a clean two-beat intro, then build a restrained nocturnal pulse from felt piano, bowed low strings, soft frame drum, glass harmonica, distant bronze bells, and subtle organic ambience. Keep the harmony mysterious but inviting rather than horrific. Place a small clean musical accent exactly every 2.5 seconds to support twelve hard-cut cards, giving each paired realm a slight timbral color while maintaining one continuous composition: wood texture, low forge percussion, watery glass, violet bell resonance, and airy storm strings. Rise gently through the final pair, then deliver a confident resolved cadence under the call to action and leave a natural two-second tail. Wide cinematic stereo, clear center, controlled sub-bass, no abrupt stop, entirely new composition.",
+  "caption": "At Vesper Gate, five realms wait for one traveler. Briarwake, Cinderhold, Tideglass, Moonfen, or Stormcrown: which one claims you?",
+  "hashtags": [
+    "#ChooseYourRealm",
+    "#GothicFantasy",
+    "#MagicalRealism",
+    "#FantasyReel",
+    "#DarkFantasyArt",
+    "#ComfyUI",
+    "#VerticalCinema"
+  ]
+}

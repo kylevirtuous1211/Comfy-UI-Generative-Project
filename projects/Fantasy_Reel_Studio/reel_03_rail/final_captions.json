@@ -1,0 +1,16 @@
+[
+  {
+    "text": "THE MOONGLASS LINE",
+    "start_seconds": 0.18,
+    "end_seconds": 1.5,
+    "anchor": "top",
+    "y_percent": 14.5
+  },
+  {
+    "text": "WHERE WOULD YOU GET OFF?",
+    "start_seconds": 9.55,
+    "end_seconds": 11.0,
+    "anchor": "bottom",
+    "y_percent": 83.0
+  }
+]

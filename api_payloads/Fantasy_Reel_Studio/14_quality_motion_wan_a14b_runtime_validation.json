@@ -1,0 +1,251 @@
+{
+  "client_id": "fantasy-reel-wan-a14b-runtime-validation",
+  "prompt": {
+    "1": {
+      "class_type": "LoadImage",
+      "inputs": {
+        "image": "Fantasy_Reel_Studio/Quality_Qwen2512_Canonical.png"
+      },
+      "_meta": {
+        "title": "Canonical Qwen 2512 start image"
+      }
+    },
+    "2": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Wan 2.2 I2V high-noise A14B FP8 expert"
+      }
+    },
+    "3": {
+      "class_type": "UNETLoader",
+      "inputs": {
+        "unet_name": "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+        "weight_dtype": "default"
+      },
+      "_meta": {
+        "title": "Wan 2.2 I2V low-noise A14B FP8 expert"
+      }
+    },
+    "4": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+        "type": "wan",
+        "device": "default"
+      },
+      "_meta": {
+        "title": "UMT5 XXL FP8 text encoder"
+      }
+    },
+    "5": {
+      "class_type": "VAELoader",
+      "inputs": {
+        "vae_name": "wan_2.1_vae.safetensors"
+      },
+      "_meta": {
+        "title": "Wan 2.1 VAE"
+      }
+    },
+    "6": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "4",
+          0
+        ],
+        "text": "A continuous first-person glide toward an ancient fantasy academy at twilight, steady restrained forward dolly, subtle parallax in foreground pillars and distant towers, gentle cloth banners and drifting mist, tiny floating embers, controlled cinematic motion, preserve the source architecture, horizon, palette, subject placement and identity, smooth stable camera, coherent dark-fantasy atmosphere, no cut, no scene change, no new subjects, no text"
+      },
+      "_meta": {
+        "title": "Positive — stable restrained fantasy motion"
+      }
+    },
+    "7": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "4",
+          0
+        ],
+        "text": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走, camera shake, sudden acceleration, hard cut, teleport, morphing architecture, warped geometry, duplicated subjects, new subjects, flicker, text, subtitles, logo, watermark"
+      },
+      "_meta": {
+        "title": "Negative — anti-warp / anti-cut"
+      }
+    },
+    "8": {
+      "class_type": "WanImageToVideo",
+      "inputs": {
+        "positive": [
+          "6",
+          0
+        ],
+        "negative": [
+          "7",
+          0
+        ],
+        "vae": [
+          "5",
+          0
+        ],
+        "width": 720,
+        "height": 1280,
+        "length": 49,
+        "batch_size": 1,
+        "start_image": [
+          "1",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "720x1280 · 49 frames · batch 1"
+      }
+    },
+    "9": {
+      "class_type": "ModelSamplingSD3",
+      "inputs": {
+        "model": [
+          "2",
+          0
+        ],
+        "shift": 5.0
+      },
+      "_meta": {
+        "title": "High-noise model sampling"
+      }
+    },
+    "10": {
+      "class_type": "ModelSamplingSD3",
+      "inputs": {
+        "model": [
+          "3",
+          0
+        ],
+        "shift": 5.0
+      },
+      "_meta": {
+        "title": "Low-noise model sampling"
+      }
+    },
+    "11": {
+      "class_type": "KSamplerAdvanced",
+      "inputs": {
+        "model": [
+          "9",
+          0
+        ],
+        "add_noise": "enable",
+        "noise_seed": 38149027742861,
+        "steps": 20,
+        "cfg": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "positive": [
+          "8",
+          0
+        ],
+        "negative": [
+          "8",
+          1
+        ],
+        "latent_image": [
+          "8",
+          2
+        ],
+        "start_at_step": 0,
+        "end_at_step": 10,
+        "return_with_leftover_noise": "enable"
+      },
+      "_meta": {
+        "title": "High-noise stage · steps 0–10"
+      }
+    },
+    "12": {
+      "class_type": "KSamplerAdvanced",
+      "inputs": {
+        "model": [
+          "10",
+          0
+        ],
+        "add_noise": "disable",
+        "noise_seed": 0,
+        "steps": 20,
+        "cfg": 3.5,
+        "sampler_name": "euler",
+        "scheduler": "simple",
+        "positive": [
+          "8",
+          0
+        ],
+        "negative": [
+          "8",
+          1
+        ],
+        "latent_image": [
+          "11",
+          0
+        ],
+        "start_at_step": 10,
+        "end_at_step": 20,
+        "return_with_leftover_noise": "disable"
+      },
+      "_meta": {
+        "title": "Low-noise stage · steps 10–20"
+      }
+    },
+    "13": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "12",
+          0
+        ],
+        "vae": [
+          "5",
+          0
+        ]
+      },
+      "_meta": {
+        "title": "Decode 49 final frames"
+      }
+    },
+    "14": {
+      "class_type": "CreateVideo",
+      "inputs": {
+        "images": [
+          "13",
+          0
+        ],
+        "fps": 24.0,
+        "bit_depth": 8
+      },
+      "_meta": {
+        "title": "Create 24 fps 8-bit video"
+      }
+    },
+    "15": {
+      "class_type": "SaveVideo",
+      "inputs": {
+        "video": [
+          "14",
+          0
+        ],
+        "filename_prefix": "video/Fantasy_Reel_Studio_14_Quality_Motion_Wan_A14B_RuntimeValidation",
+        "format": "mp4",
+        "codec": "h264"
+      },
+      "_meta": {
+        "title": "Save H.264 runtime validation"
+      }
+    }
+  },
+  "extra_data": {
+    "extra_pnginfo": {
+      "source_workflow": "14 Quality Motion - Wan 2.2 A14B.json",
+      "purpose": "Full-settings runtime validation payload; prepared and locally validated, not queued."
+    }
+  }
+}
