@@ -231,6 +231,17 @@ class ChooseOneTests(unittest.TestCase):
         self.assertEqual(captions[-1]["start_seconds"], 18.4)
         self.assertEqual(captions[-1]["end_seconds"], 22.0)
 
+    def test_plan_parser_normalizes_signature_motion_to_primary_action(self):
+        plan = reel_nodes.parse_choose_one_plan(json.dumps(valid_choose_one_plan()))
+        self.assertEqual(
+            plan["choices"][0]["signature_motion"],
+            plan["choices"][0]["animation"]["primary_action"],
+        )
+        self.assertEqual(
+            plan["choices"][0]["image_to_video_prompt"],
+            "slow push in, the crystal opens, two sparks orbit",
+        )
+
     def test_plan_parser_rejects_invalid_cta_length(self):
         plan = valid_choose_one_plan()
         plan["comment_cta"]["text"] = "Pick one"

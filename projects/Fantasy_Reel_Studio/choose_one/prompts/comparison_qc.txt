@@ -1,4 +1,4 @@
-Compare the four selected keyframes for the topic “<<TOPIC>>”. They must communicate four clearly different concepts, remain similarly appealing, avoid an obvious winner, and stay readable on a phone.
+Compare the four selected keyframes for the topic “<<TOPIC>>”. They must communicate four clearly different concepts, remain similarly appealing, avoid an obvious winner, and remain clear at small-screen viewing size. Reject any unplanned phone, tablet, display, interface, poster, card, picture frame, device mockup, border, or screen within the scene; permit one only when it is explicitly the planned choice subject. Corrective guidance must preserve each planned character mode and use only an affirmative description of desired visible content. Never name a rejected artifact or use negative phrasing in corrective guidance.
 
 Return only one strict JSON object:
 {
@@ -11,3 +11,4 @@ Return only one strict JSON object:
 }
 
 `maximum_similarity` is 0.0 to 1.0. Use an empty array when there are no similar pairs or regeneration targets. Do not return Markdown or prose.
+Use the exact identifiers `choice_1`, `choice_2`, `choice_3`, and `choice_4`; never write `image_1`, `image_2`, `image_3`, or `image_4`.

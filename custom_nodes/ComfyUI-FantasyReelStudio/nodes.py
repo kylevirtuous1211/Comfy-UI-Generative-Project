@@ -647,12 +647,15 @@ Rules:
 - Emit exactly four choice objects with ids choice_1, choice_2, choice_3, and choice_4 in that order.
 - Preserve the configured topic words in `topic`; do not singularize, pluralize, rename, or broaden that field.
 - Generate both hook variants and adapt grammar naturally. Select the configured hook style; when mode is auto, select the stronger variant.
-- Make the choices clearly different, similarly desirable, non-duplicative, and understandable on a phone. There must be no obvious winner.
+- Make the choices clearly different, similarly desirable, non-duplicative, and clear at small-screen viewing size. There must be no obvious winner.
 - Every choice needs a dominant visual subject or action and a rich fantasy environment. Show abstract jobs, hobbies, and powers being performed or experienced, not as text or symbols alone.
 - Do not add a humanoid person unless the topic or choice genuinely requires one. When it does, use a clearly stylized cute anime character; original mystical non-human creatures may appear freely. Never request photorealistic, realistic, or live-action humans.
-- Every keyframe is a text-free 9:16 composition with one focal subject, strong depth, mobile readability, and no copyrighted characters, logos, signatures, borders, or watermarks.
+- Treat `character_mode` as binding across the core concept, visual representation, environment, keyframe prompt, and motion prompt. `none` means no character or human body part; `mystical_nonhuman` means include `non-human`, a species name, and the word `creature`; `cute_anime` means include the phrase `cute anime-style character`. Never mix modes within a choice.
+- Every keyframe is a text-free, full-bleed 9:16 composition with one focal subject, strong depth, and small-screen clarity. The scene itself fills the canvas. Unless the configured topic intrinsically requires one, never depict a phone, tablet, display, interface, poster, card, picture frame, device mockup, border, or screen within the scene. Do not include copyrighted characters, logos, signatures, or watermarks.
 - Each animation has exactly one camera movement, one primary action, no more than two secondary motions, stable geometry, no cuts, no scene changes, and no uncontrolled morphing.
-- The global negative prompt must reject realistic humans, embedded text, flicker, deformations, duplicates, camera jumps, excessive motion, scene changes, logos, and watermarks.
+- `signature_motion` must exactly repeat `animation.primary_action`, making the signature visible without adding another action.
+- The global negative prompt must reject realistic humans, embedded text, borders, flicker, deformations, duplicates, camera jumps, excessive motion, scene changes, logos, and watermarks. Reject phones, tablets, displays, interfaces, posters, cards, picture frames, device mockups, and screens within the scene only when they are not intrinsic to the configured topic.
+- Keep exclusions only in `negative_prompt`. Write every keyframe, motion, and cover prompt as an affirmative description of desired visible content; never copy negative terms or `no`/`without`/`avoid` phrasing into those positive prompts.
 - The CTA must be topic-specific and exactly 3 or 4 words. Do not use A/B/C/D wording, a recap, a final grid, dialogue, or a spoken outro.
 - The cover must have one dominant choice, only subtle hints of contrasting choices near the edges, no grid, no embedded text, and 2 to 4 words of separate cover text.
 - Set hook_visual_choice_id to the choice with the strongest immediately readable moving visual.
@@ -822,6 +825,14 @@ def parse_choose_one_plan(raw_response):
         animation["continuity_constraints"] = _required_plan_strings(
             animation["continuity_constraints"],
             f"choices[{index - 1}].animation.continuity_constraints",
+        )
+        choice["signature_motion"] = animation["primary_action"]
+        choice["image_to_video_prompt"] = ", ".join(
+            (
+                animation["camera_movement"],
+                animation["primary_action"],
+                *animation["secondary_motions"],
+            )
         )
 
     plan["negative_prompt"] = _required_plan_text(plan["negative_prompt"], "negative_prompt")

@@ -15,15 +15,13 @@
         "clip": ["1", 0],
         "prompt": "REPLACED BY LAUNCHER",
         "max_length": 8192,
-        "sampling_mode": {
-          "sampling_mode": "on",
-          "temperature": 0.75,
-          "top_k": 64,
-          "top_p": 0.95,
-          "min_p": 0.05,
-          "repetition_penalty": 1.05,
-          "seed": 0
-        },
+        "sampling_mode": "on",
+        "sampling_mode.temperature": 0.75,
+        "sampling_mode.top_k": 64,
+        "sampling_mode.top_p": 0.95,
+        "sampling_mode.min_p": 0.05,
+        "sampling_mode.repetition_penalty": 1.05,
+        "sampling_mode.seed": 0,
         "thinking": false,
         "use_default_template": true
       },

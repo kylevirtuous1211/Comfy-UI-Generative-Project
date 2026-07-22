@@ -45,8 +45,10 @@ The video project lives in `C:\Users\2603056\Desktop\ComfyUI-video` on `devel/vi
 
 ```powershell
 Set-Location C:\Users\2603056\Desktop\ComfyUI-video
-C:\Users\2603056\Desktop\ComfyUI\.venv\Scripts\python.exe .\main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch --models-directory C:\Users\2603056\Desktop\ComfyUI\models
+C:\Users\2603056\Desktop\ComfyUI\.venv\Scripts\python.exe .\main.py --listen 127.0.0.1 --port 8190 --disable-auto-launch --models-directory C:\Users\2603056\Desktop\ComfyUI\models
 ```
+
+Set `server.url` in the launcher config to `http://127.0.0.1:8190`. This keeps the video worktree separate from a main ComfyUI instance on port 8188.
 
 In a second terminal, copy the creative configuration if you want to edit it:
 
@@ -76,7 +78,13 @@ Generate one complete video with a topic override:
 C:\Users\2603056\Desktop\ComfyUI\.venv\Scripts\python.exe .\projects\Fantasy_Reel_Studio\choose_one\choose_one.py --config .\projects\Fantasy_Reel_Studio\choose_one\config.json --topic "magical swords"
 ```
 
-Use `--base-seed 12345` to reproduce a seed family. Use `--plan path\to\plan.json` only to resume from an already validated plan.
+Use `--base-seed 12345` to reproduce a seed family. `--plan path\to\plan.json` reuses only an already validated plan. To resume its approved keyframes as well, provide both the plan and source run:
+
+```powershell
+C:\Users\2603056\Desktop\ComfyUI\.venv\Scripts\python.exe .\projects\Fantasy_Reel_Studio\choose_one\choose_one.py --config .\projects\Fantasy_Reel_Studio\choose_one\config.json --topic "magical swords" --base-seed 12345 --plan .\output\ChooseOne\Runs\<source-run>\plan.json --resume-images-from .\output\ChooseOne\Runs\<source-run>
+```
+
+Image resume requires the same topic, base seed, and parsed plan, plus accepted source QC and matching artifact checksums.
 
 Generated deliverables are written to:
 

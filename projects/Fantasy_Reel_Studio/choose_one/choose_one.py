@@ -38,6 +38,13 @@ FILE_EXTENSIONS = {
     "video": {".mp4", ".webm", ".mov", ".mkv", ".avi"},
     "audio": {".mp3", ".wav", ".flac", ".opus", ".ogg", ".m4a", ".aac"},
 }
+CHARACTER_DIRECTIONS = {
+    "none": "Pure environmental composition centered on the planned object or action as the sole focal subject.",
+    "mystical_nonhuman": "Feature one unmistakably non-human original mystical creature as the character.",
+    "cute_anime": "Feature one clearly illustrated cute anime-style character with an unmistakably stylized design.",
+}
+VIDEO_QC_SAMPLE_FRACTIONS = (0.02, 0.20, 0.40, 0.60, 0.80, 0.98)
+FINAL_QC_SAMPLE_TIMES = (0.6, 3.3, 7.6, 11.9, 16.2, 18.8, 19.8, 20.8, 21.7)
 IMAGE_QC_SCORE_FIELDS = {
     "geometry",
     "subject_visibility",
@@ -61,6 +68,159 @@ FINAL_QC_SCORE_FIELDS = {
     "technical_stability",
     "loop",
 }
+POSITIVE_PROMPT_EXCLUSION_PATTERN = re.compile(
+    r"\b(?:no|not|without|avoid(?:ing)?|remove(?:d|s|ing)?|exclude(?:d|s|ing)?|omit(?:ted|s|ting)?|eliminate(?:d|s|ing)?|prevent(?:ed|s|ing)?|ban(?:ned|s|ning)?|suppress(?:ed|es|ing)?|reduce(?:d|s|ing)?|minimi[sz](?:e|ed|es|ing))\b|\bfree[- ]of\b",
+    re.IGNORECASE,
+)
+EMBEDDED_TEXT_PATTERN = re.compile(
+    r"\b(?:text|words?|letters?|lettering|writing|captions?|labels?)\b",
+    re.IGNORECASE,
+)
+NONHUMAN_NOUN_PATTERN = r"(?:familiar|spirit|sprite|wisp|dragon|wyrm|serpent|snake|cobra|viper|fox|wolf|cat|feline|canine|dog|bear|lion|tiger|leopard|panther|jaguar|horse|pony|goat|sheep|ram|boar|mouse|rat|squirrel|raccoon|otter|badger|hedgehog|ferret|weasel|bat|owl|bird|raven|eagle|hawk|falcon|swan|crane|duck|goose|penguin|parrot|peacock|moth|butterfly|bee|beetle|firefly|spider|snail|rabbit|hare|deer|stag|fish|koi|whale|dolphin|shark|turtle|tortoise|frog|toad|lizard|gecko|chameleon|crocodile|alligator|octopus|jellyfish|seahorse|griffin|phoenix|unicorn|pegasus|hippogriff|chimera|basilisk|hydra|kraken|leviathan|manticore|kitsune|tanuki|golem|elemental|slime|imp|fae|fairy|axolotl|capybara|beast|animal)"
+ARTIFACT_NOUN_PATTERN = r"(?:gem|gemstone|jewel|blade|sword|dagger|wand|staff|shield|armor|armour|guard|hilt|pommel|handle|helmet|mask|robe|ring|amulet|necklace|pendant|bracelet|key|book|spellbook|quill|brush|instrument|harp|lute|tool|machine|clock|compass|telescope|lantern|chalice|throne|crest|crown|gate|arch|door|portal|bridge|tower|observatory|cottage|house|home|castle|college|academy|school|library|workshop|forge|garden|station|temple|palace|manor|village|city|world|island|mountain|tree|flower|airship|ship|boat|carriage|vehicle|train|statue|sculpture|relief|inlay|engraving|etching|carving|metalwork|silverwork|filigree|ornament|emblem|insignia|motif|pattern)"
+NONHUMAN_CHARACTER_PATTERN = re.compile(
+    rf"\b(?:non[- ]?human|creature|entity|construct|{NONHUMAN_NOUN_PATTERN})\b",
+    re.IGNORECASE,
+)
+NONHUMAN_MATERIAL_PATTERN = re.compile(
+    rf"\b{NONHUMAN_NOUN_PATTERN}"
+    r"(?:(?:-(?:eye|eyed|head|headed|claw|clawed|fang|fanged|scale|scaled|feather|feathered|wing|winged|tail|tailed|etched|engraved|carved|forged|shaped|patterned|coiled|wrapped|bone|hide|steel|metal|alloy|glass|wood|stone|crystal)"
+    r"|\s+(?:bone|hide|scale|scales|feather|feathers|steel|metal|alloy|glass|wood|stone|crystal))"
+    rf"[- ]{ARTIFACT_NOUN_PATTERN}"
+    rf"|\s+(?:bone|hide|scale|scales|feather|feathers)\s+(?:decorate|decorates|decorated|decorating|adorn|adorns|adorned|adorning|line|lines|lined|lining|cover|covers|covered|covering|form|forms|formed|forming)\s+(?:the\s+)?{ARTIFACT_NOUN_PATTERN}"
+    r"|\s+(?:motif|emblem|ornament|filigree|insignia|hilt|pommel|guard|crest|statue|sculpture|relief|inlay|engraving|etching|carving))\b",
+    re.IGNORECASE,
+)
+ANIMATE_NONHUMAN_PATTERN = re.compile(
+    rf"\b{NONHUMAN_NOUN_PATTERN}\b"
+    r"(?:(?![.!?]).){0,100}(?<!-)\b(?:walk(?:s|ed|ing)?|run(?:s|ning)?|fly|flies|flew|flying|flap(?:s|ped|ping)?|perch(?:es|ed|ing)?|coil(?:s|ed|ing)?|slither(?:s|ed|ing)?|swim(?:s|ming)?|breathe(?:s|d)?|breathing|blink(?:s|ed|ing)?|gaze(?:s|d)?|gazing|watch(?:es|ed|ing)?|prowl(?:s|ed|ing)?|leap(?:s|ed|ing)?|jump(?:s|ed|ing)?|hop(?:s|ped|ping)?|crawl(?:s|ed|ing)?|follow(?:s|ed|ing)?|sleep(?:s|ing)?|roar(?:s|ed|ing)?|chirp(?:s|ed|ing)?|take(?:s|n|ing)?\s+flight|(?:spread|turn|tilt|open|close|move|raise|lower|flick|wag|bare|beat)(?:s|ed|ing)?\s+(?:its|their)\b)",
+    re.IGNORECASE,
+)
+HUMAN_CHARACTER_PATTERN = re.compile(
+    r"\b(?:human|humanoid|person|people|man|woman|boy|girl|humanlike|human-like|wizard|witch|mage|sorcerer|sorceress|knight|warrior|adventurer|alchemist|blacksmith)\b|\bsilhouette figure\b",
+    re.IGNORECASE,
+)
+HUMAN_BODY_PATTERN = re.compile(
+    r"\b(?:(?:human|humanoid|gloved|bare|outstretched|disembodied)\s+|(?:a|an|the)\s+)(?:hand|hands|arm|arms|face|torso|leg|legs|foot|feet)\b",
+    re.IGNORECASE,
+)
+REALISTIC_STYLE_PATTERN = re.compile(
+    r"\b(?:photorealistic|photo-realistic|realistic|live[- ]action)\b",
+    re.IGNORECASE,
+)
+ANIME_CHARACTER_PATTERN = re.compile(r"\banime(?:-style)?\s+character\b", re.IGNORECASE)
+CORRECTIVE_DEFECT_PATTERN = re.compile(
+    r"\b(?:flicker(?:ing)?|text|words?|letters?|deform(?:ed|ation|ations|ing)?|duplicat(?:e|ed|es|ion|ions|ing)|borders?|logos?|watermarks?|morph(?:ing|ed|s)?|uncontrolled|unstable|unclear)\b|\bcamera jumps?\b|\bscene changes?\b|\bexcessive motion\b",
+    re.IGNORECASE,
+)
+GENERIC_CREATURE_DESCRIPTORS = {
+    "and",
+    "arcane",
+    "celestial",
+    "clearly",
+    "companion",
+    "creature",
+    "crystal",
+    "crystalline",
+    "cute",
+    "enchanted",
+    "enormous",
+    "ethereal",
+    "fantasy",
+    "featuring",
+    "fluffy",
+    "from",
+    "giant",
+    "glowing",
+    "guardian",
+    "horned",
+    "large",
+    "luminous",
+    "magic",
+    "magical",
+    "mystical",
+    "original",
+    "radiant",
+    "small",
+    "spectral",
+    "stylized",
+    "tiny",
+    "unmistakable",
+    "unmistakably",
+    "with",
+    "winged",
+}
+UNCONTROLLED_MOTION_PATTERN = re.compile(
+    r"\b(?:rapid|rapidly|fast|faster|frantic|frantically|violent|violently|jerky|erratic|whip-pan|whip pan)\b",
+    re.IGNORECASE,
+)
+STATIC_CAMERA_PATTERN = re.compile(r"\b(?:static|locked|fixed|stationary)\b", re.IGNORECASE)
+CAMERA_MOVEMENT_PATTERN = re.compile(
+    r"\b(?:dolly|push|pull|pan|tilt|arc|orbit|zoom|truck|crane|pedestal|roll|glide|move)\w*\b",
+    re.IGNORECASE,
+)
+MULTI_CAMERA_MOVEMENT_PATTERN = re.compile(
+    r"\b(?:dolly|push|pull|pan|tilt|arc|orbit|zoom|truck|crane|pedestal|roll|glide|move)\w*\b"
+    r"[^.;]{0,30}(?:,|\band\b|\bthen\b|\bwhile\b|\bplus\b)[^.;]{0,15}"
+    r"\b(?:dolly|push|pull|pan|tilt|arc|orbit|zoom|truck|crane|pedestal|roll|glide|move)\w*\b",
+    re.IGNORECASE,
+)
+INACTIVE_ACTION_PATTERN = re.compile(
+    r"\b(?:motionless|stationary|inactive)\b|\b(?:sits|stands|stays|remains) still\b",
+    re.IGNORECASE,
+)
+UNSTABLE_TRANSITION_PATTERN = re.compile(
+    r"\b(?:morph(?:ing|s|ed)?|transform(?:ing|s|ed)?|dissolv(?:e|es|ed|ing)|unravel(?:s|ed|ing)?|become|becomes|became)\b|\b(?:turn|twist)(?:s|ed|ing)? into\b",
+    re.IGNORECASE,
+)
+GENERIC_VISUAL_WORDS = {
+    "against",
+    "around",
+    "background",
+    "composition",
+    "detailed",
+    "edge",
+    "environment",
+    "fantasy",
+    "glowing",
+    "illustration",
+    "light",
+    "magical",
+    "motion",
+    "scene",
+    "slowly",
+    "stable",
+    "strong",
+    "through",
+    "toward",
+    "vertical",
+}
+GENERIC_TOPIC_MODIFIERS = {
+    "enchanted",
+    "fantasy",
+    "magic",
+    "magical",
+    "mystic",
+    "mystical",
+    "supernatural",
+}
+BASE_NEGATIVE_TERMS = (
+    "photorealistic humans",
+    "realistic humans",
+    "embedded readable text",
+    "borders",
+    "copyrighted characters",
+    "logos",
+    "watermarks",
+    "unstable geometry",
+    "deformed subjects",
+    "duplicated objects",
+    "flicker",
+    "camera jumps",
+    "excessive motion",
+    "uncontrolled morphing",
+    "scene changes",
+)
 STAGE_REQUIRED_BINDINGS = {
     "planning": {"prompt", "seed"},
     "image": {"prompt", "negative_prompt", "seed", "width", "height", "filename_prefix"},
@@ -91,6 +251,193 @@ STAGE_REQUIRED_BINDINGS = {
 
 class PipelineError(RuntimeError):
     pass
+
+
+def validate_positive_prompt(field, value, error_type=ValueError):
+    if POSITIVE_PROMPT_EXCLUSION_PATTERN.search(value):
+        raise error_type(
+            f"{field} must describe desired content affirmatively; keep exclusions in negative_prompt."
+        )
+
+
+def validate_corrective_prompt(field, value):
+    validate_positive_prompt(field, value, PipelineError)
+    if CORRECTIVE_DEFECT_PATTERN.search(value) or re.search(
+        r"\b(?:fix(?:es|ed|ing)?|correct(?:s|ed|ing)?|repair(?:s|ed|ing)?|textless|wordless)\b|\b[\w-]+-free\b",
+        value,
+        re.IGNORECASE,
+    ):
+        raise PipelineError(f"{field} must state the desired result rather than an instruction to fix defects.")
+
+
+def has_specific_mystical_creature(prompt):
+    creature_prompt = NONHUMAN_MATERIAL_PATTERN.sub("", prompt)
+    match = re.search(
+        r"\bnon[- ]?human\b(?P<description>(?:(?![.!?]).){0,120}?)\bcreatures?\b",
+        creature_prompt,
+        re.IGNORECASE,
+    )
+    if match is None:
+        return False
+    words = re.findall(r"[a-z][a-z'-]*", match.group("description").casefold())
+    return any(len(word) > 2 and word not in GENERIC_CREATURE_DESCRIPTORS for word in words)
+
+
+def validate_visual_prompt(field, value):
+    validate_positive_prompt(field, value)
+    content = re.sub(r"\btext[- ]free\b", "", value, flags=re.IGNORECASE)
+    if EMBEDDED_TEXT_PATTERN.search(content):
+        raise ValueError(f"{field} must not request embedded readable text.")
+
+
+def validate_character_mode(choice):
+    animation = choice.get("animation", {})
+    fields = [
+        ("core_concept", choice.get("core_concept", "")),
+        ("visual_representation", choice.get("visual_representation", "")),
+        ("environment_scene", choice.get("environment_scene", "")),
+        ("keyframe_prompt", choice.get("keyframe_prompt", "")),
+        ("image_to_video_prompt", choice.get("image_to_video_prompt", "")),
+        ("animation.primary_action", animation.get("primary_action", "")),
+        *(
+            (f"animation.secondary_motions[{index}]", value)
+            for index, value in enumerate(animation.get("secondary_motions", []))
+        ),
+    ]
+    keyframe_prompt = choice.get("keyframe_prompt", "")
+    mode = choice["character_mode"]
+    if mode == "mystical_nonhuman":
+        if not has_specific_mystical_creature(keyframe_prompt):
+            raise ValueError(
+                f"{choice['id']}.keyframe_prompt must explicitly name a specific non-human creature for mystical_nonhuman mode."
+            )
+        for field, prompt in fields:
+            human_description = re.sub(r"\bnon[- ]?human\b", "", prompt, flags=re.IGNORECASE)
+            if HUMAN_CHARACTER_PATTERN.search(human_description):
+                raise ValueError(
+                    f"{choice['id']}.{field} conflicts with mystical_nonhuman mode by describing a human figure."
+                )
+            if ANIME_CHARACTER_PATTERN.search(prompt):
+                raise ValueError(
+                    f"{choice['id']}.{field} conflicts with mystical_nonhuman mode by describing an anime character."
+                )
+    elif mode == "cute_anime":
+        if not re.search(r"\bcute anime(?:-style)? character\b", keyframe_prompt, re.IGNORECASE):
+            raise ValueError(
+                f"{choice['id']}.keyframe_prompt must explicitly describe a cute anime-style character for cute_anime mode."
+            )
+        for field, prompt in fields:
+            if REALISTIC_STYLE_PATTERN.search(prompt):
+                raise ValueError(
+                    f"{choice['id']}.{field} conflicts with cute_anime mode by requesting a realistic style."
+                )
+            character_prompt = NONHUMAN_MATERIAL_PATTERN.sub("", prompt)
+            if NONHUMAN_CHARACTER_PATTERN.search(character_prompt):
+                raise ValueError(
+                    f"{choice['id']}.{field} conflicts with cute_anime mode by describing a non-human creature."
+                )
+    else:
+        for field, prompt in fields:
+            character_prompt = NONHUMAN_MATERIAL_PATTERN.sub("", prompt)
+            if ANIMATE_NONHUMAN_PATTERN.search(prompt) or NONHUMAN_CHARACTER_PATTERN.search(character_prompt) or HUMAN_CHARACTER_PATTERN.search(prompt) or HUMAN_BODY_PATTERN.search(character_prompt) or re.search(
+                r"\banime(?:-style)?\b", prompt, re.IGNORECASE
+            ):
+                raise ValueError(f"{choice['id']}.{field} must remain character-free for none mode.")
+
+
+def validate_controlled_motion(field, value):
+    validate_positive_prompt(field, value)
+    if UNCONTROLLED_MOTION_PATTERN.search(value):
+        raise ValueError(f"{field} must use slow or restrained motion for stable video geometry.")
+
+
+def validate_required_motion(choice):
+    camera_movement = choice["animation"]["camera_movement"]
+    if STATIC_CAMERA_PATTERN.search(camera_movement) or not CAMERA_MOVEMENT_PATTERN.search(camera_movement):
+        raise ValueError(f"{choice['id']}.animation.camera_movement must contain one actual camera movement.")
+    if MULTI_CAMERA_MOVEMENT_PATTERN.search(camera_movement):
+        raise ValueError(f"{choice['id']}.animation.camera_movement must contain exactly one camera movement.")
+    if INACTIVE_ACTION_PATTERN.search(choice["animation"]["primary_action"]):
+        raise ValueError(f"{choice['id']}.animation.primary_action must contain one visible subject action.")
+
+
+def validate_editor_transition(field, value):
+    validate_positive_prompt(field, value)
+    if not re.search(r"\bcrossfade(?:s|d)?\b", value, re.IGNORECASE):
+        raise ValueError(f"{field} must describe an editor crossfade between stable visuals.")
+    if UNSTABLE_TRANSITION_PATTERN.search(value):
+        raise ValueError(f"{field} must not request an in-scene transformation.")
+
+
+def descriptive_words(value):
+    return {
+        word
+        for word in re.findall(r"[a-z0-9]+", value.casefold())
+        if len(word) > 3 and word not in GENERIC_VISUAL_WORDS
+    }
+
+
+def merge_negative_prompt(value):
+    terms = []
+    seen = set()
+    for term in (*str(value).split(","), *BASE_NEGATIVE_TERMS):
+        normalized = " ".join(term.split())
+        key = normalized.casefold()
+        if normalized and key not in seen:
+            seen.add(key)
+            terms.append(normalized)
+    return ", ".join(terms)
+
+
+def normalize_choice_motion(choice):
+    animation = choice["animation"]
+    choice["signature_motion"] = animation["primary_action"]
+    choice["image_to_video_prompt"] = ", ".join(
+        (
+            animation["camera_movement"],
+            animation["primary_action"],
+            *animation["secondary_motions"],
+        )
+    )
+
+
+def cover_mentions_topic(topic, cover_text):
+    all_topic_words = {
+        word
+        for word in re.findall(r"[\w'-]+", topic.casefold())
+        if len(word) > 2
+    }
+    topic_words = all_topic_words.difference(GENERIC_TOPIC_MODIFIERS) or all_topic_words
+    topic_words.update(
+        word[:-3] + "y"
+        for word in tuple(topic_words)
+        if len(word) > 4 and word.endswith("ies")
+    )
+    cover_words = set(re.findall(r"[\w'-]+", cover_text.casefold()))
+    return any(
+        len(topic_word) >= 4
+        and len(cover_word) >= 4
+        and (topic_word in cover_word or cover_word in topic_word)
+        for topic_word in topic_words
+        for cover_word in cover_words
+    )
+
+
+def validate_cover_character_modes(plan):
+    cover = plan["cover"]
+    choices = {choice["id"]: choice for choice in plan["choices"]}
+    dominant_mode = choices[cover["dominant_choice_id"]]["character_mode"]
+    prompt = cover["prompt"]
+    if REALISTIC_STYLE_PATTERN.search(prompt):
+        raise ValueError("cover.prompt must not request a realistic or live-action style.")
+    if ANIME_CHARACTER_PATTERN.search(prompt) and dominant_mode != "cute_anime":
+        raise ValueError("cover.prompt may feature a cute anime character only when the dominant choice uses that mode.")
+    if HUMAN_CHARACTER_PATTERN.search(prompt) or HUMAN_BODY_PATTERN.search(prompt):
+        if dominant_mode != "cute_anime" or not ANIME_CHARACTER_PATTERN.search(prompt):
+            raise ValueError("cover.prompt may describe a human only as a permitted cute anime-style character.")
+    creature_prompt = NONHUMAN_MATERIAL_PATTERN.sub("", prompt)
+    if NONHUMAN_CHARACTER_PATTERN.search(creature_prompt) and dominant_mode != "mystical_nonhuman":
+        raise ValueError("cover.prompt may feature a mystical creature only when the dominant choice uses that mode.")
 
 
 def load_json(path: Path):
@@ -325,7 +672,10 @@ def graph_has_input(graph, target):
     if node is None:
         return False
     current = node["inputs"]
-    for part in str(target.get("input", "")).split("."):
+    input_path = str(target.get("input", ""))
+    if input_path in current:
+        return True
+    for part in input_path.split("."):
         if not isinstance(current, dict) or part not in current:
             return False
         current = current[part]
@@ -413,6 +763,9 @@ def prepare_adapters(config, backend_file: Path, profile, has_plan=False):
 
 
 def set_nested_input(inputs, input_path, value):
+    if input_path in inputs:
+        inputs[input_path] = value
+        return
     parts = str(input_path).split(".")
     current = inputs
     for part in parts[:-1]:
@@ -597,7 +950,11 @@ class ComfyClient:
                         message = await websocket.receive(timeout=max(2.0, self.poll_interval * 2.0))
                     except asyncio.TimeoutError:
                         entry = await self.history(prompt_id)
-                        if entry and entry.get("status", {}).get("completed"):
+                        status = entry.get("status", {}) if entry else {}
+                        if entry and (
+                            status.get("completed")
+                            or status.get("status_str") in ("success", "error")
+                        ):
                             break
                         continue
                     if message.type == aiohttp.WSMsgType.TEXT:
@@ -613,7 +970,8 @@ class ComfyClient:
                             if value is not None and maximum:
                                 logging.info("%s progress: %s/%s", stage_name, value, maximum)
                         elif event_type == "execution_error":
-                            logging.error("%s execution error: %s", stage_name, data.get("exception_message"))
+                            detail = data.get("exception_message") or json.dumps(data, ensure_ascii=False)
+                            raise PipelineError(f"Stage '{stage_name}' failed: {detail}")
                         elif event_type == "executing" and data.get("node") is None:
                             break
                     elif message.type in (
@@ -639,10 +997,14 @@ class ComfyClient:
             entry = None
             while time.monotonic() < deadline:
                 entry = await self.history(prompt_id)
-                if entry and entry.get("status", {}).get("completed"):
+                status = entry.get("status", {}) if entry else {}
+                if entry and (
+                    status.get("completed")
+                    or status.get("status_str") in ("success", "error")
+                ):
                     break
                 await asyncio.sleep(self.poll_interval)
-            if not entry or not entry.get("status", {}).get("completed"):
+            if not entry:
                 raise PipelineError(f"Stage '{stage_name}' did not complete before its timeout ({prompt_id}).")
             status = entry.get("status", {})
             if status.get("status_str") != "success":
@@ -836,6 +1198,8 @@ def parse_qc_response(
     )
     if not isinstance(result["corrective_prompt"], str):
         raise PipelineError("QC corrective_prompt must be a string.")
+    if result["corrective_prompt"]:
+        validate_corrective_prompt("QC corrective_prompt", result["corrective_prompt"])
     return result
 
 
@@ -865,16 +1229,39 @@ def parse_comparison_response(raw_response, maximum_similarity, hard_failures):
     if not isinstance(similarity, (int, float)) or not 0.0 <= float(similarity) <= 1.0:
         raise PipelineError("Comparison QC maximum_similarity must be from 0.0 to 1.0.")
     valid_ids = {f"choice_{index}" for index in range(1, 5)}
+    def normalize_choice_id(value):
+        if isinstance(value, str):
+            match = re.fullmatch(r"image_([1-4])", value)
+            if match:
+                return f"choice_{match.group(1)}"
+        return value
+
     regenerate = result["regenerate_choice_ids"]
-    if not isinstance(regenerate, list) or any(item not in valid_ids for item in regenerate):
+    if not isinstance(regenerate, list):
+        raise PipelineError("Comparison QC regenerate_choice_ids must be an array.")
+    regenerate = [normalize_choice_id(item) for item in regenerate]
+    if any(item not in valid_ids for item in regenerate):
         raise PipelineError("Comparison QC regenerate_choice_ids contains an invalid choice id.")
+    result["regenerate_choice_ids"] = regenerate
     if not isinstance(result["similar_pairs"], list):
         raise PipelineError("Comparison QC similar_pairs must be an array.")
+    normalized_pairs = []
     for pair in result["similar_pairs"]:
+        if isinstance(pair, list):
+            pair = [normalize_choice_id(item) for item in pair]
         if not isinstance(pair, list) or len(pair) != 2 or any(item not in valid_ids for item in pair):
             raise PipelineError("Every Comparison QC similar pair must contain two valid choice ids.")
+        normalized_pairs.append(pair)
+    result["similar_pairs"] = normalized_pairs
     if not isinstance(result["corrective_prompt"], str):
         raise PipelineError("Comparison QC corrective_prompt must be a string.")
+    if result["corrective_prompt"]:
+        validate_corrective_prompt("Comparison QC corrective_prompt", result["corrective_prompt"])
+    if result["decision"] == "accept":
+        if failures or float(similarity) > float(maximum_similarity) or normalized_pairs or regenerate or result["corrective_prompt"]:
+            raise PipelineError("Comparison QC accept response must contain no failures, similar pairs, regeneration targets, or correction.")
+    elif not regenerate:
+        raise PipelineError("Comparison QC reject response must name at least one choice to regenerate.")
     result["accepted"] = (
         result["decision"] == "accept"
         and not failures
@@ -998,6 +1385,47 @@ def render_video_contact_sheet(source: Path, destination: Path, sample_times):
     destination.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(destination, format="PNG", optimize=True)
     return destination
+
+
+def contact_sheet_continuity_metrics(source: Path, panel_count=6, columns=3):
+    from PIL import Image, ImageChops, ImageStat
+
+    with Image.open(source) as image:
+        image = image.convert("RGB")
+        rows = int(math.ceil(panel_count / columns))
+        if image.width % columns or image.height % rows:
+            raise PipelineError(f"QC contact sheet has an unexpected grid size: {source}")
+        panel_width = image.width // columns
+        panel_height = image.height // rows
+        panels = [
+            image.crop(
+                (
+                    (index % columns) * panel_width,
+                    (index // columns) * panel_height,
+                    (index % columns + 1) * panel_width,
+                    (index // columns + 1) * panel_height,
+                )
+            )
+            for index in range(panel_count)
+        ]
+    differences = []
+    for first, second in zip(panels, panels[1:]):
+        difference = ImageChops.difference(first, second)
+        differences.append(sum(ImageStat.Stat(difference).mean) / (3 * 255))
+    ordered = sorted(differences)
+    midpoint = len(ordered) // 2
+    median = ordered[midpoint] if len(ordered) % 2 else (ordered[midpoint - 1] + ordered[midpoint]) / 2
+    maximum = max(differences)
+    spike_delta = maximum - median
+    return {
+        "adjacent_mean_abs_differences": [round(value, 6) for value in differences],
+        "median_difference": round(median, 6),
+        "maximum_difference": round(maximum, 6),
+        "maximum_spike_above_median": round(spike_delta, 6),
+        "stable_continuity": maximum <= 0.18 and spike_delta <= 0.06,
+        "motion_control_score": round(max(0.0, min(1.0, 1.0 - maximum / 0.5)), 6),
+        "technical_stability_score": round(max(0.0, min(1.0, 1.0 - spike_delta / 0.2)), 6),
+    }
 
 
 def ass_time(seconds):
@@ -1465,6 +1893,71 @@ class ChooseOnePipeline:
                 f"selected_hook.style must be '{configured_style}' for this configured run, got '{selected_style}'."
             )
 
+        for choice in plan["choices"]:
+            validate_visual_prompt(f"{choice['id']}.keyframe_prompt", choice["keyframe_prompt"])
+            validate_visual_prompt(
+                f"{choice['id']}.image_to_video_prompt", choice["image_to_video_prompt"]
+            )
+            validate_controlled_motion(f"{choice['id']}.signature_motion", choice["signature_motion"])
+            normalize_choice_motion(choice)
+            validate_character_mode(choice)
+            validate_required_motion(choice)
+            motion_prompts = (
+                (f"{choice['id']}.image_to_video_prompt", choice["image_to_video_prompt"]),
+                (f"{choice['id']}.signature_motion", choice["signature_motion"]),
+                (f"{choice['id']}.animation.camera_movement", choice["animation"]["camera_movement"]),
+                (f"{choice['id']}.animation.primary_action", choice["animation"]["primary_action"]),
+                *(
+                    (f"{choice['id']}.animation.secondary_motions[{index}]", motion)
+                    for index, motion in enumerate(choice["animation"]["secondary_motions"])
+                ),
+            )
+            for field, value in motion_prompts:
+                validate_controlled_motion(field, value)
+            validate_editor_transition(
+                f"{choice['id']}.transition_description", choice["transition_description"]
+            )
+        for field, value in (
+            ("loop_instructions.opening_visual_anchor", plan["loop_instructions"]["opening_visual_anchor"]),
+            ("loop_instructions.closing_action", plan["loop_instructions"]["closing_action"]),
+        ):
+            validate_positive_prompt(field, value)
+        validate_editor_transition(
+            "loop_instructions.transition_description",
+            plan["loop_instructions"]["transition_description"],
+        )
+        hook_choice = next(
+            choice
+            for choice in plan["choices"]
+            if choice["id"] == plan["loop_instructions"]["hook_visual_choice_id"]
+        )
+        final_choice = plan["choices"][-1]
+        opening_reference = " ".join(
+            (hook_choice["display_name"], hook_choice["keyframe_prompt"], hook_choice["signature_motion"])
+        )
+        closing_reference = " ".join(
+            (final_choice["display_name"], final_choice["keyframe_prompt"], final_choice["signature_motion"])
+        )
+        if not descriptive_words(plan["loop_instructions"]["opening_visual_anchor"]).intersection(
+            descriptive_words(opening_reference)
+        ):
+            raise ValueError("loop_instructions.opening_visual_anchor must name the hook choice subject or action.")
+        if not descriptive_words(plan["loop_instructions"]["closing_action"]).intersection(
+            descriptive_words(closing_reference)
+        ):
+            raise ValueError("loop_instructions.closing_action must name the fourth choice subject or action.")
+        validate_visual_prompt("cover.prompt", plan["cover"]["prompt"])
+        validate_cover_character_modes(plan)
+
+        negative_terms = [term.strip().casefold() for term in plan["negative_prompt"].split(",") if term.strip()]
+        if len(plan["negative_prompt"]) > 1000 or len(negative_terms) > 32:
+            raise ValueError("negative_prompt must be concise with at most 32 comma-separated exclusions.")
+        if len(negative_terms) != len(set(negative_terms)):
+            raise ValueError("negative_prompt must not repeat exclusions.")
+
+        if not cover_mentions_topic(plan["topic"], plan["cover"]["text"]):
+            raise ValueError("cover.text must include a topic-specific label.")
+
     async def generate_plan(self, plan_path=None):
         if plan_path is not None:
             raw_response = Path(plan_path).read_text(encoding="utf-8-sig")
@@ -1553,7 +2046,11 @@ class ChooseOnePipeline:
             for candidate_index in range(seeds_per_choice):
                 seed_attempt = comparison_round * max_rounds + attempt
                 seed = derive_seed(self.base_seed, "image", choice_id, candidate_index, seed_attempt)
-                prompt_parts = [choice["keyframe_prompt"], self.keyframe_suffix]
+                prompt_parts = [
+                    choice["keyframe_prompt"],
+                    self.keyframe_suffix,
+                    CHARACTER_DIRECTIONS[choice["character_mode"]],
+                ]
                 if correction:
                     prompt_parts.append(f"QC correction: {correction}")
                 prompt = "\n\n".join(prompt_parts)
@@ -1562,7 +2059,7 @@ class ChooseOnePipeline:
                     "image",
                     {
                         "prompt": prompt,
-                        "negative_prompt": self.plan["negative_prompt"],
+                        "negative_prompt": merge_negative_prompt(self.plan["negative_prompt"]),
                         "seed": seed,
                         "width": self.config["generation"]["keyframe_width"],
                         "height": self.config["generation"]["keyframe_height"],
@@ -1579,6 +2076,8 @@ class ChooseOnePipeline:
                         "CHOICE_ID": choice_id,
                         "DISPLAY_NAME": choice["display_name"],
                         "CORE_CONCEPT": choice["core_concept"],
+                        "CHARACTER_MODE": choice["character_mode"],
+                        "KEYFRAME_PROMPT": choice["keyframe_prompt"],
                         "SEED": seed,
                     },
                 )
@@ -1619,11 +2118,66 @@ class ChooseOnePipeline:
             correction = best["qc"]["corrective_prompt"].strip()
         raise PipelineError(f"No image candidate passed QC for {choice_id}.")
 
-    async def generate_all_images(self):
-        selected = {}
-        for choice in self.plan["choices"]:
-            selected[choice["id"]] = await self.generate_image_choice(choice)
+    async def reuse_selected_images(self, source_run):
+        source_dir = Path(source_run).resolve()
+        if source_dir.is_file():
+            source_dir = source_dir.parent
+        source_manifest_path = source_dir / "run_manifest.json"
+        source_plan_path = source_dir / "plan.json"
+        if not source_manifest_path.is_file() or not source_plan_path.is_file():
+            raise PipelineError("Image resume source must contain run_manifest.json and plan.json.")
+        source_manifest = load_json(source_manifest_path)
+        if source_manifest.get("topic") != self.config["project"]["topic"]:
+            raise PipelineError("Image resume source topic does not match this run.")
+        if source_manifest.get("base_seed") != self.base_seed:
+            raise PipelineError("Image resume source base seed does not match this run.")
+        source_plan = self.reel_nodes.parse_choose_one_plan(
+            source_plan_path.read_text(encoding="utf-8-sig")
+        )
+        self.validate_plan_mode(source_plan)
+        if source_plan != self.plan:
+            raise PipelineError("Image resume source plan does not match this run's plan.")
 
+        source_selected = source_manifest.get("selected_images", {})
+        expected_ids = {f"choice_{index}" for index in range(1, 5)}
+        if set(source_selected) != expected_ids:
+            raise PipelineError("Image resume source must contain four selected images.")
+        selected = {}
+        for choice_id in sorted(expected_ids):
+            candidate = copy.deepcopy(source_selected[choice_id])
+            if candidate.get("qc", {}).get("accepted") is not True:
+                raise PipelineError(f"Image resume source {choice_id} did not pass QC.")
+            source_artifact = candidate.get("artifact", {})
+            source_path = Path(source_artifact.get("local_path", ""))
+            if not source_path.is_file():
+                raise PipelineError(f"Image resume artifact is missing for {choice_id}: {source_path}")
+            if source_artifact.get("sha256") != sha256_file(source_path):
+                raise PipelineError(f"Image resume artifact checksum failed for {choice_id}.")
+            destination = self.run_dir / "artifacts" / "reused_images" / f"{choice_id}{source_path.suffix.lower()}"
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source_path, destination)
+            uploaded = await self.client.upload(
+                destination,
+                f"ChooseOne/{self.run_id}/reused_images",
+            )
+            candidate["artifact"] = {
+                **uploaded,
+                "local_path": str(destination),
+                "sha256": sha256_file(destination),
+                "bytes": destination.stat().st_size,
+                "reused_from": str(source_path),
+            }
+            selected[choice_id] = candidate
+        self.manifest["selected_images"] = selected
+        self.manifest["image_reuse"] = {
+            "source_run": str(source_dir),
+            "source_manifest_sha256": sha256_file(source_manifest_path),
+            "source_plan_sha256": sha256_file(source_plan_path),
+        }
+        self.save_manifest()
+        return selected
+
+    async def compare_selected_images(self, selected):
         if not self.config["quality_control"].get("comparison_enabled", False):
             return selected
         max_rounds = self.config["quality_control"]["max_regeneration_rounds"]
@@ -1665,6 +2219,12 @@ class ChooseOnePipeline:
                 )
         raise PipelineError("Cross-choice QC exhausted all regeneration rounds.")
 
+    async def generate_all_images(self):
+        selected = {}
+        for choice in self.plan["choices"]:
+            selected[choice["id"]] = await self.generate_image_choice(choice)
+        return await self.compare_selected_images(selected)
+
     def choice_video_duration(self, choice_id):
         index = int(choice_id.rsplit("_", 1)[1])
         if index == 4:
@@ -1696,12 +2256,7 @@ class ChooseOnePipeline:
                     (
                         f"Exact motion contract: camera movement: {animation['camera_movement']}. "
                         f"Primary action: {animation['primary_action']}. "
-                        f"Secondary motions, maximum two: {secondary}. "
-                        f"Signature motion: {choice['signature_motion']}."
-                    ),
-                    (
-                        "Use only those planned motions for this end transition cue, with no new action or scene: "
-                        + choice["transition_description"]
+                        f"Secondary motions, maximum two: {secondary}."
                     ),
                     self.motion_suffix,
                 ]
@@ -1712,12 +2267,8 @@ class ChooseOnePipeline:
                     )
                 if choice_id == "choice_4":
                     prompt_parts.append(
-                        "During the final CTA portion, use a "
-                        + self.plan["loop_instructions"]["transition_method"]
-                        + " loop and follow these instructions: "
+                        "During the final CTA portion, settle on this stable closing action: "
                         + self.plan["loop_instructions"]["closing_action"]
-                        + ". "
-                        + self.plan["loop_instructions"]["transition_description"]
                     )
                 if correction:
                     prompt_parts.append(f"QC correction: {correction}")
@@ -1727,7 +2278,7 @@ class ChooseOnePipeline:
                     "video",
                     {
                         "prompt": prompt,
-                        "negative_prompt": self.plan["negative_prompt"],
+                        "negative_prompt": merge_negative_prompt(self.plan["negative_prompt"]),
                         "image": selected_image["artifact"]["comfy_path"],
                         "seed": seed,
                         "width": self.config["generation"]["video_width"],
@@ -1743,13 +2294,14 @@ class ChooseOnePipeline:
                 artifact = await self.preserve_artifact(descriptor, "video_candidates", label)
                 sample_times = [
                     round(max(0.0, min(duration - 0.05, duration * fraction)), 3)
-                    for fraction in (0.02, 0.25, 0.5, 0.75, 0.98)
+                    for fraction in VIDEO_QC_SAMPLE_FRACTIONS
                 ]
                 contact_sheet_path = render_video_contact_sheet(
                     Path(artifact["local_path"]),
                     self.run_dir / "artifacts" / "video_qc_inputs" / f"{label}.png",
                     sample_times,
                 )
+                continuity_metrics = contact_sheet_continuity_metrics(contact_sheet_path)
                 qc_input = await self.client.upload(
                     contact_sheet_path,
                     f"ChooseOne/{self.run_id}/video_qc",
@@ -1760,6 +2312,7 @@ class ChooseOnePipeline:
                     "local_path": str(contact_sheet_path),
                     "sha256": sha256_file(contact_sheet_path),
                     "sample_times": sample_times,
+                    "continuity_metrics": continuity_metrics,
                 }
                 self.manifest["video_qc_inputs"].append(qc_input_record)
                 self.save_manifest()
@@ -1772,6 +2325,7 @@ class ChooseOnePipeline:
                         "MOTION_PROMPT": prompt,
                         "SEED": seed,
                         "SAMPLE_TIMES": ", ".join(f"{value:.2f}s" for value in sample_times),
+                        "CONTINUITY_METRICS": json.dumps(continuity_metrics, separators=(",", ":")),
                     },
                 )
                 qc = await self.run_qc_stage(
@@ -1926,13 +2480,33 @@ class ChooseOnePipeline:
     async def generate_cover(self):
         minimum_score, hard_failures, max_rounds = self.qc_settings()
         cover = self.plan["cover"]
+        choices_by_id = {choice["id"]: choice for choice in self.plan["choices"]}
+        dominant_choice = choices_by_id[cover["dominant_choice_id"]]
+        edge_choices = [choices_by_id[choice_id] for choice_id in cover["edge_hint_choice_ids"]]
+        cover_character_policy = (
+            f"cover composite; dominant {dominant_choice['display_name']}={dominant_choice['character_mode']}; "
+            + "permitted subtle edge hints "
+            + ", ".join(
+                f"{choice['display_name']}={choice['character_mode']}" for choice in edge_choices
+            )
+        )
+        cover_concept = (
+            f"{cover['prompt']} Dominant choice: {dominant_choice['display_name']}. "
+            f"Dominant visual: {dominant_choice['keyframe_prompt']} "
+            f"Keep only subtle peripheral hints of {edge_choices[0]['display_name']} and "
+            f"{edge_choices[1]['display_name']}; preserve one strong focal point."
+        )
         candidates = []
         correction = ""
         for attempt in range(max_rounds):
             accepted = []
             for candidate_index in range(self.config["project"]["cover_candidates"]):
                 seed = derive_seed(self.base_seed, "cover", "cover", candidate_index, attempt)
-                prompt_parts = [cover["prompt"], self.keyframe_suffix]
+                prompt_parts = [
+                    cover_concept,
+                    self.keyframe_suffix,
+                    CHARACTER_DIRECTIONS[dominant_choice["character_mode"]],
+                ]
                 if correction:
                     prompt_parts.append(f"QC correction: {correction}")
                 prompt = "\n\n".join(prompt_parts)
@@ -1941,7 +2515,7 @@ class ChooseOnePipeline:
                     "cover",
                     {
                         "prompt": prompt,
-                        "negative_prompt": self.plan["negative_prompt"],
+                        "negative_prompt": merge_negative_prompt(self.plan["negative_prompt"]),
                         "seed": seed,
                         "width": self.config["generation"]["keyframe_width"],
                         "height": self.config["generation"]["keyframe_height"],
@@ -1957,7 +2531,9 @@ class ChooseOnePipeline:
                     {
                         "CHOICE_ID": "cover",
                         "DISPLAY_NAME": cover["text"],
-                        "CORE_CONCEPT": cover["prompt"],
+                        "CORE_CONCEPT": cover_concept,
+                        "CHARACTER_MODE": cover_character_policy,
+                        "KEYFRAME_PROMPT": dominant_choice["keyframe_prompt"],
                         "SEED": seed,
                     },
                 )
@@ -2058,7 +2634,7 @@ class ChooseOnePipeline:
     async def run_final_qc(self, final_path):
         if not self.config["quality_control"].get("final_video_enabled", False):
             return None
-        sample_times = [0.1, 1.3, 5.6, 9.9, 14.2, 18.5, 21.7]
+        sample_times = list(FINAL_QC_SAMPLE_TIMES)
         contact_sheet_path = render_video_contact_sheet(
             final_path,
             self.run_dir / "post" / "final_qc_contact_sheet.png",
@@ -2081,6 +2657,14 @@ class ChooseOnePipeline:
                 "TOPIC": self.config["project"]["topic"],
                 "SEED": seed,
                 "SAMPLE_TIMES": ", ".join(f"{value:.2f}s" for value in sample_times),
+                "HOOK_TEXT": self.plan["selected_hook"]["text"],
+                "HOOK_CHOICE": next(
+                    choice["display_name"]
+                    for choice in self.plan["choices"]
+                    if choice["id"] == self.plan["loop_instructions"]["hook_visual_choice_id"]
+                ),
+                "CHOICE_NAMES": ", ".join(choice["display_name"] for choice in self.plan["choices"]),
+                "CTA_TEXT": self.plan["comment_cta"]["text"],
             },
         )
         qc = await self.run_qc_stage(
@@ -2106,9 +2690,13 @@ class ChooseOnePipeline:
             )
         return qc
 
-    async def run(self, plan_path=None):
+    async def run(self, plan_path=None, resume_images_from=None):
         await self.generate_plan(plan_path=plan_path)
-        selected_images = await self.generate_all_images()
+        if resume_images_from:
+            selected_images = await self.reuse_selected_images(resume_images_from)
+            selected_images = await self.compare_selected_images(selected_images)
+        else:
+            selected_images = await self.generate_all_images()
         selected_videos = await self.generate_all_videos(selected_images)
         music, sound_effects = await self.generate_audio()
         await self.generate_cover()
@@ -2207,7 +2795,10 @@ async def async_main(args):
             reel_nodes,
         )
         try:
-            final_path = await pipeline.run(plan_path=args.plan)
+            final_path = await pipeline.run(
+                plan_path=args.plan,
+                resume_images_from=args.resume_images_from,
+            )
         except BaseException as error:
             pipeline.manifest["status"] = "failed"
             pipeline.manifest["failed_at_unix"] = time.time()
@@ -2228,6 +2819,10 @@ def build_parser():
     parser.add_argument("--topic", help="Override project.topic for this run.")
     parser.add_argument("--base-seed", type=int, help="Override the deterministic base seed.")
     parser.add_argument("--plan", help="Use a previously validated planner JSON response for recovery/resume.")
+    parser.add_argument(
+        "--resume-images-from",
+        help="Reuse four QC-approved selected images from a prior run directory, then resume at comparison QC.",
+    )
     parser.add_argument("--validate-only", action="store_true", help="Validate workflows, nodes, and models without queueing jobs.")
     parser.add_argument("--dry-run", action="store_true", help="Validate local configuration and workflow files without contacting ComfyUI.")
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging.")
@@ -2238,6 +2833,8 @@ def main():
     args = build_parser().parse_args()
     if args.validate_only and args.dry_run:
         raise SystemExit("--validate-only and --dry-run cannot be used together.")
+    if args.resume_images_from and not args.plan:
+        raise SystemExit("--resume-images-from requires --plan so the source plan can be verified.")
     try:
         return asyncio.run(async_main(args))
     except KeyboardInterrupt:

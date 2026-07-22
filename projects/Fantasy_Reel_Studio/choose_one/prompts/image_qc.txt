@@ -1,6 +1,9 @@
 Inspect this generated keyframe for choice <<CHOICE_ID>>, “<<DISPLAY_NAME>>”, whose concept is: <<CORE_CONCEPT>>.
+The binding character mode is <<CHARACTER_MODE>>. The intended keyframe prompt is: <<KEYFRAME_PROMPT>>.
 
-Reject any unstable or deformed geometry, unclear subject, unintended text, duplicated object, photorealistic or realistic human, copyrighted character, weak mobile composition, concept mismatch, or visibly inferior appeal. Judge the actual image, not the prompt. Return only one strict JSON object:
+Apply the character mode exactly. For an ordinary choice, `none` rejects every visible character, creature, person, face, humanoid, or body part; `mystical_nonhuman` rejects human or realistic anatomy and requires an unmistakably original non-human fantasy creature; `cute_anime` requires a clearly illustrated cute anime-style character and rejects realistic or live-action appearance. For choice id `cover`, follow the composite cover policy: enforce the dominant mode at the focal point and permit only the named subtle edge hints in their declared modes.
+
+Reject any unstable or deformed geometry, unclear subject, unintended text, duplicated object, photorealistic or realistic human, copyrighted character, unplanned phone or device mockup, unplanned interface, poster, card, picture frame, border, unplanned screen within the scene, weak small-screen composition, concept mismatch, or visibly inferior appeal. Judge the actual image, not the prompt. A corrective prompt must preserve the planned character mode and use only an affirmative description of desired visible content. Never name a rejected artifact or use `no`, `not`, `without`, `avoid`, or other negative phrasing in the corrective prompt. Return only one strict JSON object:
 {
   "choice_id": "<<CHOICE_ID>>",
   "candidate_seed": <<SEED>>,

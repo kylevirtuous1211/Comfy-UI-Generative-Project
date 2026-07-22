@@ -24,7 +24,7 @@
     "backend_profile": "local_installed"
   },
   "creative": {
-    "visual_direction": "magical, sophisticated, richly detailed fantasy illustration with strong depth and mobile readability",
+    "visual_direction": "magical, sophisticated, richly detailed edge-to-edge fantasy illustration with strong depth, singular focus, and thumbnail clarity",
     "character_policy": "mystical_nonhuman_or_cute_anime",
     "allow_people_only_when_topic_requires": true,
     "forbid_photorealistic_humans": true,
@@ -71,7 +71,9 @@
       "uncontrolled_morphing",
       "scene_change",
       "photorealistic_human",
-      "copyrighted_character"
+      "copyrighted_character",
+      "device_mockup",
+      "screen_within_scene"
     ]
   },
   "features": {

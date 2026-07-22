@@ -1,6 +1,16 @@
-Inspect the supplied chronological contact sheet from the completed 22-second vertical Choose One video for topic “<<TOPIC>>”. Panels run left-to-right, top-to-bottom at these times: <<SAMPLE_TIMES>>. The small timestamp badges were added by the pipeline and are not unintended generated text. It must be 9:16, show exactly four distinct choices, use the supplied hook from 0.0–1.2 seconds, show choice names only in their assigned slots, contain no recap or final grid, show a 3–4 word comment CTA from 18.4–22.0 seconds, and end in a smooth visual loop toward the opening.
+Inspect the supplied filled 3-by-3 chronological contact sheet from the completed 22-second vertical Choose One video for topic "<<TOPIC>>". Panels run left-to-right, top-to-bottom at these times: <<SAMPLE_TIMES>>. The samples intentionally come from the interior of each timeline slot, followed by three CTA samples and one closing-loop sample. It must be 9:16, show exactly four distinct choices, use the supplied hook from 0.0-1.2 seconds, show choice names only in their assigned slots, contain no recap or final grid, show a 3-4 word comment CTA from 18.4-22.0 seconds, and end in a smooth visual loop toward the opening.
 
-Reject visible instability, discontinuity between samples, malformed subjects, unintended text, duplicate concepts, unclear choices, broken timing, excessive motion, realistic humans, copyrighted characters, or a visible loop discontinuity. Audio format, duration, and level control are validated separately by the deterministic final editor; do not infer or score audio from images. Return only one strict JSON object:
+These natural-language overlays are planned and required, so never report them as unintended text:
+- hook: "<<HOOK_TEXT>>"
+- choice names: <<CHOICE_NAMES>>
+- comment CTA: "<<CTA_TEXT>>"
+- the small timestamp badge in the upper-left of every QC panel
+
+The opening hook deliberately uses the <<HOOK_CHOICE>> visual again before its named choice slot. This required hook reuse is not a duplicated choice or duplicate concept. Abstract decorative magical glyphs inherited from a source concept are visual texture rather than unintended text unless they form readable natural language.
+
+Compare persistent landmarks and the main subject within the represented timeline slots. A gradual change in crop or subject position from intended camera movement is continuous motion, not a camera jump. A planned transition at a slot boundary or the final closing-to-opening blend is not instability. Report unintended text only for newly generated, legible natural-language words outside the exact permitted overlays above; abstract runes, ornamental glyphs, and geometric markings do not qualify.
+
+Reject visible instability, discontinuity within a represented slot, malformed subjects, unintended text as defined above, genuinely duplicated choice concepts, unclear choices, broken timing, excessive motion, realistic humans, copyrighted characters, unplanned phones, tablets, displays, interfaces, posters, cards, picture frames, device mockups, borders, screens within the scene, or a visible loop discontinuity. Permit a device only when it is explicitly the planned choice subject. Audio format, duration, and level control are validated separately by the deterministic final editor; do not infer or score audio from images. Write corrective guidance as an affirmative description of the desired finished video only. Return only one strict JSON object:
 {
   "choice_id": "final",
   "candidate_seed": <<SEED>>,
@@ -13,7 +23,7 @@ Reject visible instability, discontinuity between samples, malformed subjects, u
     "technical_stability": 0.0,
     "loop": 0.0
   },
-  "corrective_prompt": "specific finishing correction, or an empty string when accepted"
+  "corrective_prompt": "specific affirmative finishing correction, or an empty string when accepted"
 }
 
 Every score is from 0.0 to 1.0. Do not return Markdown or prose.
