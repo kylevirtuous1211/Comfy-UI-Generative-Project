@@ -1,0 +1,20 @@
+Inspect this chronological contact sheet for image-to-video candidate <<CHOICE_ID>>, “<<DISPLAY_NAME>>”. Panels run left-to-right, top-to-bottom at these times: <<SAMPLE_TIMES>>. The small timestamp badges were added by the pipeline and are not unintended generated text. Its intended motion is: <<MOTION_PROMPT>>.
+
+Reject flicker, unstable geometry, deformation, camera jumps, unintended text, duplicated objects, excessive motion, unclear subject visibility, uncontrolled morphing, scene changes, or motion that fails to communicate the choice. Return only one strict JSON object:
+{
+  "choice_id": "<<CHOICE_ID>>",
+  "candidate_seed": <<SEED>>,
+  "decision": "accept or reject",
+  "hard_failures": ["zero or more configured failure ids"],
+  "scores": {
+    "geometry": 0.0,
+    "subject_visibility": 0.0,
+    "concept_clarity": 0.0,
+    "motion_control": 0.0,
+    "technical_stability": 0.0,
+    "appeal": 0.0
+  },
+  "corrective_prompt": "specific motion correction, or an empty string when accepted"
+}
+
+Every score is from 0.0 to 1.0. Do not return Markdown or prose.

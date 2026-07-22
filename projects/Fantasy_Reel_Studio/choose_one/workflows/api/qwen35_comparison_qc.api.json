@@ -1,0 +1,36 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "CLIPLoader",
+      "inputs": {"clip_name": "qwen3.5_9b_bf16.safetensors", "type": "stable_diffusion", "device": "default"}
+    },
+    "2": {"class_type": "LoadImage", "inputs": {"image": "example.png"}},
+    "3": {"class_type": "LoadImage", "inputs": {"image": "example.png"}},
+    "4": {"class_type": "LoadImage", "inputs": {"image": "example.png"}},
+    "5": {"class_type": "LoadImage", "inputs": {"image": "example.png"}},
+    "6": {"class_type": "ImageBatch", "inputs": {"image1": ["2", 0], "image2": ["3", 0]}},
+    "7": {"class_type": "ImageBatch", "inputs": {"image1": ["6", 0], "image2": ["4", 0]}},
+    "8": {"class_type": "ImageBatch", "inputs": {"image1": ["7", 0], "image2": ["5", 0]}},
+    "9": {
+      "class_type": "TextGenerate",
+      "inputs": {
+        "clip": ["1", 0],
+        "prompt": "REPLACED BY LAUNCHER",
+        "image": ["8", 0],
+        "max_length": 4096,
+        "sampling_mode": {
+          "sampling_mode": "on",
+          "temperature": 0.2,
+          "top_k": 40,
+          "top_p": 0.9,
+          "min_p": 0.02,
+          "repetition_penalty": 1.05,
+          "seed": 0
+        },
+        "thinking": false,
+        "use_default_template": true
+      }
+    },
+    "10": {"class_type": "PreviewAny", "inputs": {"source": ["9", 0]}}
+  }
+}

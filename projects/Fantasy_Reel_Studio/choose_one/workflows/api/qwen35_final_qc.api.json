@@ -1,0 +1,36 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "CLIPLoader",
+      "inputs": {"clip_name": "qwen3.5_9b_bf16.safetensors", "type": "stable_diffusion", "device": "default"}
+    },
+    "2": {
+      "class_type": "LoadImage",
+      "inputs": {"image": "example.png"}
+    },
+    "3": {
+      "class_type": "TextGenerate",
+      "inputs": {
+        "clip": ["1", 0],
+        "prompt": "REPLACED BY LAUNCHER",
+        "image": ["2", 0],
+        "max_length": 4096,
+        "sampling_mode": {
+          "sampling_mode": "on",
+          "temperature": 0.2,
+          "top_k": 40,
+          "top_p": 0.9,
+          "min_p": 0.02,
+          "repetition_penalty": 1.05,
+          "seed": 0
+        },
+        "thinking": false,
+        "use_default_template": true
+      }
+    },
+    "4": {
+      "class_type": "PreviewAny",
+      "inputs": {"source": ["3", 0]}
+    }
+  }
+}

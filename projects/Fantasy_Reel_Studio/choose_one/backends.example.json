@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "configure_me": {
+      "planning": {
+        "api_workflow": "workflows/api/planning.api.json",
+        "values": {
+          "model_name": "REPLACE_WITH_INSTALLED_LLM",
+          "model_type": "REPLACE_WITH_LOADER_TYPE",
+          "model_device": "default"
+        },
+        "bindings": {
+          "model_name": {"node_id": "1", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "model_type": {"node_id": "1", "class_type": "CLIPLoader", "input": "type"},
+          "model_device": {"node_id": "1", "class_type": "CLIPLoader", "input": "device"},
+          "prompt": {"node_id": "3", "class_type": "TextGenerate", "input": "prompt"},
+          "seed": {"node_id": "3", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "4", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "image": {
+        "api_workflow": "workflows/api/REPLACE_IMAGE_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "negative_prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "seed": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "width": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "height": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "SaveImage", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "image"}
+      },
+      "image_qc": {
+        "api_workflow": "workflows/api/REPLACE_IMAGE_QC_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "prompt"},
+          "image": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "comparison_qc": {
+        "api_workflow": "workflows/api/REPLACE_COMPARISON_QC_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "prompt"},
+          "image_1": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "image_2": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "image_3": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "image_4": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "video": {
+        "api_workflow": "workflows/api/REPLACE_VIDEO_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "negative_prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "image": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "width": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "height": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "fps": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "duration_seconds": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "frame_count": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "SaveVideo", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "video"}
+      },
+      "video_qc": {
+        "api_workflow": "workflows/api/REPLACE_VIDEO_QC_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "prompt"},
+          "image": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "temporal_cleanup": {
+        "api_workflow": "workflows/api/REPLACE_TEMPORAL_CLEANUP_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "video": {"node_id": "REPLACE", "class_type": "LoadVideo", "input": "video"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "SaveVideo", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "video"}
+      },
+      "interpolation": {
+        "api_workflow": "workflows/api/REPLACE_INTERPOLATION_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "video": {"node_id": "REPLACE", "class_type": "LoadVideo", "input": "video"},
+          "target_fps": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "SaveVideo", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "video"}
+      },
+      "upscale": {
+        "api_workflow": "workflows/api/REPLACE_UPSCALE_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "video": {"node_id": "REPLACE", "class_type": "LoadVideo", "input": "video"},
+          "width": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "height": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "SaveVideo", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "video"}
+      },
+      "music": {
+        "api_workflow": "workflows/api/REPLACE_MUSIC_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "seed": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "duration_seconds": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "audio"}
+      },
+      "sound_effect": {
+        "api_workflow": "workflows/api/REPLACE_SOUND_EFFECT_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "seed": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "duration_seconds": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "audio"}
+      },
+      "cover": {
+        "api_workflow": "workflows/api/REPLACE_COVER_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "negative_prompt": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "seed": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "width": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "height": {"node_id": "REPLACE", "class_type": "REPLACE", "input": "REPLACE"},
+          "filename_prefix": {"node_id": "REPLACE", "class_type": "SaveImage", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "image"}
+      },
+      "final_qc": {
+        "api_workflow": "workflows/api/REPLACE_FINAL_QC_WORKFLOW.api.json",
+        "values": {},
+        "bindings": {
+          "prompt": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "prompt"},
+          "image": {"node_id": "REPLACE", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "REPLACE", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "REPLACE", "kind": "text", "history_pointer": "/text/0"}
+      }
+    }
+  }
+}

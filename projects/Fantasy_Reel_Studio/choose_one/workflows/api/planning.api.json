@@ -1,0 +1,38 @@
+{
+  "prompt": {
+    "1": {
+      "class_type": "CLIPLoader",
+      "inputs": {
+        "clip_name": "REPLACE_WITH_INSTALLED_LLM",
+        "type": "stable_diffusion",
+        "device": "default"
+      },
+      "_meta": {"title": "Configurable local LLM loader"}
+    },
+    "3": {
+      "class_type": "TextGenerate",
+      "inputs": {
+        "clip": ["1", 0],
+        "prompt": "REPLACED BY LAUNCHER",
+        "max_length": 8192,
+        "sampling_mode": {
+          "sampling_mode": "on",
+          "temperature": 0.75,
+          "top_k": 64,
+          "top_p": 0.95,
+          "min_p": 0.05,
+          "repetition_penalty": 1.05,
+          "seed": 0
+        },
+        "thinking": false,
+        "use_default_template": true
+      },
+      "_meta": {"title": "Generate strict Choose One plan"}
+    },
+    "4": {
+      "class_type": "PreviewAny",
+      "inputs": {"source": ["3", 0]},
+      "_meta": {"title": "Expose plan text to API history"}
+    }
+  }
+}

@@ -1,0 +1,19 @@
+Inspect the supplied chronological contact sheet from the completed 22-second vertical Choose One video for topic “<<TOPIC>>”. Panels run left-to-right, top-to-bottom at these times: <<SAMPLE_TIMES>>. The small timestamp badges were added by the pipeline and are not unintended generated text. It must be 9:16, show exactly four distinct choices, use the supplied hook from 0.0–1.2 seconds, show choice names only in their assigned slots, contain no recap or final grid, show a 3–4 word comment CTA from 18.4–22.0 seconds, and end in a smooth visual loop toward the opening.
+
+Reject visible instability, discontinuity between samples, malformed subjects, unintended text, duplicate concepts, unclear choices, broken timing, excessive motion, realistic humans, copyrighted characters, or a visible loop discontinuity. Audio format, duration, and level control are validated separately by the deterministic final editor; do not infer or score audio from images. Return only one strict JSON object:
+{
+  "choice_id": "final",
+  "candidate_seed": <<SEED>>,
+  "decision": "accept or reject",
+  "hard_failures": ["zero or more configured failure ids"],
+  "scores": {
+    "timeline": 0.0,
+    "choice_clarity": 0.0,
+    "motion_control": 0.0,
+    "technical_stability": 0.0,
+    "loop": 0.0
+  },
+  "corrective_prompt": "specific finishing correction, or an empty string when accepted"
+}
+
+Every score is from 0.0 to 1.0. Do not return Markdown or prose.

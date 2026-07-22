@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "server": {
+    "url": "http://127.0.0.1:8188",
+    "allow_remote": false,
+    "request_timeout_seconds": 120,
+    "stage_timeout_seconds": 3600,
+    "poll_interval_seconds": 1.0
+  },
+  "project": {
+    "topic": "superpowers",
+    "number_of_choices": 4,
+    "duration_seconds": 22.0,
+    "generate_choices_dynamically": true,
+    "hook_style": "identity",
+    "cta_mode": "comment_choice_name",
+    "aspect_ratio": "9:16",
+    "final_resolution": [1080, 1920],
+    "final_fps": 30,
+    "base_seed": null,
+    "seeds_per_choice": 4,
+    "video_candidates_per_choice": 2,
+    "cover_candidates": 4,
+    "backend_profile": "local_installed"
+  },
+  "creative": {
+    "visual_direction": "magical, sophisticated, richly detailed fantasy illustration with strong depth and mobile readability",
+    "character_policy": "mystical_nonhuman_or_cute_anime",
+    "allow_people_only_when_topic_requires": true,
+    "forbid_photorealistic_humans": true,
+    "forbid_copyrighted_characters": true,
+    "forbid_embedded_text": true,
+    "forbid_default_choices": true
+  },
+  "timeline": [
+    {"id": "hook", "start_seconds": 0.0, "end_seconds": 1.2},
+    {"id": "choice_1", "start_seconds": 1.2, "end_seconds": 5.5},
+    {"id": "choice_2", "start_seconds": 5.5, "end_seconds": 9.8},
+    {"id": "choice_3", "start_seconds": 9.8, "end_seconds": 14.1},
+    {"id": "choice_4", "start_seconds": 14.1, "end_seconds": 18.4},
+    {"id": "cta_loop", "start_seconds": 18.4, "end_seconds": 22.0}
+  ],
+  "generation": {
+    "keyframe_width": 768,
+    "keyframe_height": 1360,
+    "video_width": 704,
+    "video_height": 1280,
+    "video_fps": 24,
+    "transition_seconds": 0.25,
+    "video_frame_multiple": 4,
+    "video_frame_offset": 1
+  },
+  "quality_control": {
+    "enabled": true,
+    "max_regeneration_rounds": 3,
+    "minimum_total_score": 0.82,
+    "maximum_cross_choice_similarity": 0.84,
+    "comparison_enabled": true,
+    "final_video_enabled": true,
+    "hard_failures": [
+      "unstable_geometry",
+      "deformed_subject",
+      "flicker",
+      "camera_jump",
+      "unintended_text",
+      "duplicated_objects",
+      "excessive_motion",
+      "unclear_subject",
+      "visually_similar_choices",
+      "concept_not_communicated",
+      "uncontrolled_morphing",
+      "scene_change",
+      "photorealistic_human",
+      "copyrighted_character"
+    ]
+  },
+  "features": {
+    "enable_temporal_cleanup": false,
+    "enable_interpolation": false,
+    "enable_upscaling": true,
+    "enable_audio": true,
+    "enable_sound_effects": true,
+    "enable_loop": true,
+    "enable_color_correction": true
+  },
+  "audio": {
+    "music_gain_db": -8.0,
+    "sound_effect_gain_db": -4.0,
+    "target_lufs": -16.0,
+    "true_peak_dbtp": -1.0,
+    "bitrate": "192k"
+  },
+  "post_processing": {
+    "loop_crossfade_seconds": 0.5,
+    "color": {
+      "contrast": 1.04,
+      "saturation": 1.06,
+      "gamma": 1.0
+    },
+    "h264_preset": "slow",
+    "h264_crf": 18,
+    "pixel_format": "yuv420p",
+    "faststart": true,
+    "ffmpeg_path": null
+  },
+  "paths": {
+    "backend_file": "projects/Fantasy_Reel_Studio/choose_one/backends.local.example.json",
+    "runs_directory": "output/ChooseOne/Runs",
+    "controller_workflow": "user/default/workflows/Fantasy Reel Studio/17 Choose One - Production Controller.json",
+    "planner_prompt": "projects/Fantasy_Reel_Studio/choose_one/prompts/planner.txt",
+    "keyframe_suffix": "projects/Fantasy_Reel_Studio/choose_one/prompts/keyframe_suffix.txt",
+    "motion_suffix": "projects/Fantasy_Reel_Studio/choose_one/prompts/motion_suffix.txt",
+    "image_qc_prompt": "projects/Fantasy_Reel_Studio/choose_one/prompts/image_qc.txt",
+    "video_qc_prompt": "projects/Fantasy_Reel_Studio/choose_one/prompts/video_qc.txt",
+    "comparison_qc_prompt": "projects/Fantasy_Reel_Studio/choose_one/prompts/comparison_qc.txt",
+    "final_qc_prompt": "projects/Fantasy_Reel_Studio/choose_one/prompts/final_qc.txt"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "local_installed": {
+      "planning": {
+        "api_workflow": "workflows/api/planning.api.json",
+        "values": {
+          "model_name": "qwen3.5_9b_bf16.safetensors",
+          "model_type": "stable_diffusion",
+          "model_device": "default"
+        },
+        "bindings": {
+          "model_name": {"node_id": "1", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "model_type": {"node_id": "1", "class_type": "CLIPLoader", "input": "type"},
+          "model_device": {"node_id": "1", "class_type": "CLIPLoader", "input": "device"},
+          "prompt": {"node_id": "3", "class_type": "TextGenerate", "input": "prompt"},
+          "seed": {"node_id": "3", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "4", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "image": {
+        "api_workflow": "workflows/api/qwen_image_2512.api.json",
+        "values": {
+          "image_model": "qwen_image_2512_fp8_e4m3fn.safetensors",
+          "image_clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+          "image_clip_type": "qwen_image",
+          "image_device": "default",
+          "image_vae": "qwen_image_vae.safetensors"
+        },
+        "bindings": {
+          "image_model": {"node_id": "1", "class_type": "UNETLoader", "input": "unet_name", "kind": "model"},
+          "image_clip": {"node_id": "2", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "image_clip_type": {"node_id": "2", "class_type": "CLIPLoader", "input": "type"},
+          "image_device": {"node_id": "2", "class_type": "CLIPLoader", "input": "device"},
+          "image_vae": {"node_id": "3", "class_type": "VAELoader", "input": "vae_name", "kind": "model"},
+          "prompt": {"node_id": "5", "class_type": "CLIPTextEncode", "input": "text"},
+          "negative_prompt": {"node_id": "6", "class_type": "CLIPTextEncode", "input": "text"},
+          "seed": {"node_id": "8", "class_type": "KSampler", "input": "seed"},
+          "width": {"node_id": "7", "class_type": "EmptySD3LatentImage", "input": "width"},
+          "height": {"node_id": "7", "class_type": "EmptySD3LatentImage", "input": "height"},
+          "filename_prefix": {"node_id": "10", "class_type": "SaveImage", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "10", "kind": "image"}
+      },
+      "image_qc": {
+        "api_workflow": "workflows/api/qwen35_image_qc.api.json",
+        "values": {
+          "qc_model": "qwen3.5_9b_bf16.safetensors",
+          "qc_model_type": "stable_diffusion",
+          "qc_device": "default"
+        },
+        "bindings": {
+          "qc_model": {"node_id": "1", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "qc_model_type": {"node_id": "1", "class_type": "CLIPLoader", "input": "type"},
+          "qc_device": {"node_id": "1", "class_type": "CLIPLoader", "input": "device"},
+          "prompt": {"node_id": "3", "class_type": "TextGenerate", "input": "prompt"},
+          "image": {"node_id": "2", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "3", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "4", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "comparison_qc": {
+        "api_workflow": "workflows/api/qwen35_comparison_qc.api.json",
+        "values": {
+          "qc_model": "qwen3.5_9b_bf16.safetensors",
+          "qc_model_type": "stable_diffusion",
+          "qc_device": "default"
+        },
+        "bindings": {
+          "qc_model": {"node_id": "1", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "qc_model_type": {"node_id": "1", "class_type": "CLIPLoader", "input": "type"},
+          "qc_device": {"node_id": "1", "class_type": "CLIPLoader", "input": "device"},
+          "prompt": {"node_id": "9", "class_type": "TextGenerate", "input": "prompt"},
+          "image_1": {"node_id": "2", "class_type": "LoadImage", "input": "image"},
+          "image_2": {"node_id": "3", "class_type": "LoadImage", "input": "image"},
+          "image_3": {"node_id": "4", "class_type": "LoadImage", "input": "image"},
+          "image_4": {"node_id": "5", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "9", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "10", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "video": {
+        "api_workflow": "workflows/api/wan22_5b_i2v.api.json",
+        "values": {
+          "video_model": "wan2.2_ti2v_5B_fp16.safetensors",
+          "video_clip": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+          "video_clip_type": "wan",
+          "video_device": "default",
+          "video_vae": "wan2.2_vae.safetensors"
+        },
+        "bindings": {
+          "video_model": {"node_id": "2", "class_type": "UNETLoader", "input": "unet_name", "kind": "model"},
+          "video_clip": {"node_id": "3", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "video_clip_type": {"node_id": "3", "class_type": "CLIPLoader", "input": "type"},
+          "video_device": {"node_id": "3", "class_type": "CLIPLoader", "input": "device"},
+          "video_vae": {"node_id": "4", "class_type": "VAELoader", "input": "vae_name", "kind": "model"},
+          "prompt": {"node_id": "5", "class_type": "CLIPTextEncode", "input": "text"},
+          "negative_prompt": {"node_id": "6", "class_type": "CLIPTextEncode", "input": "text"},
+          "image": {"node_id": "1", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "9", "class_type": "KSampler", "input": "seed"},
+          "width": {"node_id": "7", "class_type": "Wan22ImageToVideoLatent", "input": "width"},
+          "height": {"node_id": "7", "class_type": "Wan22ImageToVideoLatent", "input": "height"},
+          "fps": {"node_id": "11", "class_type": "CreateVideo", "input": "fps"},
+          "duration_seconds": {"node_id": "12", "class_type": "Video Slice", "input": "duration"},
+          "frame_count": {"node_id": "7", "class_type": "Wan22ImageToVideoLatent", "input": "length"},
+          "filename_prefix": {"node_id": "13", "class_type": "SaveVideo", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "13", "kind": "video"}
+      },
+      "video_qc": {
+        "api_workflow": "workflows/api/qwen35_video_qc.api.json",
+        "values": {
+          "qc_model": "qwen3.5_9b_bf16.safetensors",
+          "qc_model_type": "stable_diffusion",
+          "qc_device": "default"
+        },
+        "bindings": {
+          "qc_model": {"node_id": "1", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "qc_model_type": {"node_id": "1", "class_type": "CLIPLoader", "input": "type"},
+          "qc_device": {"node_id": "1", "class_type": "CLIPLoader", "input": "device"},
+          "prompt": {"node_id": "3", "class_type": "TextGenerate", "input": "prompt"},
+          "image": {"node_id": "2", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "3", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "4", "kind": "text", "history_pointer": "/text/0"}
+      },
+      "upscale": {
+        "api_workflow": "workflows/api/lanczos_video_upscale.api.json",
+        "values": {},
+        "bindings": {
+          "video": {"node_id": "1", "class_type": "LoadVideo", "input": "file"},
+          "source_fps": {"node_id": "4", "class_type": "CreateVideo", "input": "fps"},
+          "width": {"node_id": "3", "class_type": "ImageScale", "input": "width"},
+          "height": {"node_id": "3", "class_type": "ImageScale", "input": "height"},
+          "filename_prefix": {"node_id": "5", "class_type": "SaveVideo", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "5", "kind": "video"}
+      },
+      "music": {
+        "api_workflow": "workflows/api/ace15_audio.api.json",
+        "values": {
+          "audio_model": "acestep_v1.5_xl_turbo_bf16.safetensors",
+          "audio_clip_small": "qwen_0.6b_ace15.safetensors",
+          "audio_clip_large": "qwen_4b_ace15.safetensors",
+          "audio_vae": "ace_1.5_vae.safetensors"
+        },
+        "bindings": {
+          "audio_model": {"node_id": "1", "class_type": "UNETLoader", "input": "unet_name", "kind": "model"},
+          "audio_clip_small": {"node_id": "2", "class_type": "DualCLIPLoader", "input": "clip_name1", "kind": "model"},
+          "audio_clip_large": {"node_id": "2", "class_type": "DualCLIPLoader", "input": "clip_name2", "kind": "model"},
+          "audio_vae": {"node_id": "3", "class_type": "VAELoader", "input": "vae_name", "kind": "model"},
+          "prompt": {"node_id": "6", "class_type": "TextEncodeAceStepAudio1.5", "input": "tags"},
+          "seed": {"node_id": "4", "class_type": "PrimitiveInt", "input": "value"},
+          "duration_seconds": {"node_id": "5", "class_type": "PrimitiveFloat", "input": "value"},
+          "filename_prefix": {"node_id": "12", "class_type": "SaveAudioMP3", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "12", "kind": "audio"}
+      },
+      "sound_effect": {
+        "api_workflow": "workflows/api/ace15_audio.api.json",
+        "values": {
+          "audio_model": "acestep_v1.5_xl_turbo_bf16.safetensors",
+          "audio_clip_small": "qwen_0.6b_ace15.safetensors",
+          "audio_clip_large": "qwen_4b_ace15.safetensors",
+          "audio_vae": "ace_1.5_vae.safetensors"
+        },
+        "bindings": {
+          "audio_model": {"node_id": "1", "class_type": "UNETLoader", "input": "unet_name", "kind": "model"},
+          "audio_clip_small": {"node_id": "2", "class_type": "DualCLIPLoader", "input": "clip_name1", "kind": "model"},
+          "audio_clip_large": {"node_id": "2", "class_type": "DualCLIPLoader", "input": "clip_name2", "kind": "model"},
+          "audio_vae": {"node_id": "3", "class_type": "VAELoader", "input": "vae_name", "kind": "model"},
+          "prompt": {"node_id": "6", "class_type": "TextEncodeAceStepAudio1.5", "input": "tags"},
+          "seed": {"node_id": "4", "class_type": "PrimitiveInt", "input": "value"},
+          "duration_seconds": {"node_id": "5", "class_type": "PrimitiveFloat", "input": "value"},
+          "filename_prefix": {"node_id": "12", "class_type": "SaveAudioMP3", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "12", "kind": "audio"}
+      },
+      "cover": {
+        "api_workflow": "workflows/api/qwen_image_2512.api.json",
+        "values": {
+          "image_model": "qwen_image_2512_fp8_e4m3fn.safetensors",
+          "image_clip": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+          "image_clip_type": "qwen_image",
+          "image_device": "default",
+          "image_vae": "qwen_image_vae.safetensors"
+        },
+        "bindings": {
+          "image_model": {"node_id": "1", "class_type": "UNETLoader", "input": "unet_name", "kind": "model"},
+          "image_clip": {"node_id": "2", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "image_clip_type": {"node_id": "2", "class_type": "CLIPLoader", "input": "type"},
+          "image_device": {"node_id": "2", "class_type": "CLIPLoader", "input": "device"},
+          "image_vae": {"node_id": "3", "class_type": "VAELoader", "input": "vae_name", "kind": "model"},
+          "prompt": {"node_id": "5", "class_type": "CLIPTextEncode", "input": "text"},
+          "negative_prompt": {"node_id": "6", "class_type": "CLIPTextEncode", "input": "text"},
+          "seed": {"node_id": "8", "class_type": "KSampler", "input": "seed"},
+          "width": {"node_id": "7", "class_type": "EmptySD3LatentImage", "input": "width"},
+          "height": {"node_id": "7", "class_type": "EmptySD3LatentImage", "input": "height"},
+          "filename_prefix": {"node_id": "10", "class_type": "SaveImage", "input": "filename_prefix"}
+        },
+        "output": {"node_id": "10", "kind": "image"}
+      },
+      "final_qc": {
+        "api_workflow": "workflows/api/qwen35_final_qc.api.json",
+        "values": {
+          "qc_model": "qwen3.5_9b_bf16.safetensors",
+          "qc_model_type": "stable_diffusion",
+          "qc_device": "default"
+        },
+        "bindings": {
+          "qc_model": {"node_id": "1", "class_type": "CLIPLoader", "input": "clip_name", "kind": "model"},
+          "qc_model_type": {"node_id": "1", "class_type": "CLIPLoader", "input": "type"},
+          "qc_device": {"node_id": "1", "class_type": "CLIPLoader", "input": "device"},
+          "prompt": {"node_id": "3", "class_type": "TextGenerate", "input": "prompt"},
+          "image": {"node_id": "2", "class_type": "LoadImage", "input": "image"},
+          "seed": {"node_id": "3", "class_type": "TextGenerate", "input": "sampling_mode.seed"}
+        },
+        "output": {"node_id": "4", "kind": "text", "history_pointer": "/text/0"}
+      }
+    }
+  }
+}

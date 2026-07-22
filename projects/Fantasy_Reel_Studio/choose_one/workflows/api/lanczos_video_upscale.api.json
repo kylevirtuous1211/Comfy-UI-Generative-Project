@@ -1,0 +1,15 @@
+{
+  "prompt": {
+    "1": {"class_type": "LoadVideo", "inputs": {"file": "REPLACED_BY_LAUNCHER.mp4"}},
+    "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}},
+    "3": {
+      "class_type": "ImageScale",
+      "inputs": {"image": ["2", 0], "upscale_method": "lanczos", "width": 1080, "height": 1920, "crop": "center"}
+    },
+    "4": {"class_type": "CreateVideo", "inputs": {"images": ["3", 0], "fps": 24.0, "bit_depth": 8}},
+    "5": {
+      "class_type": "SaveVideo",
+      "inputs": {"video": ["4", 0], "filename_prefix": "ChooseOne/upscale", "format": "mp4", "codec": "h264"}
+    }
+  }
+}

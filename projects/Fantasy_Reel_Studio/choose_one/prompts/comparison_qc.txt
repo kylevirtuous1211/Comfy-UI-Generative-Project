@@ -1,0 +1,13 @@
+Compare the four selected keyframes for the topic “<<TOPIC>>”. They must communicate four clearly different concepts, remain similarly appealing, avoid an obvious winner, and stay readable on a phone.
+
+Return only one strict JSON object:
+{
+  "decision": "accept or reject",
+  "hard_failures": ["zero or more configured failure ids"],
+  "maximum_similarity": 0.0,
+  "similar_pairs": [["choice_1", "choice_2"]],
+  "regenerate_choice_ids": ["weaker choice ids that must be regenerated"],
+  "corrective_prompt": "specific cross-choice differentiation guidance, or an empty string"
+}
+
+`maximum_similarity` is 0.0 to 1.0. Use an empty array when there are no similar pairs or regeneration targets. Do not return Markdown or prose.

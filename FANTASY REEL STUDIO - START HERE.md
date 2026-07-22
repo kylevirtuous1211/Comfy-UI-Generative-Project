@@ -12,6 +12,8 @@ The Instagram posts in `reference/` were used only to study pacing, framing, mot
 4. Finish a still-based reel in **04**, concatenate plain motion clips in **05**, or use **15** to add timed captions and music to motion clips.
 5. For rapid iteration, substitute Preview workflows **00**, **01**, **02**, and **03** for their Quality counterparts.
 
+For configurable four-choice videos, open **17 Choose One - Production Controller** and use the launcher in `projects/Fantasy_Reel_Studio/choose_one/`. It enforces the exact 22-second hook/choice/CTA timeline, dynamic four-choice planning, candidate QC and regeneration, separate per-choice motion, optional cleanup/interpolation/upscale/audio, a looped 1080×1920 H.264 export, and a separate dynamic cover. The included `local_installed` profile is wired to the Qwen Image 2512, Wan 2.2 TI2V 5B, Qwen3.5, and ACE-Step 1.5 XL models already installed in the main ComfyUI model directory. Alternate models remain configurable through API-workflow adapters; the launcher does not download models.
+
 The starter editor opens with six original placeholder images and the locally generated Quality cue `input/Fantasy_Reel_Studio/ACE_Step_XL_Original_Mystical_32s.mp3`, so you can inspect timing and typography before replacing anything. Its default +5 dB editor gain was measured against this included cue; re-check levels after generating a replacement.
 
 ## Three finished example reels

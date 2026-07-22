@@ -10,6 +10,71 @@ reel_nodes = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(reel_nodes)
 
 
+def valid_choose_one_plan():
+    choices = []
+    for index in range(1, 5):
+        choices.append(
+            {
+                "id": f"choice_{index}",
+                "display_name": f"Star Gift {index}",
+                "core_concept": f"distinct magical ability {index}",
+                "identity": f"personality identity {index}",
+                "visual_representation": f"one readable magical action {index}",
+                "environment_scene": f"detailed fantasy environment {index}",
+                "materials": ["crystal"],
+                "colors": ["violet"],
+                "magical_effects": ["orbiting sparks"],
+                "character_mode": "mystical_nonhuman",
+                "signature_motion": "a controlled pulse",
+                "animation": {
+                    "camera_movement": "slow push in",
+                    "primary_action": "the crystal opens",
+                    "secondary_motions": ["two sparks orbit"],
+                    "continuity_constraints": [
+                        "No scene change",
+                        "Stable geometry",
+                        "No uncontrolled morphing",
+                    ],
+                },
+                "benefit": f"benefit {index}",
+                "viewer_reason": f"reason {index}",
+                "keyframe_prompt": f"text-free vertical fantasy keyframe {index}",
+                "image_to_video_prompt": f"controlled motion prompt {index}",
+                "sound_effect_description": f"non-vocal chime {index}",
+                "transition_description": f"magical transition {index}",
+            }
+        )
+    return {
+        "schema_version": "1",
+        "topic": "superpowers",
+        "topic_labels": {"singular": "superpower", "plural": "superpowers"},
+        "hooks": {
+            "identity": "Which superpower fits you?",
+            "commitment": "Choose your forever superpower.",
+        },
+        "selected_hook": {"style": "identity", "text": "Which superpower fits you?"},
+        "choices": choices,
+        "negative_prompt": "no text, no realistic humans, no flicker",
+        "music_direction": "original instrumental fantasy music, no voices",
+        "comment_cta": {"text": "Name your power.", "intent": "comment_choice_name"},
+        "loop_instructions": {
+            "hook_visual_choice_id": "choice_1",
+            "opening_visual_anchor": "a stable crystal silhouette",
+            "closing_action": "the glow returns to the opening pose",
+            "transition_method": "crossfade",
+            "transition_description": "blend the final crystal into the first frame",
+            "audio_loop_description": "resolve into the opening bell without a click",
+        },
+        "cover": {
+            "dominant_choice_id": "choice_1",
+            "edge_hint_choice_ids": ["choice_2", "choice_3"],
+            "prompt": "text-free fantasy cover with one dominant crystal",
+            "text": "CHOOSE YOUR POWER",
+            "text_safe_zone": "top",
+        },
+    }
+
+
 class PlanParserTests(unittest.TestCase):
     def test_parses_markdown_fence(self):
         response = """Here is the plan:
@@ -147,6 +212,72 @@ class PromptTests(unittest.TestCase):
         self.assertIn("exactly 5", prompt)
         self.assertIn("one valid JSON object and nothing else", prompt)
         self.assertIn("Never use photorealistic, realistic, or live-action human characters", prompt)
+
+
+class ChooseOneTests(unittest.TestCase):
+    def test_prompt_is_topic_driven_and_requires_four_original_choices(self):
+        prompt = reel_nodes.build_choose_one_prompt("magical hobbies", "identity", "storybook")
+        self.assertIn("magical hobbies", prompt)
+        self.assertIn("exactly four choice objects", prompt)
+        self.assertIn("do not default to bedrooms", prompt)
+        self.assertIn("Never request photorealistic, realistic, or live-action humans", prompt)
+
+    def test_plan_parser_preserves_rich_choices_and_builds_exact_timeline(self):
+        plan = reel_nodes.parse_choose_one_plan(json.dumps(valid_choose_one_plan()))
+        captions = reel_nodes.choose_one_captions(plan)
+        self.assertEqual([choice["id"] for choice in plan["choices"]], reel_nodes.CHOOSE_ONE_CHOICE_IDS)
+        self.assertEqual(captions[0]["start_seconds"], 0.0)
+        self.assertEqual(captions[0]["end_seconds"], 1.2)
+        self.assertEqual(captions[-1]["start_seconds"], 18.4)
+        self.assertEqual(captions[-1]["end_seconds"], 22.0)
+
+    def test_plan_parser_rejects_invalid_cta_length(self):
+        plan = valid_choose_one_plan()
+        plan["comment_cta"]["text"] = "Pick one"
+        with self.assertRaisesRegex(ValueError, "three or four words"):
+            reel_nodes.parse_choose_one_plan(json.dumps(plan))
+
+    def test_plan_parser_rejects_duplicate_concepts(self):
+        plan = valid_choose_one_plan()
+        plan["choices"][1]["core_concept"] = plan["choices"][0]["core_concept"]
+        with self.assertRaisesRegex(ValueError, "must be unique"):
+            reel_nodes.parse_choose_one_plan(json.dumps(plan))
+
+    def test_plan_parser_rejects_excess_secondary_motion(self):
+        plan = valid_choose_one_plan()
+        plan["choices"][0]["animation"]["secondary_motions"] = ["one", "two", "three"]
+        with self.assertRaisesRegex(ValueError, "at most two"):
+            reel_nodes.parse_choose_one_plan(json.dumps(plan))
+
+    def test_plan_parser_rejects_unreadably_long_choice_name(self):
+        plan = valid_choose_one_plan()
+        plan["choices"][0]["display_name"] = "A" * 49
+        with self.assertRaisesRegex(ValueError, "at most 48 characters"):
+            reel_nodes.parse_choose_one_plan(json.dumps(plan))
+
+    def test_plan_parser_rejects_wrapped_json(self):
+        wrapped = f"```json\n{json.dumps(valid_choose_one_plan())}\n```"
+        with self.assertRaisesRegex(ValueError, "exactly one valid JSON object"):
+            reel_nodes.parse_choose_one_plan(wrapped)
+
+    def test_plan_parser_rejects_arbitrary_hook_copy(self):
+        plan = valid_choose_one_plan()
+        plan["hooks"]["identity"] = "Enter the portal now."
+        plan["selected_hook"]["text"] = plan["hooks"]["identity"]
+        with self.assertRaisesRegex(ValueError, "patterns exactly"):
+            reel_nodes.parse_choose_one_plan(json.dumps(plan))
+
+    def test_plan_parser_rejects_unimplemented_match_cut_loop(self):
+        plan = valid_choose_one_plan()
+        plan["loop_instructions"]["transition_method"] = "match_cut"
+        with self.assertRaisesRegex(ValueError, "must be crossfade"):
+            reel_nodes.parse_choose_one_plan(json.dumps(plan))
+
+    def test_choose_one_node_exposes_generation_outputs(self):
+        outputs = reel_nodes.FantasyChooseOnePlanParser().parse(json.dumps(valid_choose_one_plan()))
+        self.assertEqual(len(outputs), 14)
+        self.assertEqual(len(json.loads(outputs[1])), 4)
+        self.assertEqual(json.loads(outputs[9])[-1]["text"], "Name your power.")
 
 
 if __name__ == "__main__":

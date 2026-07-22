@@ -1,0 +1,20 @@
+Inspect this generated keyframe for choice <<CHOICE_ID>>, “<<DISPLAY_NAME>>”, whose concept is: <<CORE_CONCEPT>>.
+
+Reject any unstable or deformed geometry, unclear subject, unintended text, duplicated object, photorealistic or realistic human, copyrighted character, weak mobile composition, concept mismatch, or visibly inferior appeal. Judge the actual image, not the prompt. Return only one strict JSON object:
+{
+  "choice_id": "<<CHOICE_ID>>",
+  "candidate_seed": <<SEED>>,
+  "decision": "accept or reject",
+  "hard_failures": ["zero or more configured failure ids"],
+  "scores": {
+    "geometry": 0.0,
+    "subject_visibility": 0.0,
+    "concept_clarity": 0.0,
+    "composition": 0.0,
+    "technical_stability": 0.0,
+    "appeal": 0.0
+  },
+  "corrective_prompt": "specific correction, or an empty string when accepted"
+}
+
+Every score is from 0.0 to 1.0. Do not return Markdown or prose.

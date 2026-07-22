@@ -1,4 +1,6 @@
 from .nodes import (
+    FantasyChooseOnePlanParser,
+    FantasyChooseOnePrompt,
     FantasyReelFrames,
     FantasyReelLLMPrompt,
     FantasyReelPlanParser,
@@ -7,6 +9,8 @@ from .nodes import (
 
 
 NODE_CLASS_MAPPINGS = {
+    "FantasyChooseOnePlanParser": FantasyChooseOnePlanParser,
+    "FantasyChooseOnePrompt": FantasyChooseOnePrompt,
     "FantasyReelFrames": FantasyReelFrames,
     "FantasyReelLLMPrompt": FantasyReelLLMPrompt,
     "FantasyReelPlanParser": FantasyReelPlanParser,
@@ -14,6 +18,8 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "FantasyChooseOnePlanParser": "Fantasy Choose One Plan Parser",
+    "FantasyChooseOnePrompt": "Fantasy Choose One Prompt",
     "FantasyReelFrames": "Fantasy Reel Frames",
     "FantasyReelLLMPrompt": "Fantasy Reel LLM Prompt",
     "FantasyReelPlanParser": "Fantasy Reel Plan Parser",

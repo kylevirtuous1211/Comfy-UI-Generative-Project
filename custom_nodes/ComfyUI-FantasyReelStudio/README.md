@@ -1,6 +1,9 @@
 # ComfyUI Fantasy Reel Studio
 
-Four dependency-light nodes for planning and turning image batches into captioned vertical reels:
+Six dependency-light nodes for planning and turning image batches into captioned vertical reels:
+
+- **Fantasy Choose One Prompt** builds the strict topic-driven contract for a four-choice, 22-second production plan.
+- **Fantasy Choose One Plan Parser** validates the rich plan and exposes prompts, names, captions, audio directions, cover data, and loop instructions without collapsing metadata.
 
 - **Fantasy Reel LLM Prompt** builds a strict-JSON planning prompt for ComfyUI's native text-generation node.
 - **Fantasy Reel Plan Parser** accepts plain JSON or a JSON Markdown fence and emits image prompts, matching titles, a music prompt, and video-motion prompts.
