@@ -33,9 +33,10 @@ Run these workflows in order:
    - Replace the source image.
    - Change **SAM subject description** to a short noun such as `character`, `animal`, `shoe`, or the subject name.
    - Run the graph and inspect the saved SAM mask, clean front reference, and 2x2 multiview sheet.
+   - The final node saves the reference and sheet as one exact pair, then atomically publishes `output/3d_studio/review/latest_review_pair.json` for stage 04.
    - The sheet order is front / left / back / right: top-left / top-right / bottom-left / bottom-right.
 2. **04 Text Feedback - Correct Front and Rerun Multiview**
-   - Refresh the two **Load Image (from Outputs)** nodes and select the stage 03 reference and review sheet.
+   - **Load Latest Stage 03 Review Pair** automatically reads the last fully published reference and review sheet. There are no filenames to refresh or match.
    - Type concrete feedback in **TYPE FEEDBACK HERE**. Describe visible geometry errors: extra limbs, wrong markings, inconsistent proportions, raised appendages, or a bad silhouette.
    - Run the graph. It saves one corrected front reference using local Qwen Image Edit 2511.
    - Load that corrected front back into stage 03 and regenerate the review sheet. Repeat until the four views are acceptable.
@@ -98,7 +99,7 @@ Matching `/prompt` payloads are under `api_payloads/3D_Studio`:
 - `04_multiview_text_feedback.json`
 - `05_approved_multiview_to_colored_glb.json`
 
-The payloads use fixed seeds so feedback comparisons are meaningful. Update input filenames, subject description, feedback text, and output prefixes before automation. Output-loader paths must retain their `[output]` suffix.
+The payloads use fixed seeds so feedback comparisons are meaningful. Update input filenames, subject description, feedback text, and output prefixes before automation. Run payload 03 before payload 04; the exact image pair flows through the local review manifest rather than numbered filename inputs.
 
 The earlier one-pass and multi-subject prototypes remain only as API payloads 01 and 02 for automation compatibility. Their UI workflows were removed so **3D Studio Local** contains only the current review-gated pipeline. The multi-subject payload creates one centered GLB per selected subject; it does not semantically split one character into rig-ready components.
 

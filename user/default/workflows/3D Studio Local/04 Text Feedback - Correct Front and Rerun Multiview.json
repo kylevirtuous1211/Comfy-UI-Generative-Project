@@ -4,83 +4,56 @@
   "nodes": [
     {
       "id": 1,
-      "type": "LoadImageOutput",
+      "type": "ThreeDStudioLoadLatestReviewPair",
       "pos": [
         -1700,
         -250
       ],
       "size": [
-        340,
-        410
+        360,
+        150
       ],
       "flags": {},
       "order": 0,
       "mode": 0,
-      "outputs": [
+      "inputs": [
         {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            1
-          ],
-          "shape": 3,
-          "slot_index": 0
-        },
-        {
-          "name": "MASK",
-          "type": "MASK",
-          "links": null,
-          "shape": 3,
-          "slot_index": 1
+          "localized_name": "manifest",
+          "name": "manifest",
+          "type": "STRING",
+          "widget": {
+            "name": "manifest"
+          },
+          "link": null
         }
       ],
-      "title": "Masked front reference from stage 03",
-      "properties": {
-        "Node name for S&R": "LoadImageOutput"
-      },
-      "widgets_values": [
-        "3d_studio/review/03_reference_00001_.png [output]"
-      ]
-    },
-    {
-      "id": 2,
-      "type": "LoadImageOutput",
-      "pos": [
-        -1700,
-        10
-      ],
-      "size": [
-        340,
-        410
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
       "outputs": [
         {
-          "name": "IMAGE",
+          "localized_name": "reference",
+          "name": "reference",
           "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            1
+          ]
+        },
+        {
+          "localized_name": "review_sheet",
+          "name": "review_sheet",
+          "type": "IMAGE",
+          "slot_index": 1,
           "links": [
             7,
             12
-          ],
-          "shape": 3,
-          "slot_index": 0
-        },
-        {
-          "name": "MASK",
-          "type": "MASK",
-          "links": null,
-          "shape": 3,
-          "slot_index": 1
+          ]
         }
       ],
-      "title": "Multiview result being reviewed",
+      "title": "Automatic stage 03 handoff",
       "properties": {
-        "Node name for S&R": "LoadImageOutput"
+        "Node name for S&R": "ThreeDStudioLoadLatestReviewPair"
       },
       "widgets_values": [
-        "3d_studio/review/03_multiview_00001_.png [output]"
+        "3d_studio/review/latest_review_pair.json"
       ]
     },
     {
@@ -745,8 +718,8 @@
     ],
     [
       7,
-      2,
-      0,
+      1,
+      1,
       9,
       3,
       "IMAGE"
@@ -785,8 +758,8 @@
     ],
     [
       12,
-      2,
-      0,
+      1,
+      1,
       11,
       3,
       "IMAGE"

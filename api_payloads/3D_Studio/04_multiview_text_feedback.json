@@ -2,14 +2,9 @@
   "client_id": "comfyui-3d-studio-feedback",
   "prompt": {
     "1": {
-      "class_type": "LoadImageOutput",
-      "inputs": {"image": "3d_studio/review/03_reference_00001_.png [output]"},
-      "_meta": {"title": "Masked front reference from stage 03"}
-    },
-    "2": {
-      "class_type": "LoadImageOutput",
-      "inputs": {"image": "3d_studio/review/03_multiview_00001_.png [output]"},
-      "_meta": {"title": "Multiview result being reviewed"}
+      "class_type": "ThreeDStudioLoadLatestReviewPair",
+      "inputs": {"manifest": "3d_studio/review/latest_review_pair.json"},
+      "_meta": {"title": "Automatic stage 03 handoff"}
     },
     "3": {
       "class_type": "FluxKontextImageScale",
@@ -49,7 +44,7 @@
         "clip": ["7", 0],
         "vae": ["8", 0],
         "image1": ["3", 0],
-        "image2": ["2", 0],
+        "image2": ["1", 1],
         "prompt": "Revise the clean front reference using this feedback from the four-view review: make every generated view keep the same identity, proportions, number of parts, colors, and markings. Keep one full subject centered on pure white with a clean silhouette and no shadow. Apply this specific feedback: shorten raised ribbon-like appendages and keep exactly two ears, four legs, and one tail. Return one corrected straight-on front reference only."
       },
       "_meta": {"title": "TYPE FEEDBACK HERE"}
@@ -64,7 +59,7 @@
         "clip": ["7", 0],
         "vae": ["8", 0],
         "image1": ["3", 0],
-        "image2": ["2", 0],
+        "image2": ["1", 1],
         "prompt": ""
       },
       "_meta": {"title": "Blank negative conditioning"}

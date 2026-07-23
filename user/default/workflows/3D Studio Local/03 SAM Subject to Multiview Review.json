@@ -298,40 +298,48 @@
     },
     {
       "id": 7,
-      "type": "SaveImage",
+      "type": "ThreeDStudioPublishReviewPair",
       "pos": [
-        -220,
+        1630,
         -250
       ],
       "size": [
-        310,
-        330
+        340,
+        160
       ],
       "flags": {},
-      "order": 6,
+      "order": 15,
       "mode": 0,
       "inputs": [
         {
-          "name": "images",
+          "localized_name": "reference",
+          "name": "reference",
           "type": "IMAGE",
           "link": 9
-        }
-      ],
-      "outputs": [
+        },
         {
-          "name": "images",
+          "localized_name": "review_sheet",
+          "name": "review_sheet",
           "type": "IMAGE",
-          "links": null,
-          "shape": 3,
-          "slot_index": 0
+          "link": 26
+        },
+        {
+          "localized_name": "manifest",
+          "name": "manifest",
+          "type": "STRING",
+          "widget": {
+            "name": "manifest"
+          },
+          "link": null
         }
       ],
-      "title": "Save masked reference",
+      "outputs": [],
+      "title": "Publish exact pair for stage 04",
       "properties": {
-        "Node name for S&R": "SaveImage"
+        "Node name for S&R": "ThreeDStudioPublishReviewPair"
       },
       "widgets_values": [
-        "3d_studio/review/03_reference"
+        "3d_studio/review/latest_review_pair.json"
       ]
     },
     {
@@ -747,44 +755,6 @@
       }
     },
     {
-      "id": 16,
-      "type": "SaveImage",
-      "pos": [
-        1630,
-        -250
-      ],
-      "size": [
-        310,
-        330
-      ],
-      "flags": {},
-      "order": 15,
-      "mode": 0,
-      "inputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "link": 26
-        }
-      ],
-      "outputs": [
-        {
-          "name": "images",
-          "type": "IMAGE",
-          "links": null,
-          "shape": 3,
-          "slot_index": 0
-        }
-      ],
-      "title": "STOP: review before geometry",
-      "properties": {
-        "Node name for S&R": "SaveImage"
-      },
-      "widgets_values": [
-        "3d_studio/review/03_multiview"
-      ]
-    },
-    {
       "id": 17,
       "type": "MaskToImage",
       "pos": [
@@ -1064,8 +1034,8 @@
       26,
       15,
       0,
-      16,
-      0,
+      7,
+      1,
       "IMAGE"
     ],
     [

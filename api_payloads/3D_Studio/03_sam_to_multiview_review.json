@@ -47,9 +47,13 @@
       "_meta": {"title": "Clean subject reference"}
     },
     "7": {
-      "class_type": "SaveImage",
-      "inputs": {"images": ["6", 0], "filename_prefix": "3d_studio/review/03_reference"},
-      "_meta": {"title": "Save masked reference"}
+      "class_type": "ThreeDStudioPublishReviewPair",
+      "inputs": {
+        "reference": ["6", 0],
+        "review_sheet": ["15", 0],
+        "manifest": "3d_studio/review/latest_review_pair.json"
+      },
+      "_meta": {"title": "Publish exact pair for stage 04"}
     },
     "8": {
       "class_type": "ImageOnlyCheckpointLoader",
@@ -116,11 +120,6 @@
         "right": ["14", 0]
       },
       "_meta": {"title": "Front / left / back / right review"}
-    },
-    "16": {
-      "class_type": "SaveImage",
-      "inputs": {"images": ["15", 0], "filename_prefix": "3d_studio/review/03_multiview"},
-      "_meta": {"title": "STOP: review before geometry"}
     },
     "17": {
       "class_type": "MaskToImage",
